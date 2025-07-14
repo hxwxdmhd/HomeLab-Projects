@@ -65,11 +65,3 @@ Anyone managing a home network that’s gone full enterprise™
 
 > This is not just a repo — it’s your new HomeLab HQ.
 Take the wheel. Automate. Monitor. Harden. Own your infrastructure.
-
-
-
-
----
-
-Need a logo, dark mode landing page, or contribution guidelines next? I'm all in — let’s build your home infra legacy the way legends do.
-
