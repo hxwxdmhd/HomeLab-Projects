@@ -1,8 +1,3 @@
-Absolutely — here’s a killer description and tagline for your new HomeLab-centric repository that matches your branding, mindset, and the sheer fire you’re bringing to the table:
-
-
----
-
 🔧 homelab-hq — The HomeLab Command Center
 
 Description (short version):
