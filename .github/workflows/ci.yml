@@ -1,0 +1,196 @@
+name: NoxPanel AI Integration Suite CI/CD
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test-middleware:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: Install dependencies
+      run: |
+        cd src/middleware
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Run middleware tests
+      run: |
+        cd src/middleware
+        python -m pytest tests/ -v --cov=. --cov-report=xml
+    
+    - name: Check test coverage
+      run: |
+        cd src/middleware
+        python -m pytest tests/ --cov=. --cov-report=term-missing --cov-fail-under=90
+    
+    - name: Upload coverage to Codecov
+      if: github.event_name == 'push'
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./src/middleware/coverage.xml
+        flags: middleware
+        name: codecov-middleware
+
+  test-vscode-extension:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: src/vscode-extension/package-lock.json
+    
+    - name: Install dependencies
+      run: |
+        cd src/vscode-extension
+        npm install
+    
+    - name: Run lint
+      run: |
+        cd src/vscode-extension
+        npm run lint
+    
+    - name: Compile TypeScript
+      run: |
+        cd src/vscode-extension
+        npm run compile
+    
+    - name: Run tests
+      run: |
+        cd src/vscode-extension
+        npm test
+      env:
+        DISPLAY: ':99'
+
+  security-audit:
+    runs-on: ubuntu-latest
+    needs: [test-middleware, test-vscode-extension]
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Run security audit on Python dependencies
+      run: |
+        cd src/middleware
+        python -m pip install --upgrade pip
+        pip install safety
+        safety check -r requirements.txt
+    
+    - name: Run security audit on Node.js dependencies
+      run: |
+        cd src/vscode-extension
+        npm audit --audit-level=moderate
+
+  performance-test:
+    runs-on: ubuntu-latest
+    needs: [test-middleware]
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: Install dependencies
+      run: |
+        cd src/middleware
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install locust
+    
+    - name: Start middleware service
+      run: |
+        cd src/middleware
+        python main.py &
+        sleep 5
+      env:
+        NOXPANEL_API_KEY: test-api-key
+    
+    - name: Run performance tests
+      run: |
+        echo "from locust import HttpUser, task, between
+        
+        class APIUser(HttpUser):
+            wait_time = between(1, 3)
+            
+            def on_start(self):
+                self.client.headers.update({'X-API-Key': 'test-api-key'})
+            
+            @task(3)
+            def push_context(self):
+                self.client.post('/context/push', json={
+                    'session_id': 'perf-test-session',
+                    'content': {'code': 'print(\"hello\")', 'language': 'python'}
+                })
+            
+            @task(2)
+            def pull_context(self):
+                self.client.get('/context/pull/perf-test-session')
+            
+            @task(1)
+            def list_sessions(self):
+                self.client.get('/context/sessions')
+        " > locustfile.py
+        
+        locust -f locustfile.py --headless --users 10 --spawn-rate 2 --run-time 30s --host http://localhost:8000
+
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    needs: [test-middleware, test-vscode-extension, security-audit, performance-test]
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+    
+    - name: Build middleware
+      run: |
+        cd src/middleware
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Build VS Code extension
+      run: |
+        cd src/vscode-extension
+        npm install
+        npm run compile
+    
+    - name: Create release artifacts
+      run: |
+        mkdir -p dist
+        cp -r src/middleware dist/
+        cp -r src/vscode-extension dist/
+        tar -czf noxpanel-ai-integration-${{ github.sha }}.tar.gz dist/
+    
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: noxpanel-ai-integration-${{ github.sha }}
+        path: noxpanel-ai-integration-${{ github.sha }}.tar.gz
+        retention-days: 30
