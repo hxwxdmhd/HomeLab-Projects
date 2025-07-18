@@ -1,0 +1,346 @@
+openapi: 3.0.0
+info:
+  title: NoxPanel AI Integration Suite - Middleware API
+  description: |
+    Middleware service for context management and AI integration between NoxPanel Suite and VS Code.
+    
+    This API provides secure context sharing capabilities with authentication, rate limiting, and session management.
+  version: 1.0.0
+  contact:
+    name: NoxPanel Development Team
+    email: support@noxpanel.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:8000
+    description: Development server
+  - url: https://api.noxpanel.com
+    description: Production server
+
+security:
+  - APIKeyAuth: []
+
+paths:
+  /health:
+    get:
+      summary: Health check endpoint
+      description: Check if the service is healthy and running
+      tags:
+        - Health
+      security: []
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "healthy"
+                  timestamp:
+                    type: string
+                    format: date-time
+
+  /context/push:
+    post:
+      summary: Push context data
+      description: Store context data for a session
+      tags:
+        - Context Management
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContextData'
+      responses:
+        '200':
+          description: Context stored successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContextResponse'
+        '401':
+          description: Unauthorized - Invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /context/pull/{session_id}:
+    get:
+      summary: Pull context data
+      description: Retrieve context data for a specific session
+      tags:
+        - Context Management
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          description: Session ID to retrieve context for
+          schema:
+            type: string
+            example: "550e8400-e29b-41d4-a716-446655440000"
+      responses:
+        '200':
+          description: Context retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContextResponse'
+        '401':
+          description: Unauthorized - Invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Session not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /context/sessions:
+    get:
+      summary: List active sessions
+      description: Get a list of all active sessions with metadata
+      tags:
+        - Context Management
+      responses:
+        '200':
+          description: Sessions retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sessions:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SessionInfo'
+                  count:
+                    type: integer
+                    description: Number of active sessions
+                    example: 5
+        '401':
+          description: Unauthorized - Invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /context/{session_id}:
+    delete:
+      summary: Delete context data
+      description: Delete context data for a specific session
+      tags:
+        - Context Management
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          description: Session ID to delete
+          schema:
+            type: string
+            example: "550e8400-e29b-41d4-a716-446655440000"
+      responses:
+        '200':
+          description: Context deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Context deleted successfully"
+                  session_id:
+                    type: string
+                    example: "550e8400-e29b-41d4-a716-446655440000"
+        '401':
+          description: Unauthorized - Invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Session not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    APIKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key for authentication
+
+  schemas:
+    ContextData:
+      type: object
+      required:
+        - session_id
+        - content
+      properties:
+        session_id:
+          type: string
+          description: Unique session identifier
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        content:
+          type: object
+          description: Context content data
+          properties:
+            code:
+              type: string
+              description: Source code content
+              example: "print('Hello, World!')"
+            language:
+              type: string
+              description: Programming language
+              example: "python"
+            file_path:
+              type: string
+              description: File path in the workspace
+              example: "/workspace/main.py"
+            selection:
+              type: string
+              description: Selected text range or 'full_file'
+              example: "1:0-1:20"
+            workspace:
+              type: string
+              description: Workspace name
+              example: "my-project"
+        metadata:
+          type: object
+          description: Additional metadata
+          properties:
+            user:
+              type: string
+              description: Username
+              example: "developer"
+            timestamp:
+              type: string
+              format: date-time
+              description: Timestamp when context was created
+            editor_info:
+              type: object
+              description: Editor information
+              properties:
+                version:
+                  type: string
+                  example: "1.74.0"
+                language:
+                  type: string
+                  example: "python"
+                line_count:
+                  type: integer
+                  example: 42
+                file_size:
+                  type: integer
+                  example: 1024
+
+    ContextResponse:
+      type: object
+      properties:
+        session_id:
+          type: string
+          description: Session identifier
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        content:
+          type: object
+          description: Context content data
+        metadata:
+          type: object
+          description: Additional metadata
+        timestamp:
+          type: string
+          format: date-time
+          description: Timestamp when context was stored
+        success:
+          type: boolean
+          description: Operation success status
+          example: true
+
+    SessionInfo:
+      type: object
+      properties:
+        session_id:
+          type: string
+          description: Session identifier
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        timestamp:
+          type: string
+          format: date-time
+          description: When session was created
+        last_accessed:
+          type: string
+          format: date-time
+          description: When session was last accessed
+        has_metadata:
+          type: boolean
+          description: Whether session has metadata
+          example: true
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Error message
+          example: "Invalid API key"
+        message:
+          type: string
+          description: Detailed error message
+          example: "HTTP 401: Invalid API key"
+        timestamp:
+          type: string
+          format: date-time
+          description: When error occurred
+
+tags:
+  - name: Health
+    description: Service health and status endpoints
+  - name: Context Management
+    description: Context storage and retrieval operations
+
+externalDocs:
+  description: NoxPanel Documentation
+  url: https://docs.noxpanel.com

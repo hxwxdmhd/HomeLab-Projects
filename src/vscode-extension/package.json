@@ -1,0 +1,113 @@
+{
+  "name": "noxpanel-ai-integration",
+  "displayName": "NoxPanel AI Integration Suite",
+  "description": "VS Code extension for NoxPanel AI integration with shared context management",
+  "version": "1.0.0",
+  "publisher": "noxpanel",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "chatgpt",
+    "context",
+    "noxpanel",
+    "integration"
+  ],
+  "activationEvents": [
+    "onCommand:noxpanel.pushContext",
+    "onCommand:noxpanel.pullContext",
+    "onCommand:noxpanel.showDashboard"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "noxpanel.pushContext",
+        "title": "Push Context to NoxPanel",
+        "category": "NoxPanel"
+      },
+      {
+        "command": "noxpanel.pullContext",
+        "title": "Pull Context from NoxPanel",
+        "category": "NoxPanel"
+      },
+      {
+        "command": "noxpanel.showDashboard",
+        "title": "Show NoxPanel Dashboard",
+        "category": "NoxPanel"
+      }
+    ],
+    "configuration": {
+      "title": "NoxPanel AI Integration",
+      "properties": {
+        "noxpanel.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "NoxPanel middleware API URL"
+        },
+        "noxpanel.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "NoxPanel API key for authentication"
+        },
+        "noxpanel.sessionId": {
+          "type": "string",
+          "default": "",
+          "description": "Current session ID for context sharing"
+        },
+        "noxpanel.autoSync": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically sync context when files are saved"
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "noxpanel.pushContext",
+          "when": "editorHasSelection",
+          "group": "noxpanel"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "noxpanel.pushContext",
+          "when": "editorIsOpen"
+        },
+        {
+          "command": "noxpanel.pullContext",
+          "when": "editorIsOpen"
+        },
+        {
+          "command": "noxpanel.showDashboard"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "uuid": "^9.0.0"
+  }
+}
