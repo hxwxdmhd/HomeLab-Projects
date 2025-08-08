@@ -6,6 +6,7 @@ This project will adopt the [Full Stack FastAPI Template](https://github.com/fas
 - Clone and set up the template.
 - Configure environment variables and install dependencies for both backend and frontend.
 - Verify containerization via `docker-compose`.
+- Add a `nox.json` configuration file declaring enabled modules and plugin locations.
 
 ## Phase 2 – Backend Extensions
 - Add models for devices, plugins, users, audit logs, and organizations.

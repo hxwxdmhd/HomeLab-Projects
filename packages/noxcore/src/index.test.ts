@@ -15,3 +15,11 @@ describe('health endpoints', () => {
     expect(res.body).toEqual({ version: pkg.version });
   });
 });
+
+describe('plugin system', () => {
+  it('loads echo plugin', async () => {
+    const res = await request(app).get('/plugins/echo');
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ message: 'echo' });
+  });
+});
