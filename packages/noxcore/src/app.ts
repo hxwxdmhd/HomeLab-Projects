@@ -13,7 +13,8 @@ try {
   const config = JSON.parse(raw);
   pluginConfigs = config.plugins || {};
 } catch {
-  // ignore missing config
+} catch (error) {
+  console.warn('Failed to load nox.json configuration:', error instanceof Error ? error.message : error);
 }
 
 const loadedPlugins = loadPlugins(app, pluginConfigs);
