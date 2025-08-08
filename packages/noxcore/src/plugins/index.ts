@@ -19,7 +19,25 @@ export function loadPlugins(
       try {
         mod = require(pluginPath);
       } catch {
-        mod = require(name);
+export async function loadPlugins(
+  app: Express,
+  configs: Record<string, unknown>
+): Promise<string[]> {
+  const baseDir = path.join(__dirname);
+  const loaded: string[] = [];
+  for (const [name, options] of Object.entries(configs)) {
+    try {
+      let pluginPath = path.join(baseDir, name);
+      let mod;
+      try {
+        mod = await import(pluginPath);
+      } catch {
+        try {
+          mod = await import(name);
+        } catch (err) {
+          console.warn(`Failed to import plugin ${name}:`, err);
+          continue;
+        }
       }
       const candidate: unknown = mod && mod.register ? mod : mod?.default;
       if (candidate && typeof (candidate as NoxPlugin).register === 'function') {
