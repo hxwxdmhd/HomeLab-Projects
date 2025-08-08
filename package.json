@@ -1,0 +1,9 @@
+{
+  "name": "homelab-hq",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "test": "echo 'No tests yet'"
+  }
+}
