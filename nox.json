@@ -1,0 +1,6 @@
+{
+  "version": "0.1.0",
+  "modules": ["noxcore", "noxpanel", "noxguard"],
+  "plugins": ["echo"],
+  "secretsPath": "./secrets"
+}
