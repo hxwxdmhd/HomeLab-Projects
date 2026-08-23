@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-08-23T22:40:00+02:00",
+  "purpose": "Transfer missing HLS/Codex task and runtime context from ChatGPT into a Codex-visible transport without treating this legacy GitHub repository as canonical HLS source code.",
+  "canonical_source": {
+    "repo": "Forgejo homelab.git",
+    "workspace": "G:\\Homelab",
+    "note": "This GitHub repository is transport/evidence only. Do not assume it contains current HLS implementation."
+  },
+  "transport_repo_observation": {
+    "repository": "hxwxdmhd/HomeLab-Projects",
+    "latest_visible_main_activity": "2025-08-08",
+    "current_hls_code_found": false,
+    "codex_evidence": {
+      "historic_task_id": "task_b_6895bb80ad04833192c88a0d06e7f3ad",
+      "historic_codex_branches": [
+        "codex/design-product-ecosystem-strategy-for-noxsuite",
+        "0t7tnp-codex/design-product-ecosystem-strategy-for-noxsuite",
+        "97numa-codex/design-product-ecosystem-strategy-for-noxsuite",
+        "chrias-codex/design-product-ecosystem-strategy-for-noxsuite",
+        "fqr2ys-codex/design-product-ecosystem-strategy-for-noxsuite",
+        "ohoyft-codex/design-product-ecosystem-strategy-for-noxsuite",
+        "xuyo6q-codex/design-product-ecosystem-strategy-for-noxsuite",
+        "z0y3ka-codex/design-product-ecosystem-strategy-for-noxsuite"
+      ]
+    }
+  },
+  "operator_constraints": [
+    "Do not claim live HLS verification without direct access to the canonical Forgejo/Control Plane/runtime.",
+    "Do not perform destructive git operations such as reset, clean, stash, or delete unless explicitly authorized for that exact operation.",
+    "Do not create floods of Markdown/TXT/planning/status files. Prefer working code, configuration, tests, or updating this single handoff artifact when a transport note is unavoidable.",
+    "Use isolated worktrees/branches for parallel agents and avoid overlapping writes.",
+    "Run relevant tests, linters, parsers, and git diff --check before claiming completion.",
+    "Preserve HLS governance, approvals, provenance, identity, capability and fail-closed behavior for privileged/live mutations.",
+    "Do not reuse stale approval identifiers or invent live credentials/secrets.",
+    "No production/live mutation merely to prove a path works when provenance/rollback/authorization is not established."
+  ],
+  "known_runtime_state": {
+    "2026-08-21": {
+      "hermes_processes": 7,
+      "hermes_pids": [29788, 39668, 22320, 46600, 53964, 20736, 32044],
+      "hermes_done_task_links": 0,
+      "control_plane_task_counts": {
+        "DONE": 0,
+        "CAPTURED": 7,
+        "RUNNING": 2,
+        "VERIFYING": 1,
+        "APPROVAL_REQUIRED": 11,
+        "APPROVED": 1,
+        "PLANNED": 1
+      },
+      "plugin_validation": {
+        "plugins": 8,
+        "skills": 31,
+        "status": "FAIL",
+        "blocking_error": "G:\\Homelab\\plugins\\hls-workflow-control\\.codex-plugin\\plugin.json missing"
+      }
+    },
+    "2026-08-20": {
+      "control_plane": {
+        "goals": 291,
+        "tasks": 48,
+        "agents": 16,
+        "routes": 20
+      },
+      "session_mesh_active_sessions": 0,
+      "running_rows_without_heartbeat": 4,
+      "delegation_ready": false
+    },
+    "2026-08-19": {
+      "verdict": "HLS_ORCHESTRATION_AZURE_RUNTIME_PARTIAL",
+      "forgejo_pr_53": "open and mergeable",
+      "litellm_models": 88,
+      "mcp_tools": 113,
+      "hermes": "PARTIAL",
+      "n8n_langflow_temporal": "AVAILABLE_UNUSED"
+    },
+    "2026-08-22_live_bridge_promotion": {
+      "control_plane_health": "127.0.0.1:8090 healthy",
+      "bridge_routes": "zero /api/v1/bridge/* routes exposed by live Control Plane",
+      "unused_current_approvals": 0,
+      "runtime_provenance": "live Control Plane compose/image differs from committed bridge candidate f1ef8f33; no verified provenance match or rollback artifact",
+      "credentials": "no production bridge credential issuer/rotation path; code fails closed without secret-mounted signing key and short-lived scoped worker token",
+      "temporal": "no bridge-only Temporal worker; generic worker reuse risks existing topology",
+      "reachability": "MCP and generic Temporal worker can reach Control Plane /health via host.docker.internal; bridge auth/routes remain unproven",
+      "forgejo_executor": "unsafe for delivery because active executor relies on stale hard-coded approval identifier rather than current Control Plane approval/capability binding",
+      "live_mutations_performed": false
+    }
+  },
+  "required_task_queue": [
+    {
+      "id": "HLS-RECONCILE-001",
+      "priority": "P0",
+      "title": "Full ChatGPT-Codex-HLS state reconciliation",
+      "goal": "Compare canonical Forgejo/Control Plane/Codex local task state against this handoff; deduplicate tasks; preserve completed evidence; identify missing/stale/duplicate/unowned rows; produce an executable delta rather than a documentation-only report.",
+      "acceptance": ["all live task IDs and agent/session IDs mapped", "stale RUNNING rows classified", "no task silently dropped", "one canonical owner and next action per open task"]
+    },
+    {
+      "id": "HLS-HOST-BRIDGE-002",
+      "priority": "P0",
+      "title": "Permanent ChatGPT-Codex bridge and Codex Host",
+      "goal": "Establish durable bidirectional handoff between ChatGPT and local Codex agents/host with identity, task correlation, acknowledgements, progress/result transport, reconnect/resume and auditable provenance.",
+      "acceptance": ["Codex Host reachable", "task submit/status/result roundtrip proven", "reconnect and resume proven", "no dependence on stale hard-coded approvals", "bridge can operate through supported ChatGPT/Codex Remote/App Server/MCP paths where appropriate"]
+    },
+    {
+      "id": "HLS-BRIDGE-LIVE-003",
+      "priority": "P0",
+      "title": "Close bridge live-promotion gaps",
+      "goal": "Resolve missing live /api/v1/bridge/* routes, runtime provenance/rollback, production credential issuer+rotation, bridge-only Temporal worker and Forgejo executor approval binding before live promotion.",
+      "acceptance": ["bridge routes live and authenticated", "short-lived scoped worker token path", "dedicated worker topology", "verified rollback artifact", "current approval/capability binding", "negative auth tests pass"]
+    },
+    {
+      "id": "HLS-CONTEXT-004",
+      "priority": "P0",
+      "title": "Maximize and verify model context configuration",
+      "goal": "Audit actual supported context/model metadata and configure Sol, Terra, Luna and GPT-5.3 Codex/Spark lanes for maximum supported usable context without inventing unsupported values; verify compaction, token accounting and per-session limits.",
+      "acceptance": ["model metadata sourced from current installed/runtime capability", "max context values verified", "fallback metadata warnings eliminated", "context usage visible per session", "long-session compaction continuity tested"]
+    },
+    {
+      "id": "HLS-PLUGIN-005",
+      "priority": "P0",
+      "title": "Repair HLS plugin marketplace validation",
+      "goal": "Fix hls-workflow-control plugin packaging so .codex-plugin/plugin.json and related metadata are structurally correct; re-run full 8-plugin/31-skill validation.",
+      "acceptance": ["marketplace validation PASS", "hls-workflow-control manifest present and schema-valid", "all plugin/skill paths resolvable", "installer validation exits 0"]
+    },
+    {
+      "id": "HLS-CONTROL-006",
+      "priority": "P0",
+      "title": "Control Plane, session mesh and heartbeat repair",
+      "goal": "Reconcile RUNNING rows without heartbeat, active_sessions=0 mismatch, Hermes process/task binding and delegation_ready=false; ensure lifecycle state transitions reflect reality.",
+      "acceptance": ["every running agent has heartbeat/session/task binding", "stale rows terminated or reconciled with evidence", "session mesh reports active work correctly", "delegation readiness has explicit blockers or PASS"]
+    },
+    {
+      "id": "HLS-PROVIDER-007",
+      "priority": "P1",
+      "title": "Provider routing and watcher completion",
+      "goal": "Complete ROLE_LANES/provider-watch coverage, add/restore missing Backup2 watcher lane, verify fresh <=1800s health evidence and multi-provider failover across intended roles.",
+      "acceptance": ["Primary+Backup1+Backup2 watcher coverage", "all configured lanes fresh or explicitly quarantined", "failover tests", "no silent fallback to wrong model"]
+    },
+    {
+      "id": "HLS-DASHBOARD-008",
+      "priority": "P1",
+      "title": "Agent fleet and live model usage dashboard",
+      "goal": "Expose agents, task/session linkage, state, last heartbeat, route/model, tokens, context utilization, quota/rate-limit usage and provenance in the Operator Dashboard/Codex box.",
+      "acceptance": ["per-agent/task live status", "per-model/session tokens/context", "quota/rate-limit visibility", "stale/unknown clearly marked", "mobile-safe UI"]
+    },
+    {
+      "id": "HLS-AGENT-009",
+      "priority": "P1",
+      "title": "Agent identity, concurrency and worktree discipline",
+      "goal": "Give all agents stable identities/names, explicit ownership, overlap detection, file/task leases, isolated worktrees and anti-doc-spam completion rules.",
+      "acceptance": ["identity registry", "task/file collision prevention", "worktree cleanup lifecycle", "working-code/test completion gates", "no uncontrolled .md/.txt status generation"]
+    },
+    {
+      "id": "HLS-BENCH-010",
+      "priority": "P1",
+      "title": "Input-output fidelity and route benchmark",
+      "goal": "Benchmark prompts/instructions/intent versus delivered results/outcomes across local and frontier provider routes for coding, administration, documents, UI automation, system analysis and engineering workloads.",
+      "acceptance": ["repeatable benchmark corpus", "quality/fidelity/error/latency/token metrics", "route recommendation matrix", "regression gate"]
+    },
+    {
+      "id": "HLS-UIAUTO-011",
+      "priority": "P1",
+      "title": "Record/replay UI automation and privileged allowlist",
+      "goal": "Implement governed Windows UI automation using Win32 control IDs plus pywinauto win32/UIA, workflow recording/replay and a traceable allowlist for predefined privileged PowerShell/UAC operations without constant intrusive prompts.",
+      "acceptance": ["record and replay deterministic workflows", "four-display aware", "predefined privileged actions auditable", "deny-by-default outside allowlist", "failure recovery and screenshots/log evidence"]
+    },
+    {
+      "id": "HLS-NET-012",
+      "priority": "P1",
+      "title": "Network inventory and topology management",
+      "goal": "Complete device/IP/MAC/lease inventory, searchable topology graph, standards-based diagram/export and drift detection integrated into HLS network management.",
+      "acceptance": ["device inventory", "IP/MAC/lease correlation", "topology relationships", "search/inspect", "standards-aligned export"]
+    },
+    {
+      "id": "HLS-SEC-013",
+      "priority": "P1",
+      "title": "Privileged browser/vault agent lane",
+      "goal": "Define and implement a separate identity-isolated privileged agent lane for operator-authorized browser sessions and vault synchronization, with narrow capability boundaries, explicit provenance and no cross-agent secret sharing.",
+      "acceptance": ["separate identity and process boundary", "operator-authorized browser-session workflow", "vault update path", "no secret broadcast to fleet", "complete audit trail"]
+    },
+    {
+      "id": "HLS-FINN-WIN-014",
+      "priority": "P2",
+      "title": "Finish Finn Windows 11 media automation correctness",
+      "goal": "Reconcile the Windows 11 ISO/USB builder against the agreed offline/OOBE requirements, validate syntax and ensure local-account/no-internet path, privacy settings, offline installers and clean-partition mode are actually present and testable.",
+      "acceptance": ["OOBE without internet proven", "Finn + local Administrator flow", "offline software folder", "clean install option", "ISO/hash/boot validation", "syntax tests"]
+    }
+  ],
+  "requested_execution_model": {
+    "mode": "parallel where independent",
+    "recommended_lanes": [
+      "reconcile-control-plane",
+      "bridge-host-live",
+      "context-provider-routing",
+      "plugins-dashboard-agent-fleet",
+      "ui-automation-network-security",
+      "windows-media"
+    ],
+    "rule": "Do not start overlapping write tasks against the same files/worktree. Use analysis-only reconnaissance first if canonical HLS source is not mounted."
+  },
+  "first_action_for_codex": "Determine whether the canonical G:\\Homelab/Forgejo workspace is actually mounted/reachable in the current Codex execution environment. If yes, reconcile and start independent P0 lanes immediately using isolated worktrees. If not, return BLOCKED_SOURCE_VISIBILITY with the exact missing connection and do not write speculative HLS implementation into this legacy transport repository."
+}
