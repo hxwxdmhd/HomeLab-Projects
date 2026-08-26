@@ -1,0 +1,14 @@
+{
+  "schema_version": 2,
+  "artifact": "hls-pr83-host-gate-bundle-v2",
+  "canonical": false,
+  "transport_only": true,
+  "safety": [
+    "HTTP GET only",
+    "read-only git only",
+    "no approval inference",
+    "no promotion/merge/restart/worker registration/execution creation",
+    "no Forgejo mutation",
+    "probe response bodies stored only as hashes"
+  ]
+}
