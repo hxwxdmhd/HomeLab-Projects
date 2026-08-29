@@ -1,0 +1,272 @@
+name: HLS Local Hub v0.1.1 real validation
+
+on:
+  push:
+    branches: [hls-local-hub-validation-v0.1.1-20260829]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_PARTS: validation/hls-local-hub-v0.1.1-source.b64.part-
+  SOURCE_SHA256: f25bf8b21fbf87f39170c7a475a7ee37977d2a9e942ed53e0d9907713a86a386
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: validation/hls-local-hub-v0.1.1-source.b64.part-00
+      - name: Reconstruct exact candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat "${SOURCE_PARTS}"* | base64 --decode > candidate.tar.gz
+          echo "${SOURCE_SHA256}  candidate.tar.gz" | sha256sum -c -
+          tar -xzf candidate.tar.gz
+      - name: Ruff, tests and release validator
+        working-directory: hls-local-hub
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[dev]'
+          test "$(ruff --version)" = 'ruff 0.16.5'
+          ruff check .
+          ruff format --check .
+          PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider
+          find . -type d -name __pycache__ -prune -exec rm -rf {} +
+          python scripts/validate_release.py --root .
+          python scripts/build_release.py --root . --output-dir ../quality-release
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Reconstruct exact candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat "${SOURCE_PARTS}"* | base64 --decode > candidate.tar.gz
+          echo "${SOURCE_SHA256}  candidate.tar.gz" | sha256sum -c -
+          tar -xzf candidate.tar.gz
+      - name: Prepare isolated data and environment
+        working-directory: hls-local-hub
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .ci-data/{objects,work,exports,inbox,hf-cache,postgres,registry}
+          chmod -R a+rwx .ci-data
+          cat > .env <<EOF
+          HLS_HUB_DATA_ROOT=${GITHUB_WORKSPACE}/hls-local-hub/.ci-data
+          HLS_HUB_API_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+          HLS_HUB_POSTGRES_PASSWORD=ci-postgres-password
+          HLS_HUB_HOST_EXPORT_ROOT=${GITHUB_WORKSPACE}/hls-local-hub/.ci-data/exports
+          HLS_HUB_HF_TOKEN=
+          HLS_HUB_REQUIRE_READ_AUTH=false
+          HLS_HUB_MAX_MIRROR_BYTES=536870912
+          HLS_HUB_MAX_ARCHIVE_BYTES=536870912
+          HLS_HUB_MAX_ARCHIVE_FILES=10000
+          HLS_HUB_REGISTRY_INTERNAL=registry:5000
+          HLS_HUB_REGISTRY_PUBLIC=localhost:5050
+          HLS_HUB_REGISTRY_TLS_VERIFY=false
+          HLS_HUB_OCI_SOURCE_TLS_VERIFY=true
+          HLS_HUB_OCI_COPY_RETRY_TIMES=3
+          HLS_HUB_OCI_COPY_TIMEOUT_SECONDS=1200
+          HLS_HUB_OCI_VERIFY_AFTER_COPY=true
+          EOF
+          docker compose --env-file .env config --quiet
+      - name: Real Docker build and healthy Compose start
+        working-directory: hls-local-hub
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker version
+          docker compose version
+          docker compose --env-file .env build --pull \
+            --build-arg APP_VERSION=0.1.1 \
+            --build-arg VCS_REF=${GITHUB_SHA} \
+            --build-arg BUILD_DATE=2026-08-29T00:00:00Z
+          test "$(docker image inspect hls-local-hub:0.1.1 --format '{{.Config.User}}')" = hls
+          docker compose --env-file .env up -d --wait --wait-timeout 600
+      - name: Real API, HF-client, Registry and Skopeo OCI test
+        working-directory: hls-local-hub
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose --env-file .env exec -T api \
+            python /app/scripts/integration_smoke.py \
+              --base-url http://api:8095 \
+              --registry-url http://registry:5000 \
+              --inbox /var/lib/hls-hub/inbox \
+              --output /var/lib/hls-hub/exports/ci-integration-evidence.json \
+              --oci-source registry.k8s.io/pause:3.10
+          curl --fail --silent --show-error -D ci-registry-headers.txt \
+            http://127.0.0.1:5050/v2/ -o ci-registry-body.json
+          grep -i '^Docker-Distribution-Api-Version: registry/2.0' ci-registry-headers.txt
+          {
+            docker version
+            docker compose version
+            docker compose --env-file .env exec -T api python --version
+            docker compose --env-file .env exec -T api skopeo --version
+            docker compose --env-file .env exec -T api python -c 'import hls_hub; print(hls_hub.__version__)'
+          } > ci-toolchain.txt
+      - name: Collect logs
+        if: always()
+        working-directory: hls-local-hub
+        shell: bash
+        run: docker compose --env-file .env logs --no-color > ci-compose.log 2>&1 || true
+      - name: Upload Docker and OCI evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: hls-local-hub-v0.1.1-docker-oci
+          if-no-files-found: warn
+          path: |
+            hls-local-hub/.ci-data/exports/ci-integration-evidence.json
+            hls-local-hub/ci-*.txt
+            hls-local-hub/ci-*.json
+            hls-local-hub/ci-*.log
+      - name: Stop stack
+        if: always()
+        working-directory: hls-local-hub
+        shell: bash
+        run: docker compose --env-file .env down --volumes --remove-orphans || true
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        powershell: ['5.1', '7.6.5']
+    name: Windows PowerShell ${{ matrix.powershell }} installer
+    steps:
+      - uses: actions/checkout@v7
+      - name: Reconstruct exact candidate
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $parts = Get-ChildItem validation -Filter 'hls-local-hub-v0.1.1-source.b64.part-*' | Sort-Object Name
+          $encoded = ($parts | ForEach-Object { Get-Content $_.FullName -Raw }) -join ''
+          [IO.File]::WriteAllBytes('candidate.tar.gz', [Convert]::FromBase64String($encoded))
+          $actual = (Get-FileHash candidate.tar.gz -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $env:SOURCE_SHA256) { throw "Candidate hash mismatch: $actual" }
+          tar.exe -xzf candidate.tar.gz
+          if ($LASTEXITCODE -ne 0) { throw "tar failed: $LASTEXITCODE" }
+      - name: Acquire exact PowerShell 7.6.5
+        if: matrix.powershell == '7.6.5'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $uri = 'https://github.com/PowerShell/PowerShell/releases/download/v7.6.5/PowerShell-7.6.5-win-x64.zip'
+          $zip = Join-Path $env:RUNNER_TEMP 'PowerShell-7.6.5-win-x64.zip'
+          Invoke-WebRequest $uri -OutFile $zip
+          $actual = (Get-FileHash $zip -Algorithm SHA256).Hash
+          $expected = '32EB8F6CDCE08F86E987D625A2733E54AC3E289AE7E1621B14C0B5BCEC2434EA'
+          if ($actual -ne $expected) { throw "PowerShell ZIP hash mismatch: $actual" }
+          Expand-Archive $zip (Join-Path $env:RUNNER_TEMP 'pwsh-7.6.5') -Force
+      - name: Parse and execute installer
+        shell: powershell
+        working-directory: hls-local-hub
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $evidence = "ci-windows-powershell-${{ matrix.powershell }}.txt"
+          if ('${{ matrix.powershell }}' -eq '5.1') {
+              if ($PSVersionTable.PSVersion.Major -ne 5) { throw "Expected 5.1, got $($PSVersionTable.PSVersion)" }
+              .\tests\windows\Test-Installer.ps1 -ProjectRoot $PWD 2>&1 | Tee-Object $evidence
+          } else {
+              $pwsh = Join-Path $env:RUNNER_TEMP 'pwsh-7.6.5\pwsh.exe'
+              & $pwsh -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\tests\windows\Test-Installer.ps1 -ProjectRoot $PWD 2>&1 | Tee-Object $evidence
+              if ($LASTEXITCODE -ne 0) { throw "PowerShell 7.6.5 test failed: $LASTEXITCODE" }
+          }
+      - name: Upload Windows evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: hls-local-hub-v0.1.1-windows-${{ matrix.powershell }}
+          if-no-files-found: warn
+          path: hls-local-hub/ci-windows-*.txt
+
+  release:
+    needs: [quality, docker, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Reconstruct exact candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat "${SOURCE_PARTS}"* | base64 --decode > candidate.tar.gz
+          echo "${SOURCE_SHA256}  candidate.tar.gz" | sha256sum -c -
+          tar -xzf candidate.tar.gz
+      - name: Rebuild twice, compare, extract and retest
+        working-directory: hls-local-hub
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[dev]'
+          python scripts/build_release.py --root . --output-dir ../release-a
+          rm -f RELEASE_MANIFEST.sha256
+          python scripts/build_release.py --root . --output-dir ../release-b
+          cmp ../release-a/hls-local-hub-v0.1.1.zip ../release-b/hls-local-hub-v0.1.1.zip
+          cmp ../release-a/hls-local-hub-v0.1.1.tar.gz ../release-b/hls-local-hub-v0.1.1.tar.gz
+          (cd ../release-a && sha256sum -c hls-local-hub-v0.1.1.sha256)
+          mkdir -p ../extracted/zip ../extracted/tar
+          unzip -q ../release-a/hls-local-hub-v0.1.1.zip -d ../extracted/zip
+          tar -xzf ../release-a/hls-local-hub-v0.1.1.tar.gz -C ../extracted/tar
+          for root in ../extracted/zip/hls-local-hub ../extracted/tar/hls-local-hub; do
+            python "$root/scripts/validate_release.py" --root "$root" --require-manifest
+            tmp="$(mktemp -d)"
+            HLS_HUB_DATABASE_URL="sqlite:///$tmp/hub.db" \
+            HLS_HUB_STORAGE_ROOT="$tmp/objects" HLS_HUB_WORK_ROOT="$tmp/work" \
+            HLS_HUB_EXPORT_ROOT="$tmp/exports" HLS_HUB_INBOX_ROOT="$tmp/inbox" \
+            HLS_HUB_HF_CACHE_ROOT="$tmp/hf-cache" PYTHONPATH="$root/src" \
+              python -m pytest -q -p no:cacheprovider "$root/tests"
+            rm -rf "$tmp"
+          done
+          diff -u \
+            <(cd ../extracted/zip && find hls-local-hub -type f -print0 | sort -z | xargs -0 sha256sum) \
+            <(cd ../extracted/tar && find hls-local-hub -type f -print0 | sort -z | xargs -0 sha256sum)
+      - name: Write CI verdict
+        shell: bash
+        env:
+          QUALITY: ${{ needs.quality.result }}
+          DOCKER: ${{ needs.docker.result }}
+          WINDOWS: ${{ needs.windows.result }}
+        run: |
+          python - <<'PY'
+          import json, os
+          jobs = {k.lower(): os.environ[k] for k in ('QUALITY', 'DOCKER', 'WINDOWS')}
+          if set(jobs.values()) != {'success'}:
+              raise SystemExit(jobs)
+          doc = {
+              'schema': 'hls-hub.ci-verdict.v1', 'verdict': 'PASS', 'version': '0.1.1',
+              'repository': os.environ['GITHUB_REPOSITORY'], 'commit': os.environ['GITHUB_SHA'],
+              'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'jobs': jobs,
+              'real_gates': ['ruff_0_16_5', 'docker_build', 'compose_up_wait', 'registry_3_1_1',
+                'skopeo_copy_all_preserve_digests', 'oci_digest_verification',
+                'windows_powershell_5_1', 'powershell_7_6_5', 'deterministic_rebuild']
+          }
+          with open('release-a/hls-local-hub-v0.1.1-ci-verdict.json', 'w', encoding='utf-8') as f:
+              json.dump(doc, f, indent=2, sort_keys=True); f.write('\n')
+          print(json.dumps(doc, indent=2, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hls-local-hub-v0.1.1-validated-release
+          if-no-files-found: error
+          path: release-a/*
