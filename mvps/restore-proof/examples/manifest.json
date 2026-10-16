@@ -1,0 +1,11 @@
+{
+  "format": "restore-proof-manifest-v1",
+  "root_name": "sample-data",
+  "files": [
+    {
+      "path": "hello.txt",
+      "size": 31,
+      "sha256": "REGENERATE_WITH_CLI"
+    }
+  ]
+}

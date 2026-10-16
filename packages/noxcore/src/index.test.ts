@@ -23,3 +23,33 @@ describe('plugin system', () => {
     expect(res.body).toEqual({ message: 'echo' });
   });
 });
+
+describe('product registry', () => {
+  it('preserves all entries across five products', async () => {
+    const products = await request(app).get('/api/products');
+    const projects = await request(app).get('/api/projects?limit=200');
+    expect(products.status).toBe(200);
+    expect(products.body.items).toHaveLength(5);
+    expect(products.body.items.reduce((n: number, p: { project_count: number }) => n + p.project_count, 0)).toBe(projects.body.total);
+    expect(projects.body.items).toHaveLength(146);
+  });
+  it('filters projects and reports catalog state honestly', async () => {
+    const res = await request(app).get('/api/projects?product=operations&q=compose-guardian');
+    expect(res.status).toBe(200);
+    expect(res.body.total).toBe(1);
+    expect(res.body.items[0].evidence.runtime_verified).toBe(false);
+  });
+  it.each(['/api/projects?limit=201', '/api/projects?limit=', '/api/projects?limit=1e2', '/api/projects?product=missing', '/api/projects?q[x]=bad', '/api/projects?offset=-1'])('rejects invalid query %s', async (url) => {
+    expect((await request(app).get(url)).status).toBe(400);
+  });
+  it('returns a project by stable ID and 404 for unknown IDs', async () => {
+    expect((await request(app).get('/api/projects/ADM-02')).body.name).toBe('compose-guardian');
+    expect((await request(app).get('/api/projects/unknown')).status).toBe(404);
+  });
+  it('exposes workflow definitions without activating them', async () => {
+    const res = await request(app).get('/api/workflows');
+    expect(res.status).toBe(200);
+    expect(res.body.active).toBe(false);
+  });
+});
+

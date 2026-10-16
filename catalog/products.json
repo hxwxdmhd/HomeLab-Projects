@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "products": [
+    {
+      "id": "operations",
+      "name": "HLS Operations",
+      "purpose": "Diagnose, Konfiguration, Backup und nachvollziehbare Prüfungen",
+      "modules": [
+        "compose-guardian",
+        "restore-proof",
+        "project-registry"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "name": "HLS Knowledge",
+      "purpose": "Exporte, Quellen, Memory und Kontext mit Provenienz",
+      "modules": []
+    },
+    {
+      "id": "learning",
+      "name": "HLS Learning",
+      "purpose": "Offline lernen, üben und Fortschritt exportieren",
+      "modules": []
+    },
+    {
+      "id": "personal",
+      "name": "HLS Personal",
+      "purpose": "Eigene Projekte, Aufgaben und Dokumente organisieren",
+      "modules": []
+    },
+    {
+      "id": "labs",
+      "name": "HLS Labs",
+      "purpose": "Isolierte Experimente für KI, Daten, CAD und Medien",
+      "modules": []
+    }
+  ]
+}

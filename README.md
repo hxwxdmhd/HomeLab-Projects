@@ -1,67 +1,40 @@
-🔧 homelab-hq — The HomeLab Command Center
+# HomeLab Projects · HLS product workspace
 
-Description (short version):
+A modular workspace for independently usable tools and a shared project registry. Current scope: a NoxCore API, a five-product catalog, two imported Python MVPs, lifecycle/task specifications and local-only demo configuration.
 
-> A modular, self-hosted ecosystem of automation tools, dashboards, and scripts built for taming the chaos of modern home networks — crafted by a sysadmin for sysadmins.
+**146 catalog entries are not 146 implemented apps.** Each entry states whether source is included. Existing projects stay independent until their APIs, data models and licenses have been compared.
 
+## Products
 
+| Product | Scope | Current implementation |
+|---|---|---|
+| Operations | Diagnosis, configuration, backup and release evidence | Registry API, Compose Guardian, Restore Proof |
+| Knowledge | Chat exports, provenance and context | Catalog and roadmap |
+| Learning | Offline courses, practice and progress | Catalog and roadmap |
+| Personal | Projects, tasks and documents | Catalog and roadmap |
+| Labs | AI, data, CAD and media experiments | Catalog and roadmap |
 
-Extended Description (for the README or GitHub repo tagline):
+## Run
 
-> 
+Node.js 22+ and npm: `npm ci`, `npm test`, `npm run build`, `npm start`.
+The API binds to loopback by default. `GET /health`, `/health/version`, `/api/products`, `/api/projects`, `/api/projects/ADM-02` and `/api/workflows` are available. Example filter: `/api/projects?product=operations&q=backup&limit=20`. The API is read-only and intended for local development, without authentication or live integrations.
 
-Welcome to homelab-hq — your central hub for managing, hardening, and customizing every aspect of your home infrastructure. Built with reliability, automation, and ADHD-friendly UX in mind, this repo unifies tools, scripts, and dashboards into a fully self-hosted command center for power users, tinkerers, and modern digital custodians.
+Python 3.12+: `python -m pip install -r requirements-dev.txt`, then `python -m unittest discover -s tests -v`. Individual MVP commands and limitations are documented under `mvps/`.
 
+## Structure
 
----
+- `catalog/`: sanitized project/product inventory.
+- `packages/noxcore/`: Express API and existing echo plugin.
+- `packages/product-platform/`: dependency-free registry and lifecycle validation.
+- `mvps/`: independently usable Python tools with retained licenses.
+- `tasks/`: task backlog covering all catalog entries.
+- `workflows/`: lifecycle and manually initiated workflow contracts.
+- `config/`: non-identifying example settings; live integrations disabled.
+- `design/`: product journeys, design brief and visual-selection status.
+- `docs/`: architecture, configuration, provenance and verification.
 
-🧱 Core Pillars:
+## Design status
 
-🛠️ Proxmox & VM Automation – Fully-scripted deployment, init scripts, firewall roles, and lifecycle control
+Three visual directions are being prepared for selection. No finished unified frontend, account synchronization, production deployment or remote workstation connection is claimed. See [product strategy](docs/PRODUCT_STRATEGY.md), [development plan](docs/DEV_PLAN.md) and [configuration](docs/CONFIG.md).
 
-📡 Network Ops – Secure remote access (VPN), IP/DNS conventions, traffic visualization, and device monitoring
-
-🧠 ADHD-Friendly UX – Themed dashboards, profile-based configuration, mobile QR views, and gamified workflows
-
-🔐 Security First – Local PKI (mkcert), .htaccess auth, hardened defaults, and regular backup snapshots
-
-⚙️ Local AI Integration – VS Code + Ollama LLM tooling, with local Copilot alternatives and context awareness
-
-
-
----
-
-🧩 What's Inside:
-
-setup/ → PowerShell + Bash + Ansible scripts for automating install/config
-
-dashboards/ → Web-based interfaces (HTML/PHP/React) for system insights
-
-plugins/ → Modular add-ons for features like Nextcloud, Grafana, SFTP, etc.
-
-docs/ → Technical breakdowns, architecture diagrams, install guides
-
-tools/ → Utility scripts for health checks, backups, resets, and onboarding
-
-
-
----
-
-📦 Ideal For:
-
-Home server junkies who want total control without total burnout
-
-Sysadmins seeking repeatable, portable infra templates
-
-Devs building self-hosted SaaS for their own life
-
-Anyone managing a home network that’s gone full enterprise™
-
-
-
----
-
-🚀 TL;DR
-
-> This is not just a repo — it’s your new HomeLab HQ.
-Take the wheel. Automate. Monitor. Harden. Own your infrastructure.
+Existing root GPL-3.0 and imported component licenses apply; see [source provenance](docs/provenance/SOURCE_IMPORTS.md).

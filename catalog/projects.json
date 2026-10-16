@@ -1,0 +1,2198 @@
+{
+  "schema_version": 1,
+  "inventory_date": "2026-10-16",
+  "entry_count": 146,
+  "notice": "Catalog entries include concepts, modules, integrations and prototypes; they are not 146 implemented applications.",
+  "projects": [
+    {
+      "id": "ADM-01",
+      "name": "astro-data-ops",
+      "product_id": "operations",
+      "priority": "Spezial",
+      "scope": "FITS-Datensatzmanifest mit Checksums, Provenienz und resumierbarem Download",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "ADM-02",
+      "name": "compose-guardian",
+      "product_id": "operations",
+      "priority": "P0",
+      "scope": "Docker Compose YAML offline linten, Risk-Report und SARIF erzeugen",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "source_imported",
+      "source_path": "mvps/compose-guardian",
+      "evidence": {
+        "historical_status": "BESTEHENDE_TESTFUNKTIONEN_HEUTE_PASS",
+        "runtime_verified": false
+      },
+      "next_action": "Run documented checks and review release scope"
+    },
+    {
+      "id": "ADM-03",
+      "name": "dns-tls-mail-doctor",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "DNS/TCP/TLS/SMTP/IMAP Diagnose mit Fehlerbaum und JSON",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "ADM-04",
+      "name": "homelab-game-day",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "Sandbox-only Ausfallübung mit Dry-Run und Evidenzlog",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "ADM-05",
+      "name": "identity-acl-auditor",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "Windows/Linux ACL- und Admin-Gruppen-Report read-only",
+      "merge_cluster": "C06",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "ADM-06",
+      "name": "iis-apache-config-auditor",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "IIS/Apache-Konfiguration offline validieren, Findings ausgeben",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "ADM-07",
+      "name": "incident-evidence-kit",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "Lokale Incident-Artefakte bereinigt mit Hashmanifest bündeln",
+      "merge_cluster": "C06",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "ADM-08",
+      "name": "kev-patch-prioritizer",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "Inventar gegen CISA-KEV-kompatiblen Feed priorisieren",
+      "merge_cluster": "C07",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "ADM-09",
+      "name": "ops-baseline-auditor",
+      "product_id": "operations",
+      "priority": "P0",
+      "scope": "Windows/Linux Baseline-/Drift-Report read-only als HTML und JSON",
+      "merge_cluster": "C06",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "ADM-10",
+      "name": "otel-homeops",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "Collector-Konfiggenerator und statischer Sicherheitscheck",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "ADM-11",
+      "name": "public-sector-it-simlab",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "Deterministische Helpdesk-/Admin-Cases mit Bewertungsreport",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "ADM-12",
+      "name": "repo-trust-dashboard",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "GitHub-/Forgejo-Repo-Hygiene read-only prüfen",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "ADM-13",
+      "name": "restore-proof",
+      "product_id": "operations",
+      "priority": "P0",
+      "scope": "Isolierte Restore-Probe für ZIP/Dateien/SQLite mit Integritätsbeleg",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "source_imported",
+      "source_path": "mvps/restore-proof",
+      "evidence": {
+        "historical_status": "BESTEHENDE_TESTFUNKTIONEN_HEUTE_PASS",
+        "runtime_verified": false
+      },
+      "next_action": "Run documented checks and review release scope"
+    },
+    {
+      "id": "ADM-14",
+      "name": "service-dependency-mapper",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "Docker-Compose-/Caddy-Servicegraph und Auswirkungsanalyse",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "ADM-15",
+      "name": "support-bundle-redactor",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "Support-Bundles mit konfigurierbarer Redaction & Hashprovenienz",
+      "merge_cluster": "C06",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-01",
+      "name": "sentinel-code-agent",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Workspace-scoped Codebearbeitung mit erlaubten Checks, Redaction und Audit",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-02",
+      "name": "mcp-secure-server-suite",
+      "product_id": "labs",
+      "priority": "P0",
+      "scope": "3 isolierte MCP-Tools: Dateizugriff, read-only SQLite, erlaubte HTTPS-Hosts",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-03",
+      "name": "handoff-browser-agent",
+      "product_id": "personal",
+      "priority": "P1",
+      "scope": "Playwright-Ablauf mit Domain-Allowlist und HITL-Freigabe",
+      "merge_cluster": "C13",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-04",
+      "name": "pulse-realtime-voice-agent",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Offline-Streaming-Voice-Demo mit VAD, Cancel und Latenzmetriken",
+      "merge_cluster": "C12",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-05",
+      "name": "atlas-multimodal-doc-agent",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "PDF-Text/Tabellen/Bilder extrahieren mit Seiten- und Elementbelegen",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-06",
+      "name": "mnemosyne-agent-memory",
+      "product_id": "knowledge",
+      "priority": "P0",
+      "scope": "Lokale SQLite-Memory mit TTL, Löschen, Provenienz und Retrieval",
+      "merge_cluster": "C01",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-07",
+      "name": "evalgate-ai-cicd",
+      "product_id": "labs",
+      "priority": "P0",
+      "scope": "Regression-Gate mit JSON/JUnit, Baselinevergleich und Github Actions",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-08",
+      "name": "promptshield-redteam-scanner",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Defensiver Prompt-Injection-Selbsttest nur erlaubter Targets + SARIF",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-09",
+      "name": "budgetroute-model-router",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Offline-Modellrouter mit Budgetlimit, Policy und Fallback, synthetische Tarife",
+      "merge_cluster": "C08",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-10",
+      "name": "qlora-domain-lab",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Synthetic-Data + CPU-LoRA-Demo, reale GPU-Trainingsspur optional",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-11",
+      "name": "reflex-agentic-rag",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Kleines Hybrid-RAG mit Retry, Support-Critique und Zitatketten",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-12",
+      "name": "ai-observability-control-room",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "LLM-Trace-, Kosten- und Latenzmetriken anhand Demo-Läufe",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-13",
+      "name": "quorum-multi-agent-swarm",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Deterministische Mehragentenentscheidungen mit Konflikt- und Quorumlog",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-14",
+      "name": "edgebrain-offline-ai",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Offline-PWA mit lokalem int8 Intent-Modell und Outbox",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AI-15",
+      "name": "agent-escrow-commerce",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Simulation verhandelnder Agenten ausschließlich mit SIM-Testcredits",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "LOKAL_TEST_HISTORISCH",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-01",
+      "name": "HLS Core / Control Plane / Dashboard",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Health-/Status-Demo aus synthetischen Fixtures, kein Live-Control",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-02",
+      "name": "HLS MCP Core / Retrieval / OpenWebUI / Ollama / Qdrant",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Read-only MCP-Statusadapter mit lokalen Fake-Services",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-03",
+      "name": "HLS Hermes Multi-Agent Runtime",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Dry-run Rollenrouter mit Ausführungs- und Entscheidungstrace",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "UNVERIFIZIERT",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-04",
+      "name": "Qwen Runtime / Multi-GPU / Distillation",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Reproduzierbarer Offline-Benchmark ohne Host/Cloudpflicht",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "PLAN_TEILARTEFAKTE",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-05",
+      "name": "HLS Forgejo / Scoped Write Executor / CI",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Scope-gated Repo-Writer mit Fake-Repo und Dry-run",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-06",
+      "name": "HLS n8n 23-Workflow Bundle",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "5 exportierbare harmlose Workflow-Templates mit Mock-Sinks",
+      "merge_cluster": "C14",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "DEFINITIONEN_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-07",
+      "name": "HLS Monitoring / Health / Incidents",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "Read-only incident status board mit Fixtures",
+      "merge_cluster": "C06",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-08",
+      "name": "NoxSuite / NoxCore / NoxGuard / NoxPanel",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "Read-only Netzwerk- und Sicherheitsstatusauszug als eigenständige App",
+      "merge_cluster": "C05",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "GITHUB_CODE_VORHANDEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-09",
+      "name": "Sovereign OS / NoxLedger / FinanceOS Konzepte",
+      "product_id": "operations",
+      "priority": "P3",
+      "scope": "Nur Dokumentation und Architecture Decision Records veröffentlichen",
+      "merge_cluster": "C05",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "KONZEPT_UNVERIFIZIERT",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-10",
+      "name": "Training Workspace IT Ops Third-Party Stack Templates",
+      "product_id": "operations",
+      "priority": "P3",
+      "scope": "Generisches Docker-Compose-Lab ohne Pioneer-Daten",
+      "merge_cluster": "C14",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "DRITTSOFTWARE_INTEGRATION",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-11",
+      "name": "HS Workstation Backup & Migration Control Center",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Nicht-destruktiver Storage-Inventory-Planer mit Dummy-Daten",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-12",
+      "name": "Canon MX525 Scan Workflow",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "Lokaler Scanner-Inbox-Router mit Dummy-PDFs",
+      "merge_cluster": "C14",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "KONZEPT",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-13",
+      "name": "Operator Workbook / Google Workspace OS",
+      "product_id": "personal",
+      "priority": "P2",
+      "scope": "Neutralisierte Sheets-Templates mit Beispieldaten",
+      "merge_cluster": "C03",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-14",
+      "name": "OperatorOS Windows Portable WPF",
+      "product_id": "personal",
+      "priority": "P1",
+      "scope": "Windows Portable Viewer für eigene lokale Aufgabenlisten",
+      "merge_cluster": "C03",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-15",
+      "name": "OperatorOS WebApp / PWA",
+      "product_id": "personal",
+      "priority": "P1",
+      "scope": "Login-freie offline Demo mit Task-State und Import/Export",
+      "merge_cluster": "C03",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "DEPLOYMENT_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-16",
+      "name": "CareerOS v1/v2 Dashboard",
+      "product_id": "personal",
+      "priority": "P1",
+      "scope": "Offline-Jobtracker mit Demo-Datensatz und CSV-Export",
+      "merge_cluster": "C03",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "DEPLOYMENT_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-17",
+      "name": "CAREER_PIPELINE / Bewerbungsnachweise",
+      "product_id": "personal",
+      "priority": "P1",
+      "scope": "CSV-basierter Application Tracker ohne externe Credentials",
+      "merge_cluster": "C03",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-18",
+      "name": "Personal Personal IT Platform / Portfolio",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Öffentliche Portfolio-Site ohne privaten Recruiter-Backend-Zugang",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "DEPLOYMENT_TEILTEST",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-19",
+      "name": "Private Document Reader",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Lokalhost-only dateibasierte Dokumentanzeige; keine Public Demo",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-20",
+      "name": "Obsidian Vault / Drive Knowledge Sync",
+      "product_id": "knowledge",
+      "priority": "P2",
+      "scope": "Markdown-Export/Knowledge Graph ausschließlich mit Fixtures",
+      "merge_cluster": "C01",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-21",
+      "name": "Training Workspace Portable Suite",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Generische Offline-Windows-Portable-Demosuite mit Dummyassets",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-22",
+      "name": "Training Workspace IT Ops Docker Runbooks",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Anonymisierte Install-/Uninstall-Runbooks und Sample-Stack",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "PAKET_VORBEREITET",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-23",
+      "name": "Training Workspace NetworkDiag.ps1",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Read-only Windows-Netzwerkdiagnose mit CSV/HTML",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "QUELLPAKET_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-24",
+      "name": "Training Workspace n8n N8N-012/N8N-014",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Generische Mock-Workflow-Dateien",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "KONFIG_INAKTIV",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-25",
+      "name": "Operator Workbook I18N DE/EN",
+      "product_id": "personal",
+      "priority": "P3",
+      "scope": "Template-Sprachwechsel als kleines UI-Demo",
+      "merge_cluster": "C03",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "KONZEPT",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-26",
+      "name": "Personal Context Hub / Notebook Kernel v1.1",
+      "product_id": "knowledge",
+      "priority": "P0",
+      "scope": "Lokal SQLite/FTS5-Chatnotizen importieren und durchsuchen",
+      "merge_cluster": "C01",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-27",
+      "name": "Multi-Provider Notebook Hub",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Lokaler Provider-agnostischer Adaptervertrag und Mock-Provider",
+      "merge_cluster": "C08",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "KONZEPT",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-28",
+      "name": "Privacy Gateway / Browser Extension / Windows Bridge",
+      "product_id": "personal",
+      "priority": "P3",
+      "scope": "Nur lokale Redaction-Bibliothek statt realem Proxy",
+      "merge_cluster": "C13",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "KONZEPT",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-29",
+      "name": "Apex Focus Learn Android 0.2",
+      "product_id": "learning",
+      "priority": "P1",
+      "scope": "Offline-Lerntracker Android mit Sample-Lektionen und Fortschritt",
+      "merge_cluster": "C02",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "DEBUG_APK_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-30",
+      "name": "Apex Focus Learn Android 0.3 + Relay",
+      "product_id": "learning",
+      "priority": "P2",
+      "scope": "Android-Quellcode plus Mock-Relay, noch kein APK",
+      "merge_cluster": "C02",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "SOURCE_ONLY_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-31",
+      "name": "Fortinet/Cisco Offline Learning Content Portal",
+      "product_id": "learning",
+      "priority": "P1",
+      "scope": "Quiz/Flashcards ausschließlich mit selbst lizenzierten Inhalten",
+      "merge_cluster": "C02",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-32",
+      "name": "CourseResearcher / QA Playwright",
+      "product_id": "learning",
+      "priority": "P1",
+      "scope": "Öffentliche Kursmetadaten nur lesend recherchieren",
+      "merge_cluster": "C02",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-33",
+      "name": "Cisco Learning Operator / AutoCourseLab",
+      "product_id": "learning",
+      "priority": "P3",
+      "scope": "Manueller Lernassistent mit synthetischen Labs",
+      "merge_cluster": "C02",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "KONZEPT",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-34",
+      "name": "Career Intelligence / Learning Coach / Repo Agents",
+      "product_id": "learning",
+      "priority": "P2",
+      "scope": "Single-agent offline task triage auf statischen Fixtures",
+      "merge_cluster": "C02",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "KONZEPT",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-35",
+      "name": "Cyberpunk ModRecovery",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Mod-Manifest-Linter und Backup-Check, ohne echte Mods",
+      "merge_cluster": "C10",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "KONZEPT_TEILRECHERCHE",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-36",
+      "name": "Code Pattern Workbench / Browser Bridge",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "Local-only Source Pattern Extractor",
+      "merge_cluster": "C04",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "KONZEPT",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-37",
+      "name": "HLS 3D Forge / PromptCAD",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "CAD-Parametrikgenerator nur für eigene Beispielteile",
+      "merge_cluster": "C09",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILARTEFAKTE_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-38",
+      "name": "GCP Vertex / Finetuning / FinGPT Collector",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Offline synthetic evaluation harness, keine Cloudkosten",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "KONZEPT",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-39",
+      "name": "Basic Installation / Softwaredeployment / Pattern CLI",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Pattern CLI als sicherer Offline-Parser; Installer separat",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "GITHUB_MISCHSTATUS",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "AUD-40",
+      "name": "Media Server Energy / Household Automation",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Passiver Stromkosten-/Idle-Verbrauch-Simulator",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "KONZEPT",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-01",
+      "name": "LocalDesk Suite offline PWA",
+      "product_id": "personal",
+      "priority": "P1",
+      "scope": "Offline Notizen/Tasks als lokale PWA mit Export",
+      "merge_cluster": "C03",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "DEPLOYMENT_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-02",
+      "name": "SysAdmin Reboot Learning App",
+      "product_id": "learning",
+      "priority": "P1",
+      "scope": "Linux/Windows Admin Lernkarten, Szenarios und Tracker",
+      "merge_cluster": "C02",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "PROTOTYP_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-03",
+      "name": "FinanzOS v9/v10 Enterprise",
+      "product_id": "personal",
+      "priority": "P3",
+      "scope": "Finanzdashboard nur mit synthetischen Marktdaten",
+      "merge_cluster": "C11",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ALPHA_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-04",
+      "name": "ProjectHub Projekt-Registry",
+      "product_id": "personal",
+      "priority": "P1",
+      "scope": "Projektnamen-/Alias-Suche + Evidenzregister mit JSON/SQLite",
+      "merge_cluster": "C03",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "PAKET_TEILTEST",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-05",
+      "name": "HLS Historical Intelligence & Context Fabric HICF",
+      "product_id": "knowledge",
+      "priority": "P1",
+      "scope": "Offiziellen ChatGPT-ZIP offline parsen, Coverage-/Provenienzreport ausgeben",
+      "merge_cluster": "C01",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARCHITEKTUR_2026_10_15",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-06",
+      "name": "ChatGPT Export Archaeology / Recovery Parser",
+      "product_id": "knowledge",
+      "priority": "P1",
+      "scope": "Robuster ChatGPT-ZIP-Parser mit Conversation Graph + Medienreferenzen",
+      "merge_cluster": "C01",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "KONZEPT",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-07",
+      "name": "Gemini / ChatGPT / Claude Context Transfer Bridge",
+      "product_id": "knowledge",
+      "priority": "P2",
+      "scope": "Neutraler JSON-Handoff mit manuell genehmigtem Export/Import",
+      "merge_cluster": "C01",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "KONZEPT",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-08",
+      "name": "Template Gallery / Template Curator",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "Lizenzgeprüfte Templates mit Tags, Suchfilter und Live-Links",
+      "merge_cluster": "C14",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "HANDOFF_VORBEREITET",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-09",
+      "name": "Template Gallery Go/Codex Handshake Kit",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "Portable ZIP und Checksum-Verifikation mit Build-Contract",
+      "merge_cluster": "C14",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_VORBEREITET",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-10",
+      "name": "Temkuri Portfolio Template Variant",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "Next.js-Portfolio mit legal verwendbarer Template-Basis",
+      "merge_cluster": "C14",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "DESIGN_PLAN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-11",
+      "name": "Multi / getmulti Prompt Workflow Library",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "Open-source Prompts als versionierte Workflow-Specs + Mock-Evaluator",
+      "merge_cluster": "C14",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "PROMPTS_ENTWORFEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-12",
+      "name": "Operator Template Library / 113 Blueprints",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "20 portable Vorlagen mit Manifest, Schema und Tests",
+      "merge_cluster": "C14",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEMPLATE_REGISTER_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-13",
+      "name": "HLS Workflow Control ChatGPT Plugin",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "5 Skills mit Verwendungsfällen und read-only HLS-Mocks",
+      "merge_cluster": "C14",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-14",
+      "name": "Provider Fusion Council Benchmark",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Offline Multi-Model-Routing-/Disagreement-Evaluation mit 24 Fixtures",
+      "merge_cluster": "C08",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "OFFLINE_BENCHMARK_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-15",
+      "name": "Windows Admin Cockpit / Provisioning",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Read-only Host-Summary, Systemeinstellungen, Audit-Export",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "PROTOTYP_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-16",
+      "name": "Storage Cleanup AI Windows",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Dateigrößen-/Duplicate-Reporter read-only; Löschung aus",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARCHIV_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-17",
+      "name": "HLS MultiToolInstaller",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Offline Softwareinstallation als signierter Plan/Dry-run",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARCHIV_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-18",
+      "name": "Steam Media Inventory Windows",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Spiele und Medien lokal inventarisieren / JSON exportieren",
+      "merge_cluster": "C10",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARCHIV_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-19",
+      "name": "HLS Modular Chassis CAD",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Parametrisches Chassis-Mockup mit STL-Samples",
+      "merge_cluster": "C09",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "CAD_ARCHIV_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-20",
+      "name": "Modular Four Controller Charging Dock CAD",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Parametrische 3D-Druckmodelle und BOM",
+      "merge_cluster": "C09",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "CAD_ARCHIV_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-21",
+      "name": "Expedition33 Character ML",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Lokaler Bild-/Metadaten-Classifier auf lizenzierten Fixtures",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARCHIV_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-22",
+      "name": "HLS Steam Gaming Suite",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Read-only Launcher/Spiele-Bibliotheksansicht",
+      "merge_cluster": "C10",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARCHIV_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-23",
+      "name": "HLS PromptCAD Suite v0.1",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Natural-language Prompt nach param. CAD Schema (ohne CAM)",
+      "merge_cluster": "C09",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARCHIV_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-24",
+      "name": "Browser Workspace Firefox / TabSpace OS",
+      "product_id": "personal",
+      "priority": "P2",
+      "scope": "Tab-Sitzungen lokal exportieren und deduplizieren",
+      "merge_cluster": "C13",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "DESIGN_PROTOTYP_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-25",
+      "name": "HLS Chat Export RAG / Topic Graph",
+      "product_id": "knowledge",
+      "priority": "P1",
+      "scope": "Chat-Demo-Dataset zu FTS5-Gruppierung und Topic-Graph",
+      "merge_cluster": "C01",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILTEST_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-26",
+      "name": "ElevenLabs Learning-Audio Production Pipeline",
+      "product_id": "learning",
+      "priority": "P2",
+      "scope": "Script→Audio→Untertitel Manifest mit lokalen Mocks",
+      "merge_cluster": "C02",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "WORKFLOW_PLAN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-27",
+      "name": "Visio Network Device Shape Library",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Lizenzkonforme SVG-Stencils und Shape-Katalog",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "RECHERCHE_PLAN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-28",
+      "name": "NoxCore Plan/Exec/NoxPolicy CLI",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "Dry-run Policy-Gate für erlaubte CLI-Aktionen",
+      "merge_cluster": "C05",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "TEILARTEFAKTE_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-29",
+      "name": "PAOF Personal Agent Orchestration Framework",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Offline Agent-Workflow mit 3 deterministischen Tests",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "FIXTURES_ONLY",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-30",
+      "name": "Account Handoff / ChatGPT Go Codex Export Kit",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Projektdokument-/Requirement-Pack mit Checksums und Readme",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "HANDOFF_VORBEREITET",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-31",
+      "name": "Network Assets / Hardware Health Inventory",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Local-only Hardware-Inventar mit SMART/Ports als manuelle Eingabe",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "PLAN_TEILBESTAND",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-32",
+      "name": "3D Print / Repair Parts Catalog",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Eigene STL- und Ersatzteil-BOM mit Lizenzfelder",
+      "merge_cluster": "C09",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "PLAN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-33",
+      "name": "App Release & Monetization Pack",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "Generic release QA matrix, changelog + monetization decision template",
+      "merge_cluster": "C04",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "PAKET_REPORTED",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "EXT-34",
+      "name": "ChatGPT-Gemini-Grok Account/Memory Sync Orchestrator",
+      "product_id": "knowledge",
+      "priority": "P3",
+      "scope": "Expliziter read-only Adapter Contract + Consent UI Mock",
+      "merge_cluster": "C01",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARCHITEKTUR_PLAN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-01",
+      "name": "BuildProof Workbench",
+      "product_id": "operations",
+      "priority": "P0",
+      "scope": "Projektordner katalogisieren → prüfen → hashgebundenen Jobplan erzeugen",
+      "merge_cluster": "C04",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-02",
+      "name": "GoBridge Windows Chat",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "WPF-Client mit konfigurierbaren Provider-Adaptern",
+      "merge_cluster": "C08",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-03",
+      "name": "BuildProof Inventory / NetBox Adapter",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "dpkg-Inventar normalisieren und nach PostgreSQL/NetBox abbilden",
+      "merge_cluster": "C04",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-04",
+      "name": "OAuth Provider Hub Notes",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Provider-Verträge und dokumentierte Capability-Matrix",
+      "merge_cluster": "C08",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-05",
+      "name": "astro-lab",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Astronomische Datenpipeline mit reproduzierbarem Beispieldatensatz",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-06",
+      "name": "germany-energy-weather-lab",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "DWD/SMARD-Daten zeitlich verbinden und Baseline auswerten",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-07",
+      "name": "hls-eval-lake",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Evaluationsergebnisse versioniert aufnehmen und vergleichen",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-08",
+      "name": "hls-vulnerability-priority-engine",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "Asset-Risiken transparent priorisieren",
+      "merge_cluster": "C07",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-09",
+      "name": "mom-bhstar-1-reproduction",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Wissenschaftliche Reproduktion mit nachvollziehbaren Inputs",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-10",
+      "name": "tess-transit-lab",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Transit-Kandidat auf synthetischen/zulässigen Daten auswerten",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-11",
+      "name": "NVCache11",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Windows-Cache-Diagnose als Developer Preview",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-12",
+      "name": "HLS Local Hub",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Lokales Projekt-/Dienstportal mit Statusübersicht",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-13",
+      "name": "HLS Engineering Foundry",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "Reproduzierbare Projektaufträge und Artefaktregister",
+      "merge_cluster": "C04",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-14",
+      "name": "HLS VoiceKit",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Lokale Voice-Konfiguration und Demo-Pipeline",
+      "merge_cluster": "C12",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-15",
+      "name": "HLS Operator Context Fabric",
+      "product_id": "knowledge",
+      "priority": "P1",
+      "scope": "Provenienzgebundene Kontextpakete zusammenführen",
+      "merge_cluster": "C01",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-16",
+      "name": "HLS Source Library",
+      "product_id": "knowledge",
+      "priority": "P1",
+      "scope": "Lokale Quellen mit Herkunft und Zugriffspfad katalogisieren",
+      "merge_cluster": "C01",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-17",
+      "name": "HLS Provider Control",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Providerfähigkeiten und Richtlinien inventarisieren",
+      "merge_cluster": "C08",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-18",
+      "name": "Provider Scanner",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Explizit konfigurierte Provider schreibgeschützt prüfen",
+      "merge_cluster": "C08",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-19",
+      "name": "AI Provider Budget Hub",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Synthetische Verbrauchs-/Budgetdaten visualisieren",
+      "merge_cluster": "C08",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-20",
+      "name": "Foundry Access TUI",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Zugriffskonfiguration und Diagnose im Terminal",
+      "merge_cluster": "C08",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-21",
+      "name": "HLS Foundry Control / Bootstrap Agent",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Read-only Cloud-Readiness und Bootstrap-Plan",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-22",
+      "name": "HLS Google Auth Broker",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "OAuth-Status mit minimalen Scopes und Fehlerdiagnose",
+      "merge_cluster": "C08",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-23",
+      "name": "HLS ARC",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Scope aus Source-README rekonstruieren",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-24",
+      "name": "HLS Agentic Continuity",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Aufgabenfortsetzung über nachprüfbare Checkpoints",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-25",
+      "name": "Local Personal Profile Vault",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Lokales Profil versionieren und selektiv exportieren",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-26",
+      "name": "HLS Operator Dashboard",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Synthetische Dienststatus anzeigen",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-27",
+      "name": "HLS Operator Workbench",
+      "product_id": "operations",
+      "priority": "P2",
+      "scope": "Aufgaben-/Projektübersicht mit lokalen Artefakten",
+      "merge_cluster": "C04",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-28",
+      "name": "HLS Egress Decision Console",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Datenausgänge als prüfbare Entscheidung modellieren",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-29",
+      "name": "HLS Context Engine / Prompt Translation Workbench",
+      "product_id": "knowledge",
+      "priority": "P2",
+      "scope": "Eingabe zu Kontextpaket und bearbeitbarer Aufgabenbeschreibung",
+      "merge_cluster": "C01",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-30",
+      "name": "HLS Operator Intent Explorer / OIE",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Absicht, Quellen und offene Annahmen dokumentieren",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-31",
+      "name": "HLS Token Optimizer / Usage Analyzer",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Offiziellen Export lokal analysieren und Nutzung berichten",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-32",
+      "name": "Finn Windows Offline Media Builder / Rufus Agent",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "ISO-/USB-Erstellung als validierter Dry-run-Plan",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-33",
+      "name": "Living Network Documentation",
+      "product_id": "labs",
+      "priority": "P1",
+      "scope": "Geräte-/Verbindungsregister mit synthetischer Topologie",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-34",
+      "name": "Cross Project Operator Taskboard",
+      "product_id": "personal",
+      "priority": "P0",
+      "scope": "Offene Arbeiten mit Quellen, Zuständen und nächsten Aktionen",
+      "merge_cluster": "C03",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-35",
+      "name": "Training Workspace Learn Windows Browser",
+      "product_id": "learning",
+      "priority": "P2",
+      "scope": "Offline-Kursansicht mit Fortschritts-Export",
+      "merge_cluster": "C02",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-36",
+      "name": "Finanzblick",
+      "product_id": "personal",
+      "priority": "P2",
+      "scope": "Lokale Finanzübersicht mit synthetischen Buchungen",
+      "merge_cluster": "C11",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-37",
+      "name": "Finanzübersicht Synthetic",
+      "product_id": "personal",
+      "priority": "P2",
+      "scope": "Reproduzierbares Demo-Budget ohne Kontozugriff",
+      "merge_cluster": "C11",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-38",
+      "name": "HLS Plugin Marketplace",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "Private Skill-/Pluginpakete mit geprüften Verweisen",
+      "merge_cluster": "C14",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-39",
+      "name": "Universal Agent Fleet / Portable Skills",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "34 Rollen mit klaren Triggern und Übergabeverträgen",
+      "merge_cluster": "C14",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-40",
+      "name": "HLS CI Kit",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "Wiederverwendbare Offline-Releaseprüfungen",
+      "merge_cluster": "C14",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-41",
+      "name": "HLS GameStream / SteamStreamBridge",
+      "product_id": "labs",
+      "priority": "P2",
+      "scope": "Streaming-Verbindung konfigurieren und read-only diagnostizieren",
+      "merge_cluster": "C10",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-42",
+      "name": "HLS ZeroGPU Coder Space",
+      "product_id": "labs",
+      "priority": "P3",
+      "scope": "Optionaler isolierter Coding-Demo-Space",
+      "merge_cluster": "Eigenständig / offen",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARTEFAKT_METADATEN",
+        "runtime_verified": false
+      },
+      "next_action": "Resolve canonical source and compare contracts before implementation"
+    }
+  ]
+}

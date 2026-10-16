@@ -1,0 +1,2341 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "TASK-ADM-01",
+      "project_id": "ADM-01",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "Spezial",
+      "title": "astro-data-ops MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-ADM-02",
+      "project_id": "ADM-02",
+      "product_id": "operations",
+      "status": "ready",
+      "priority": "P0",
+      "title": "compose-guardian MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-ADM-03",
+      "project_id": "ADM-03",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "dns-tls-mail-doctor MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-ADM-04",
+      "project_id": "ADM-04",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "homelab-game-day MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-ADM-05",
+      "project_id": "ADM-05",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "identity-acl-auditor MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-ADM-06",
+      "project_id": "ADM-06",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "iis-apache-config-auditor MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-ADM-07",
+      "project_id": "ADM-07",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "incident-evidence-kit MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-ADM-08",
+      "project_id": "ADM-08",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "kev-patch-prioritizer MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-ADM-09",
+      "project_id": "ADM-09",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P0",
+      "title": "ops-baseline-auditor MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-ADM-10",
+      "project_id": "ADM-10",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "otel-homeops MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-ADM-11",
+      "project_id": "ADM-11",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "public-sector-it-simlab MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-ADM-12",
+      "project_id": "ADM-12",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "repo-trust-dashboard MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-ADM-13",
+      "project_id": "ADM-13",
+      "product_id": "operations",
+      "status": "ready",
+      "priority": "P0",
+      "title": "restore-proof MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-ADM-14",
+      "project_id": "ADM-14",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "service-dependency-mapper MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-ADM-15",
+      "project_id": "ADM-15",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "support-bundle-redactor MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-01",
+      "project_id": "AI-01",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "sentinel-code-agent MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-02",
+      "project_id": "AI-02",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P0",
+      "title": "mcp-secure-server-suite MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-03",
+      "project_id": "AI-03",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "handoff-browser-agent MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-04",
+      "project_id": "AI-04",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "pulse-realtime-voice-agent MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-05",
+      "project_id": "AI-05",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "atlas-multimodal-doc-agent MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-06",
+      "project_id": "AI-06",
+      "product_id": "knowledge",
+      "status": "needs_source_review",
+      "priority": "P0",
+      "title": "mnemosyne-agent-memory MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-07",
+      "project_id": "AI-07",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P0",
+      "title": "evalgate-ai-cicd MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-08",
+      "project_id": "AI-08",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "promptshield-redteam-scanner MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-09",
+      "project_id": "AI-09",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "budgetroute-model-router MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-10",
+      "project_id": "AI-10",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "qlora-domain-lab MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-11",
+      "project_id": "AI-11",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "reflex-agentic-rag MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-12",
+      "project_id": "AI-12",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "ai-observability-control-room MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-13",
+      "project_id": "AI-13",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "quorum-multi-agent-swarm MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-14",
+      "project_id": "AI-14",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "edgebrain-offline-ai MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AI-15",
+      "project_id": "AI-15",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "agent-escrow-commerce MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-01",
+      "project_id": "AUD-01",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS Core / Control Plane / Dashboard MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-02",
+      "project_id": "AUD-02",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "HLS MCP Core / Retrieval / OpenWebUI / Ollama / Qdrant MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-03",
+      "project_id": "AUD-03",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS Hermes Multi-Agent Runtime MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-04",
+      "project_id": "AUD-04",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "Qwen Runtime / Multi-GPU / Distillation MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-05",
+      "project_id": "AUD-05",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS Forgejo / Scoped Write Executor / CI MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-06",
+      "project_id": "AUD-06",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS n8n 23-Workflow Bundle MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-07",
+      "project_id": "AUD-07",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS Monitoring / Health / Incidents MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-08",
+      "project_id": "AUD-08",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "NoxSuite / NoxCore / NoxGuard / NoxPanel MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-09",
+      "project_id": "AUD-09",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "Sovereign OS / NoxLedger / FinanceOS Konzepte MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-10",
+      "project_id": "AUD-10",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "Training Workspace IT Ops Third-Party Stack Templates MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-11",
+      "project_id": "AUD-11",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HS Workstation Backup & Migration Control Center MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-12",
+      "project_id": "AUD-12",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Canon MX525 Scan Workflow MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-13",
+      "project_id": "AUD-13",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Operator Workbook / Google Workspace OS MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-14",
+      "project_id": "AUD-14",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "OperatorOS Windows Portable WPF MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-15",
+      "project_id": "AUD-15",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "OperatorOS WebApp / PWA MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-16",
+      "project_id": "AUD-16",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "CareerOS v1/v2 Dashboard MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-17",
+      "project_id": "AUD-17",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "CAREER_PIPELINE / Bewerbungsnachweise MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-18",
+      "project_id": "AUD-18",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "Personal Personal IT Platform / Portfolio MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-19",
+      "project_id": "AUD-19",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "Private Document Reader MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-20",
+      "project_id": "AUD-20",
+      "product_id": "knowledge",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Obsidian Vault / Drive Knowledge Sync MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-21",
+      "project_id": "AUD-21",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Training Workspace Portable Suite MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-22",
+      "project_id": "AUD-22",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "Training Workspace IT Ops Docker Runbooks MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-23",
+      "project_id": "AUD-23",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "Training Workspace NetworkDiag.ps1 MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-24",
+      "project_id": "AUD-24",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "Training Workspace n8n N8N-012/N8N-014 MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-25",
+      "project_id": "AUD-25",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "Operator Workbook I18N DE/EN MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-26",
+      "project_id": "AUD-26",
+      "product_id": "knowledge",
+      "status": "needs_source_review",
+      "priority": "P0",
+      "title": "Personal Context Hub / Notebook Kernel v1.1 MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-27",
+      "project_id": "AUD-27",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Multi-Provider Notebook Hub MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-28",
+      "project_id": "AUD-28",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "Privacy Gateway / Browser Extension / Windows Bridge MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-29",
+      "project_id": "AUD-29",
+      "product_id": "learning",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "Apex Focus Learn Android 0.2 MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-30",
+      "project_id": "AUD-30",
+      "product_id": "learning",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Apex Focus Learn Android 0.3 + Relay MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-31",
+      "project_id": "AUD-31",
+      "product_id": "learning",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "Fortinet/Cisco Offline Learning Content Portal MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-32",
+      "project_id": "AUD-32",
+      "product_id": "learning",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "CourseResearcher / QA Playwright MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-33",
+      "project_id": "AUD-33",
+      "product_id": "learning",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "Cisco Learning Operator / AutoCourseLab MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-34",
+      "project_id": "AUD-34",
+      "product_id": "learning",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Career Intelligence / Learning Coach / Repo Agents MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-35",
+      "project_id": "AUD-35",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "Cyberpunk ModRecovery MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-36",
+      "project_id": "AUD-36",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Code Pattern Workbench / Browser Bridge MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-37",
+      "project_id": "AUD-37",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS 3D Forge / PromptCAD MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-38",
+      "project_id": "AUD-38",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "GCP Vertex / Finetuning / FinGPT Collector MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-39",
+      "project_id": "AUD-39",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "Basic Installation / Softwaredeployment / Pattern CLI MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-AUD-40",
+      "project_id": "AUD-40",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "Media Server Energy / Household Automation MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-01",
+      "project_id": "EXT-01",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "LocalDesk Suite offline PWA MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-02",
+      "project_id": "EXT-02",
+      "product_id": "learning",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "SysAdmin Reboot Learning App MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-03",
+      "project_id": "EXT-03",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "FinanzOS v9/v10 Enterprise MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-04",
+      "project_id": "EXT-04",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "ProjectHub Projekt-Registry MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-05",
+      "project_id": "EXT-05",
+      "product_id": "knowledge",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "HLS Historical Intelligence & Context Fabric HICF MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-06",
+      "project_id": "EXT-06",
+      "product_id": "knowledge",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "ChatGPT Export Archaeology / Recovery Parser MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-07",
+      "project_id": "EXT-07",
+      "product_id": "knowledge",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Gemini / ChatGPT / Claude Context Transfer Bridge MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-08",
+      "project_id": "EXT-08",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "Template Gallery / Template Curator MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-09",
+      "project_id": "EXT-09",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Template Gallery Go/Codex Handshake Kit MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-10",
+      "project_id": "EXT-10",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Temkuri Portfolio Template Variant MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-11",
+      "project_id": "EXT-11",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Multi / getmulti Prompt Workflow Library MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-12",
+      "project_id": "EXT-12",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "Operator Template Library / 113 Blueprints MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-13",
+      "project_id": "EXT-13",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "HLS Workflow Control ChatGPT Plugin MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-14",
+      "project_id": "EXT-14",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "Provider Fusion Council Benchmark MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-15",
+      "project_id": "EXT-15",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Windows Admin Cockpit / Provisioning MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-16",
+      "project_id": "EXT-16",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "Storage Cleanup AI Windows MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-17",
+      "project_id": "EXT-17",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS MultiToolInstaller MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-18",
+      "project_id": "EXT-18",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Steam Media Inventory Windows MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-19",
+      "project_id": "EXT-19",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "HLS Modular Chassis CAD MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-20",
+      "project_id": "EXT-20",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Modular Four Controller Charging Dock CAD MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-21",
+      "project_id": "EXT-21",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "Expedition33 Character ML MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-22",
+      "project_id": "EXT-22",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "HLS Steam Gaming Suite MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-23",
+      "project_id": "EXT-23",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS PromptCAD Suite v0.1 MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-24",
+      "project_id": "EXT-24",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Browser Workspace Firefox / TabSpace OS MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-25",
+      "project_id": "EXT-25",
+      "product_id": "knowledge",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "HLS Chat Export RAG / Topic Graph MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-26",
+      "project_id": "EXT-26",
+      "product_id": "learning",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "ElevenLabs Learning-Audio Production Pipeline MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-27",
+      "project_id": "EXT-27",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Visio Network Device Shape Library MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-28",
+      "project_id": "EXT-28",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "NoxCore Plan/Exec/NoxPolicy CLI MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-29",
+      "project_id": "EXT-29",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "PAOF Personal Agent Orchestration Framework MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-30",
+      "project_id": "EXT-30",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Account Handoff / ChatGPT Go Codex Export Kit MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-31",
+      "project_id": "EXT-31",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Network Assets / Hardware Health Inventory MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-32",
+      "project_id": "EXT-32",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "3D Print / Repair Parts Catalog MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-33",
+      "project_id": "EXT-33",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "App Release & Monetization Pack MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-EXT-34",
+      "project_id": "EXT-34",
+      "product_id": "knowledge",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "ChatGPT-Gemini-Grok Account/Memory Sync Orchestrator MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-01",
+      "project_id": "NEW-01",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P0",
+      "title": "BuildProof Workbench MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-02",
+      "project_id": "NEW-02",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "GoBridge Windows Chat MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-03",
+      "project_id": "NEW-03",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "BuildProof Inventory / NetBox Adapter MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-04",
+      "project_id": "NEW-04",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "OAuth Provider Hub Notes MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-05",
+      "project_id": "NEW-05",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "astro-lab MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-06",
+      "project_id": "NEW-06",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "germany-energy-weather-lab MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-07",
+      "project_id": "NEW-07",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "hls-eval-lake MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-08",
+      "project_id": "NEW-08",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "hls-vulnerability-priority-engine MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-09",
+      "project_id": "NEW-09",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "mom-bhstar-1-reproduction MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-10",
+      "project_id": "NEW-10",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "tess-transit-lab MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-11",
+      "project_id": "NEW-11",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "NVCache11 MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-12",
+      "project_id": "NEW-12",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "HLS Local Hub MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-13",
+      "project_id": "NEW-13",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "HLS Engineering Foundry MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-14",
+      "project_id": "NEW-14",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS VoiceKit MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-15",
+      "project_id": "NEW-15",
+      "product_id": "knowledge",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "HLS Operator Context Fabric MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-16",
+      "project_id": "NEW-16",
+      "product_id": "knowledge",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "HLS Source Library MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-17",
+      "project_id": "NEW-17",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS Provider Control MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-18",
+      "project_id": "NEW-18",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Provider Scanner MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-19",
+      "project_id": "NEW-19",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "AI Provider Budget Hub MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-20",
+      "project_id": "NEW-20",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Foundry Access TUI MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-21",
+      "project_id": "NEW-21",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS Foundry Control / Bootstrap Agent MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-22",
+      "project_id": "NEW-22",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS Google Auth Broker MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-23",
+      "project_id": "NEW-23",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS ARC MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-24",
+      "project_id": "NEW-24",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS Agentic Continuity MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-25",
+      "project_id": "NEW-25",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Local Personal Profile Vault MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-26",
+      "project_id": "NEW-26",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS Operator Dashboard MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-27",
+      "project_id": "NEW-27",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS Operator Workbench MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-28",
+      "project_id": "NEW-28",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS Egress Decision Console MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-29",
+      "project_id": "NEW-29",
+      "product_id": "knowledge",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS Context Engine / Prompt Translation Workbench MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-30",
+      "project_id": "NEW-30",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS Operator Intent Explorer / OIE MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-31",
+      "project_id": "NEW-31",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "HLS Token Optimizer / Usage Analyzer MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-32",
+      "project_id": "NEW-32",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Finn Windows Offline Media Builder / Rufus Agent MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-33",
+      "project_id": "NEW-33",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "Living Network Documentation MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-34",
+      "project_id": "NEW-34",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P0",
+      "title": "Cross Project Operator Taskboard MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-35",
+      "project_id": "NEW-35",
+      "product_id": "learning",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Training Workspace Learn Windows Browser MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-36",
+      "project_id": "NEW-36",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Finanzblick MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-37",
+      "project_id": "NEW-37",
+      "product_id": "personal",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "Finanzübersicht Synthetic MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-38",
+      "project_id": "NEW-38",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "HLS Plugin Marketplace MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-39",
+      "project_id": "NEW-39",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "Universal Agent Fleet / Portable Skills MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-40",
+      "project_id": "NEW-40",
+      "product_id": "operations",
+      "status": "needs_source_review",
+      "priority": "P1",
+      "title": "HLS CI Kit MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-41",
+      "project_id": "NEW-41",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P2",
+      "title": "HLS GameStream / SteamStreamBridge MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    },
+    {
+      "id": "TASK-NEW-42",
+      "project_id": "NEW-42",
+      "product_id": "labs",
+      "status": "needs_source_review",
+      "priority": "P3",
+      "title": "HLS ZeroGPU Coder Space MVP",
+      "acceptance": [
+        "Canonical source and license recorded",
+        "One user journey demonstrated with synthetic data",
+        "Relevant checks run on the selected commit",
+        "Limitations and rollback documented"
+      ],
+      "depends_on": [],
+      "automation": "manual"
+    }
+  ]
+}

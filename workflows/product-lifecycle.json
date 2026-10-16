@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "active": false,
+  "transitions": {
+    "catalog_only": [
+      "source_review"
+    ],
+    "source_review": [
+      "source_imported",
+      "blocked"
+    ],
+    "source_imported": [
+      "verified",
+      "blocked"
+    ],
+    "verified": [
+      "release_candidate",
+      "blocked"
+    ],
+    "release_candidate": [
+      "released",
+      "blocked"
+    ],
+    "blocked": [
+      "source_review"
+    ],
+    "released": []
+  },
+  "rules": [
+    "Evidence must name source hash and executed command",
+    "Catalog status is not runtime verification",
+    "A release requires an explicit release task"
+  ],
+  "workflows": [
+    {
+      "id": "discover",
+      "steps": [
+        "resolve_sources",
+        "inspect_archives",
+        "update_catalog",
+        "review_aliases"
+      ]
+    },
+    {
+      "id": "merge",
+      "steps": [
+        "pin_commits",
+        "compare_contracts",
+        "choose_strategy",
+        "test_migration",
+        "preserve_rollback"
+      ]
+    },
+    {
+      "id": "release",
+      "steps": [
+        "select_mvp",
+        "run_checks",
+        "review_rights_and_secrets",
+        "record_evidence",
+        "publish_when_authorized"
+      ]
+    }
+  ]
+}

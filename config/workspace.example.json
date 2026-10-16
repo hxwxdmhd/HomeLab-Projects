@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "mode": "demo",
+  "network": {
+    "host": "127.0.0.1",
+    "port": 3000
+  },
+  "products": [
+    "operations",
+    "knowledge",
+    "learning",
+    "personal",
+    "labs"
+  ],
+  "features": {
+    "live_integrations": false,
+    "remote_execution": false,
+    "provider_calls": false,
+    "telemetry": false
+  },
+  "storage": {
+    "data_dir": "./var/data",
+    "export_dir": "./var/exports"
+  },
+  "providers": [],
+  "credentials": {
+    "source": "environment",
+    "persist": false
+  },
+  "release": {
+    "channel": "development",
+    "automatic_publish": false
+  }
+}

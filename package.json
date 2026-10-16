@@ -1,11 +1,18 @@
 {
   "name": "homelab-hq",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "test": "npm -ws test"
+    "test": "npm run test --workspaces --if-present",
+    "test:platform": "npm run test --workspace=@homelab/product-platform",
+    "build": "npm run build --workspaces --if-present",
+    "start": "npm run start --workspace=@noxsuite/core",
+    "check:catalog": "node scripts/check-catalog.cjs"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
