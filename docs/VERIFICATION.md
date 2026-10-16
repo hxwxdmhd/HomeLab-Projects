@@ -13,7 +13,7 @@ Environment: Linux authoring workspace, Node.js 24.19.0, npm 11.9.0, Python 3.12
 | Tracked example settings review | PASS for this scope | Loopback, local relative paths, empty providers and disabled integration settings; no real account/device values |
 | Windows / Android / workstation runtime | NOT RUN | No target-device verification in this task |
 | Unified frontend and browser QA | NOT RUN | Visual selection pending |
-| Hosted CI result | NOT YET OBSERVED | Workflow definitions are added; a local test result is not a hosted run result |
+| Hosted CI result | STARTUP_FAILURE | Run 38875825353 for commit 555916b89f0970786402494511bcdff6be9938b1 completed before any jobs or check runs were created. Detailed cause was not available through the connected read endpoints. Local tests are not a hosted CI pass. |
 
 The registry and API are local-development components without authentication. They execute no workflow or provider calls. Configuration keys describing future adapters are declarative unless explicitly documented as consumed. Source import and passed local tests do not establish production or target-device readiness.
 
