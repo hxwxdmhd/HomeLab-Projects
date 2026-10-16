@@ -1,0 +1,25 @@
+# REPOSITORY UPDATE REQUIRED
+
+⚠️ **FULL REPOSITORY UPDATE PENDING** ⚠️
+
+This marker file indicates that the entire HomeLab-Projects repository requires a coordinated update according to the new architecture specification.
+
+## Status
+- Architecture documentation: ✅ Created
+- Repository structure update: ⏳ Pending
+- Module reorganization: ⏳ Pending
+- Integration updates: ⏳ Pending
+
+## Next Steps
+1. Review the Architecture.md file in this directory for complete procedures
+2. Follow the coordinated update workflow outlined in Architecture.md
+3. Update all modules according to the new architecture guidelines
+4. Remove this marker file once the update is complete
+
+## Reference
+See `Architecture.md` in this directory for detailed update procedures and architecture guidelines.
+
+---
+**Created**: [Timestamp to be updated]
+**Update Required**: YES
+**Coordinator**: Architecture team
