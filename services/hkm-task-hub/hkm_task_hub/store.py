@@ -170,9 +170,10 @@ class TaskStore:
             return serialize(task)
 
     def list(self, p: Principal, *, project: str | None = None, status: str | None = None,
-             attention: str | None = None, search: str | None = None, limit: int = 100) -> list[dict[str, Any]]:
-        if not 1 <= limit <= 500:
-            raise PolicyError("limit must be between 1 and 500")
+             attention: str | None = None, search: str | None = None,
+             limit: int = 100, offset: int = 0) -> list[dict[str, Any]]:
+        if not 1 <= limit <= 500 or not 0 <= offset <= 100000:
+            raise PolicyError("Invalid pagination: limit 1..500, offset 0..100000")
         if status and status not in STATUSES or attention and attention not in ATTENTIONS:
             raise PolicyError("Invalid filter")
         with self.Session() as s:
@@ -189,7 +190,7 @@ class TaskStore:
                 if len(search) > 200:
                     raise PolicyError("Search too long")
                 q = q.where(or_(Task.title.ilike(f"%{search}%"), Task.description.ilike(f"%{search}%")))
-            tasks = s.execute(q.order_by(Task.priority.desc(), Task.created_at.asc()).limit(limit)).scalars().all()
+            tasks = s.execute(q.order_by(Task.priority.desc(), Task.created_at.asc(), Task.id.asc()).offset(offset).limit(limit)).scalars().all()
             return [serialize(t) for t in tasks]
 
     def update(self, p: Principal, task_id: str, *, project: str | None = None,
@@ -276,6 +277,25 @@ class TaskStore:
             task.status = "running"
             self._touch(task)
             self._audit(s, task, p, "claimed", {})
+            s.flush()
+            return serialize(task)
+
+    def block(self, p: Principal, task_id: str, *, reason: str) -> dict[str, Any]:
+        """Record a real executor failure; never pretend a failed run is done."""
+        require_role(p, "admin", "operator", "worker", "cloud_worker")
+        if not reason.strip() or len(reason) > 2000:
+            raise PolicyError("A concise nonsecret block reason is required")
+        with self.Session.begin() as s:
+            task = self._get_locked(s, task_id, p)
+            if task.status not in {"running", "ready"}:
+                raise PolicyError("Only running or ready work can be blocked")
+            if p.role in {"worker", "cloud_worker"}:
+                if task.owner != p.actor or not allow_executor(p, task.route):
+                    raise PolicyError("Only assigned executor may block work")
+            task.status = "blocked"
+            task.verification = {"block_reason": reason[:2000], "verdict": "blocked"}
+            self._touch(task)
+            self._audit(s, task, p, "blocked", {"reason": reason[:250]})
             s.flush()
             return serialize(task)
 

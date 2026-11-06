@@ -26,7 +26,14 @@ def make_app(store: TaskStore | None = None):
             return JSONResponse({"error": "Invalid token"}, status_code=401,
                                 headers={"Cache-Control": "no-store"})
         try:
-            values = store.list(principal, limit=500)
+            values = []
+            while len(values) < 10000:
+                page = store.list(principal, limit=500, offset=len(values))
+                values.extend(page)
+                if len(page) < 500:
+                    break
+            if len(values) == 10000:
+                raise RuntimeError("Taskboard safety cap exceeded; use filtered MCP task_list")
         except Exception:
             return JSONResponse({"error": "Task retrieval failed"}, status_code=503)
         return JSONResponse({"tasks": values}, headers={"Cache-Control": "no-store"})

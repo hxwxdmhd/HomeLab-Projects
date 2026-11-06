@@ -79,6 +79,20 @@ def test_worker_only_owns_its_assignment_and_cannot_set_done(setup):
         db.verify(worker, t["id"], passed=True, check_type="test", check_ref="abc", rationale="ok")
 
 
+def test_failed_worker_can_block_and_operator_requeue(setup):
+    db, op, worker, verifier, *_ = setup
+    item = ready_local(db, op)
+    db.claim(worker, item["id"])
+    with pytest.raises(PolicyError):
+        db.block(Principal("worker", "intruder"), item["id"], reason="Not my task")
+    stopped = db.block(worker, item["id"], reason="Ollama offline")
+    assert stopped["status"] == "blocked"
+    with pytest.raises(PolicyError):
+        db.verify(verifier, item["id"], passed=True,
+                  check_type="test", check_ref="claim", rationale="no")
+    reopened = db.delegate(op, item["id"], owner="worker", route="local")
+    assert reopened["status"] == "ready"
+
 def test_complete_lifecycle_done_only_by_verifier(setup):
     db, op, worker, verifier, *_ = setup
     t = ready_local(db, op)
@@ -132,3 +146,23 @@ def test_private_finance_restricted(setup):
     t = db.capture(op, title="Financial personal", source_system="private_finance", acceptance_criteria="Verified locally")
     with pytest.raises(PolicyError):
         db.delegate(op, t["id"], owner="cloud_worker", route="foundry")
+
+
+def test_pagination_stable_role_filtered_and_bounded(setup):
+    db, operator, _, _, _, cloud = setup
+    for i in range(7):
+        db.capture(operator, title=f"Page task {i}", project="hkm", source_system="test_pages",
+                   source_ref=f"page-{i}", sensitivity="CLOUD_SAFE" if i % 2 else "LOCAL_ONLY")
+    full = db.list(operator, limit=20)
+    paged = [*db.list(operator, limit=3, offset=0),
+             *db.list(operator, limit=3, offset=3),
+             *db.list(operator, limit=3, offset=6)]
+    assert [t["id"] for t in full] == [t["id"] for t in paged]
+    assert len({t["id"] for t in paged}) == 7
+    assert db.list(operator, limit=2, offset=7) == []
+    visible = db.list(cloud, limit=2, offset=0) + db.list(cloud, limit=2, offset=2)
+    assert len(visible) == 3
+    assert all(t["sensitivity"] == "CLOUD_SAFE" for t in visible)
+    for bad in (-1, 100001):
+        with pytest.raises(PolicyError):
+            db.list(operator, offset=bad)

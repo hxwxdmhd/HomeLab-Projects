@@ -32,7 +32,7 @@ async def probe(role: str) -> None:
             await sess.initialize()
             tools = await sess.list_tools()
             names = [t.name for t in tools.tools]
-            assert len(names) == 14, names
+            assert len(names) == 15, names
             assert "task_verify" in names and "task_list" in names
             health = await sess.call_tool("task_health", {})
             assert not health.is_error, "health tool returned error"

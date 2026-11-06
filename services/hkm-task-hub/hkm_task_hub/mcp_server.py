@@ -73,10 +73,10 @@ def create_server() -> MCPServer:
 
     @server.tool()
     def task_list(project: str = "", status: str = "", attention: str = "",
-                  search: str = "", limit: int = 100) -> list[dict]:
-        """Search the authoritative task store with role-specific visibility."""
+                  search: str = "", limit: int = 100, offset: int = 0) -> list[dict]:
+        """Search the authoritative task store with role-filtered, stable pagination."""
         return store.list(current_principal(), project=project or None, status=status or None,
-                          attention=attention or None, search=search or None, limit=limit)
+                          attention=attention or None, search=search or None, limit=limit, offset=offset)
 
     @server.tool()
     def task_get(task_id: str) -> dict:
@@ -121,6 +121,11 @@ def create_server() -> MCPServer:
     def task_claim(task_id: str) -> dict:
         """Assigned executor starts its own ready task, with an audit entry."""
         return store.claim(current_principal(), task_id)
+
+    @server.tool()
+    def task_block(task_id: str, reason: str) -> dict:
+        """Assigned worker or operator may block failed work; no status forgery."""
+        return store.block(current_principal(), task_id, reason=reason)
 
     @server.tool()
     def task_submit(task_id: str, summary: str, evidence: list[dict[str, str]]) -> dict:
