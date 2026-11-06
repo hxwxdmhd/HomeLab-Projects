@@ -66,5 +66,8 @@ services:
 networks:
   hkm_internal:
     driver: bridge
+    ipam:
+      config:
+        - subnet: 10.254.242.0/28
 volumes:
   hkm_pgdata:
