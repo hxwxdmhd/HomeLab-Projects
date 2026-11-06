@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hkm-task-hub"
+version = "0.1.0"
+description = "Local-first, auditable task store with MCP tools and independent verifier"
+requires-python = ">=3.11"
+dependencies = [
+  "SQLAlchemy>=2.0.30,<2.1",
+  "psycopg[binary]>=3.2,<4",
+  "mcp>=2.0,<3.0",
+  "uvicorn>=0.30,<1.0",
+  "pydantic>=2.8,<3.0"
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+include = ["hkm_task_hub*"]
+
+[tool.setuptools.package-data]
+hkm_task_hub = ["board.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

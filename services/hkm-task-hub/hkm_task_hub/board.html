@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKM Task Hub · Control Board</title>
+<style>
+:root{font:14px/1.45 system-ui,Segoe UI,sans-serif;color-scheme:dark;background:#0d1721;color:#e7edf4}
+*{box-sizing:border-box}body{margin:0;padding:28px;max-width:1700px;margin-inline:auto}
+h1{font-size:26px;margin:0;font-weight:650;letter-spacing:-.6px}h2{font-size:14px;margin:0 0 12px;letter-spacing:.6px}
+p{color:#a4b4c6;margin:8px 0}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid #283748}
+.brand small{display:block;color:#64c9be;letter-spacing:1px;font-weight:600;margin-bottom:4px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}input,select,button{background:#152533;color:#f1f6fa;border:1px solid #334b5c;padding:10px 12px;border-radius:10px;font:inherit}input{min-width:190px}button{cursor:pointer;background:#185e60;border-color:#318785}button:hover{background:#236c70}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:24px 0}
+.stat{border:1px solid #2c4151;background:#132431;border-radius:14px;padding:15px}.stat strong{display:block;font-size:27px;font-variant-numeric:tabular-nums}.stat span{color:#9fbbcd;font-size:12px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow-x:auto;padding-bottom:18px}
+.lane{border:1px solid #2c4151;background:#11212d;border-radius:15px;padding:14px;min-height:300px}
+.laneheader{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.count{font-size:12px;background:#304352;padding:3px 8px;border-radius:99px;color:#dce9f2}
+.task{background:#1d303e;border:1px solid #344d5d;border-radius:12px;padding:13px;margin-bottom:10px;overflow-wrap:anywhere}
+.task h3{margin:6px 0;font-size:14px;line-height:1.3}.task .project{font-size:11px;letter-spacing:.4px;color:#69d0c4;font-weight:700;text-transform:uppercase}.task p{margin:8px 0 0;font-size:12px}
+.tags{margin-top:10px;display:flex;gap:5px;flex-wrap:wrap}.tag{border:1px solid #486071;border-radius:6px;padding:2px 6px;font-size:10px}.private{border-color:#bb9d56;color:#e3cf90}.review{border-color:#6d94d1;color:#b1cdf9}
+#notice{min-height:18px;margin-top:14px;color:#b2c3cf}footer{margin-top:10px;color:#91a9ba;font-size:12px}
+@media(max-width:1190px){.board{grid-template-columns:repeat(5,minmax(238px,1fr))}}@media(max-width:600px){body{padding:15px}header{align-items:flex-start}.controls>*{width:100%}.stats{grid-template-columns:repeat(3,1fr)}.board{gap:8px}}
+</style></head><body>
+<header><div class="brand"><small>HKM IT-SYSTEMS · LOCAL-FIRST</small><h1>Task Control Board</h1><p>Eine Quelle. Nachweisbare Zustände. Unabhängige Prüfung.</p></div>
+<div class="controls"><input id="token" type="password" autocomplete="off" placeholder="Bearer-Token (nur im Tab)" aria-label="Bearer token">
+<input id="search" type="search" placeholder="Aufgaben suchen" aria-label="Aufgaben suchen"><button id="load">Aktualisieren</button></div></header>
+<div id="notice" role="status">Token eingeben, um die aktuelle Datenbank zu lesen. Keine Speicherung im Browser.</div>
+<section class="stats"><div class="stat"><strong id="all">—</strong><span>Aufgaben gesamt</span></div><div class="stat"><strong id="unread">—</strong><span>Ungelesen</span></div><div class="stat"><strong id="active">—</strong><span>In Bearbeitung</span></div><div class="stat"><strong id="review">—</strong><span>Prüfung ausstehend</span></div><div class="stat"><strong id="done">—</strong><span>Verifiziert erledigt</span></div></section>
+<main class="board" id="board"><section class="lane" data-lane="inbox"><div class="laneheader"><h2>Inbox / Sichtung</h2><span class="count"></span></div><div class="items"></div></section><section class="lane" data-lane="ready"><div class="laneheader"><h2>Bereit / Blockiert</h2><span class="count"></span></div><div class="items"></div></section><section class="lane" data-lane="running"><div class="laneheader"><h2>In Bearbeitung</h2><span class="count"></span></div><div class="items"></div></section><section class="lane" data-lane="review"><div class="laneheader"><h2>Prüfung / Nacharbeit</h2><span class="count"></span></div><div class="items"></div></section><section class="lane" data-lane="done"><div class="laneheader"><h2>Verifiziert erledigt</h2><span class="count"></span></div><div class="items"></div></section></main>
+<footer>Read-only. Statusänderungen ausschließlich über MCP-Rollen. „Done“ bedeutet nur: Verifier-Gate mit Prüfverweis durchlaufen — keine Behauptung vollautomatischer Beweisführung.</footer>
+<script>
+'use strict';let tasks=[];const $=id=>document.getElementById(id);const mapping={inbox:'inbox',ready:'ready',blocked:'ready',running:'running',review:'review',changes_needed:'review',done:'done',archived:'done'};
+function render(){const term=$('search').value.toLowerCase();const visible=tasks.filter(t=>(t.title+' '+t.project+' '+t.description).toLowerCase().includes(term));
+for(const lane of document.querySelectorAll('.lane')){const part=visible.filter(t=>mapping[t.status]===lane.dataset.lane),target=lane.querySelector('.items');target.replaceChildren();lane.querySelector('.count').textContent=String(part.length);
+for(const t of part){const node=document.createElement('article');node.className='task';const project=document.createElement('div');project.className='project';project.textContent=t.project;node.append(project);const title=document.createElement('h3');title.textContent=t.title;node.append(title);const meta=document.createElement('p');meta.textContent=`${t.status} · ${t.owner||'nicht zugewiesen'} · Priorität ${t.priority}`;node.append(meta);const tags=document.createElement('div');tags.className='tags';for(const tag of [t.sensitivity,t.attention]){const b=document.createElement('span');b.className='tag'+(tag==='LOCAL_ONLY'?' private':tag==='needs_discussion'?' review':'');b.textContent=tag;tags.append(b)}node.append(tags);target.append(node);}}$('all').textContent=visible.length;$('unread').textContent=visible.filter(t=>t.attention==='unread').length;$('active').textContent=visible.filter(t=>t.status==='running').length;$('review').textContent=visible.filter(t=>t.status==='review').length;$('done').textContent=visible.filter(t=>t.status==='done').length;}
+async function load(){const token=$('token').value.trim();if(!token){$('notice').textContent='Bearer-Token fehlt.';return;}try{const r=await fetch('/api/tasks',{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(!r.ok){$('notice').textContent='Zugriff verweigert oder Datenbank nicht erreichbar ('+r.status+').';return;}const d=await r.json();tasks=d.tasks||[];render();$('notice').textContent=tasks.length+' Tasks geladen. Token bleibt nur im aktuellen Tab.';}catch(e){$('notice').textContent='Verbindung fehlgeschlagen.'}}
+$('load').addEventListener('click',load);$('search').addEventListener('input',render);
+</script></body></html>

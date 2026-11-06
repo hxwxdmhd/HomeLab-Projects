@@ -1,0 +1,70 @@
+name: hkm-task-hub
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hkm_tasks
+      POSTGRES_USER: hkm
+      POSTGRES_PASSWORD: ${HKM_DB_PASSWORD:?Run scripts/bootstrap_env.py first}
+    volumes:
+      - hkm_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hkm -d hkm_tasks"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [hkm_internal]
+
+  mcp:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      HKM_DATABASE_URL: postgresql+psycopg://hkm:${HKM_DB_PASSWORD}@postgres:5432/hkm_tasks
+      HKM_ADMIN_TOKEN: ${HKM_ADMIN_TOKEN:?not set}
+      HKM_OPERATOR_TOKEN: ${HKM_OPERATOR_TOKEN:?not set}
+      HKM_WORKER_TOKEN: ${HKM_WORKER_TOKEN:?not set}
+      HKM_VERIFIER_TOKEN: ${HKM_VERIFIER_TOKEN:?not set}
+      HKM_CLOUD_WORKER_TOKEN: ${HKM_CLOUD_WORKER_TOKEN:?not set}
+      HKM_CLOUD_READER_TOKEN: ${HKM_CLOUD_READER_TOKEN:?not set}
+      HKM_PUBLIC_MCP_URL: ${HKM_PUBLIC_MCP_URL:-http://127.0.0.1:8643/mcp}
+      HKM_AUTH_ISSUER_URL: ${HKM_AUTH_ISSUER_URL:-https://auth.invalid}
+      HKM_ALLOWED_HOSTS: ${HKM_ALLOWED_HOSTS:-}
+      HKM_ALLOWED_ORIGINS: ${HKM_ALLOWED_ORIGINS:-}
+    ports:
+      - "127.0.0.1:8643:8643"  # intentionally NOT public; no WAN ingress
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os; from hkm_task_hub.store import TaskStore; TaskStore(os.environ['HKM_DATABASE_URL'], initialize=False).health()"]
+      interval: 30s
+      timeout: 10s
+      retries: 4
+    networks: [hkm_internal]
+
+  board:
+    profiles: [board]
+    build: .
+    restart: unless-stopped
+    command: ["uvicorn", "hkm_task_hub.dashboard:app", "--host", "0.0.0.0", "--port", "8645", "--no-access-log"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      HKM_DATABASE_URL: postgresql+psycopg://hkm:${HKM_DB_PASSWORD}@postgres:5432/hkm_tasks
+      HKM_ADMIN_TOKEN: ${HKM_ADMIN_TOKEN:?not set}
+      HKM_OPERATOR_TOKEN: ${HKM_OPERATOR_TOKEN:?not set}
+      HKM_WORKER_TOKEN: ${HKM_WORKER_TOKEN:?not set}
+      HKM_VERIFIER_TOKEN: ${HKM_VERIFIER_TOKEN:?not set}
+      HKM_CLOUD_WORKER_TOKEN: ${HKM_CLOUD_WORKER_TOKEN:?not set}
+      HKM_CLOUD_READER_TOKEN: ${HKM_CLOUD_READER_TOKEN:?not set}
+    ports:
+      - "127.0.0.1:8645:8645"
+    networks: [hkm_internal]
+
+networks:
+  hkm_internal:
+    driver: bridge
+volumes:
+  hkm_pgdata:
