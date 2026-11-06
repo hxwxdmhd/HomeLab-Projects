@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.git
+.runtime
+__pycache__
+.pytest_cache
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
