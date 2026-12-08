@@ -42,10 +42,12 @@ test('validation rejects duplicate IDs, broken counts and unknown products', () 
 test('lifecycle does not promote unverified or failed evidence', () => {
   assert.equal(registry.canTransition('catalog_only', 'released'), false);
   assert.equal(registry.canTransition('source_imported', 'verified'), false);
-  const evidence = { source_hash: 'fixture-hash', command: 'test-command', environment: 'isolated-fixture', result: 'FAIL' };
+  const evidence = { source_hash: 'a'.repeat(64), command: 'test-command', environment: 'isolated-fixture', result: 'FAIL' };
   assert.equal(registry.canTransition('source_imported', 'verified', evidence), false);
   evidence.result = 'PASS';
+  assert.equal(registry.canTransition('source_imported', 'verified', { ...evidence, source_hash: 'fake' }), false);
   assert.equal(registry.canTransition('source_imported', 'verified', evidence), true);
   assert.equal(registry.canTransition('release_candidate', 'released', evidence), false);
+  assert.equal(registry.canTransition('release_candidate', 'released', { ...evidence, remote_url: 'https://' }), false);
   assert.equal(registry.canTransition('release_candidate', 'released', { ...evidence, remote_url: 'https://example.invalid/releases/demo' }), true);
 });

@@ -31,7 +31,9 @@ describe('product registry', () => {
     expect(products.status).toBe(200);
     expect(products.body.items).toHaveLength(5);
     expect(products.body.items.reduce((n: number, p: { project_count: number }) => n + p.project_count, 0)).toBe(projects.body.total);
-    expect(projects.body.items).toHaveLength(146);
+    expect(projects.body.items).toHaveLength(projects.body.total);
+    expect(new Set(projects.body.items.map((p: { id: string }) => p.id)).size).toBe(projects.body.total);
+    expect(projects.body.items.some((p: { id: string }) => p.id === 'NEW-43')).toBe(true);
   });
   it('filters projects and reports catalog state honestly', async () => {
     const res = await request(app).get('/api/projects?product=operations&q=compose-guardian');

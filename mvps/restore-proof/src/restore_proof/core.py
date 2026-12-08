@@ -37,6 +37,14 @@ def _is_link(path: Path) -> bool:
     return path.is_symlink() or bool(getattr(path, "is_junction", lambda: False)())
 
 
+def _windows_reserved(part: str) -> bool:
+    stem = part.split(".", 1)[0].rstrip(" ").upper()
+    return stem in {"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"} or (
+        len(stem) == 4 and stem[:3] in {"COM", "LPT"}
+        and stem[3] in "123456789¹²³"
+    )
+
+
 def _relative_member(name: str) -> Path:
     # Treat ZIP and manifest names as portable POSIX paths, not host paths.
     windows = PureWindowsPath(name)
@@ -44,7 +52,7 @@ def _relative_member(name: str) -> Path:
     if (not name or "\\" in name or windows.drive or windows.root
             or PurePosixPath(name).is_absolute()
             or any(p in {"", ".", ".."} or ":" in p or p.endswith((" ", "."))
-                   or PureWindowsPath(p).is_reserved() for p in parts)):
+                   or _windows_reserved(p) for p in parts)):
         raise ValueError(f"unsafe path escapes or is ambiguous: {name!r}")
     return Path(*parts)
 
