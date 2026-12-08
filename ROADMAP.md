@@ -21,7 +21,7 @@ This roadmap describes the public repository and its reusable interfaces, not a 
 ## P0 — Trust, security and reproducible verification
 
 1. Review public branches, PRs, issues, catalog names and task titles for private project disclosures. A later deletion does not erase Git history.
-2. Restore dependable hosted CI. Recent observed runs created jobs but failed before any workflow step ran; no test result or useful step log is available.
+2. Restore dependable hosted CI. Recent observed runs created Node and Operations jobs but failed before any workflow step ran, including a retry. Check repository Actions permissions and account billing/usage, compare a minimal workflow in another repository, then provide GitHub Support with the run URL if the failure persists. Do not treat this as an application-test failure until a runner executes steps.
 3. Harden Restore Proof before accepting untrusted archives: member/file/expanded-size limits, traversal and absolute-path rejection, Windows separator handling, symlink and duplicate-entry tests, and safe report-path defaults.
 4. Harden Compose Guardian parser/rule coverage for long/short port syntax, IPv4/IPv6 binds, environment mappings, unsupported constructs and malformed input. Keep static-analysis limits explicit.
 5. Add symlink/junction escape tests to any filesystem execution adapter; path-root allowlists alone are not sufficient.
