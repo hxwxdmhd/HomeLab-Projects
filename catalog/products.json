@@ -8,7 +8,8 @@
       "modules": [
         "compose-guardian",
         "restore-proof",
-        "project-registry"
+        "project-registry",
+        "resource-inventory"
       ]
     },
     {

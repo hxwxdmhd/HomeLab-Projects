@@ -9,8 +9,8 @@ A public, modular workspace for independently usable tools and a shared project 
 Snapshot of the public main branch and this planning branch, 2026-12-08:
 
 - **5 product areas** and **147 catalog records**
-- **2 source-imported Operations tools**: Compose Guardian and Restore Proof
-- **145 catalog-only entries** awaiting source and license review
+- **3 source-present Operations tools**: Compose Guardian, Restore Proof and Resource Inventory
+- **144 catalog-only entries** awaiting source and license review
 - **0 catalog entries marked runtime-verified**
 - Existing read-only NoxCore Express/TypeScript API and dependency-light registry
 - No production control plane, authenticated execution API, persistent job queue or unified frontend
@@ -21,7 +21,7 @@ This branch adds a public reference architecture and versioned contracts for loc
 
 | Product | Scope | Current source |
 |---|---|---|
-| Operations | Diagnosis, configuration, backup, resource review and evidence | Registry API, Compose Guardian, Restore Proof |
+| Operations | Diagnosis, configuration, backup, resource review and evidence | Registry API, Compose Guardian, Restore Proof, Resource Inventory |
 | Knowledge | User-controlled exports, sources and context provenance | Catalog only |
 | Learning | Offline learning, practice and portable progress | Catalog only |
 | Personal | Private-first project, task and document organization | Catalog only |
@@ -52,7 +52,7 @@ python -m pip install -r requirements-dev.txt
 python -m unittest discover -s tests -v
 ~~~
 
-The Python test suite includes contract/example checks and retained tests for the two imported Operations MVPs. These commands have not been re-run for this documentation/contract update; see verification status.
+The Python test suite includes contract/example checks, archive and Compose regression tests, and synthetic resource-inventory tests. See the commit-specific verification record.
 
 ## Architecture and engineering standards
 

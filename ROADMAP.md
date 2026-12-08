@@ -8,8 +8,8 @@ This roadmap describes the public repository and its reusable interfaces, not a 
 |---|---|
 | Product areas | 5 |
 | Catalog records | 147 |
-| Source-imported tools | 2 |
-| Catalog-only entries | 145 |
+| Source-present tools | 3 |
+| Catalog-only entries | 144 |
 | Runtime-verified catalog records | 0 |
 | Registry API | Read-only Express/TypeScript |
 | Shared execution contracts | Added on the planning branch; not yet consumed by NoxCore |
@@ -44,7 +44,7 @@ Acceptance: a user can find a project, inspect dated evidence, import a bounded 
 2. Keep the control plane separate from the UI, agent runtime, provider adapter and execution adapter.
 3. Make native execution first-class; Docker and WSL2 remain optional adapters. Remote devices require explicit enrollment and identity checks.
 4. Add worker/process identity that accounts for PID reuse, process start time and container/WSL runtime identity.
-5. Build read-only process/resource inventory and attribution before consolidating services.
+5. Extend the initial aggregate resource inventory with process/service identity, CPU/GPU attribution and bounded sampling before consolidating services.
 6. Evaluate Go for long-running orchestration and collectors; retain Python for ML/data workloads and TypeScript for web components. Use Rust only when measured safety/performance benefits justify it.
 7. Keep a default ceiling of ten concurrent workers, with per-project/device quotas and resource back-pressure.
 

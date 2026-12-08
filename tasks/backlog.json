@@ -2389,7 +2389,7 @@
       "id": "TASK-NEW-43",
       "project_id": "NEW-43",
       "product_id": "operations",
-      "status": "needs_source_review",
+      "status": "ready",
       "priority": "P1",
       "title": "Resource & Process Supervisor MVP",
       "acceptance": [

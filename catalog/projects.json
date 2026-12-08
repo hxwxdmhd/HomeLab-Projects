@@ -2199,15 +2199,15 @@
       "name": "Resource & Process Supervisor",
       "product_id": "operations",
       "priority": "P1",
-      "scope": "Read-only process/service inventory, CPU/RAM/GPU attribution, workload grouping and reversible Go/Rust migration recommendations; no automatic termination",
+      "scope": "Initial local process-family counts and RSS aggregation; service ownership, CPU/GPU attribution and workload grouping remain planned",
       "merge_cluster": "C21",
-      "implementation_status": "catalog_only",
-      "source_path": null,
+      "implementation_status": "source_imported",
+      "source_path": "mvps/resource-inventory",
       "evidence": {
-        "historical_status": "ARCHITECTURE_PLAN",
+        "historical_status": "SOURCE_PRESENT",
         "runtime_verified": false
       },
-      "next_action": "Define a platform-neutral inventory schema and synthetic fixtures; verify safe grouping before implementation"
+      "next_action": "Review stable runtime identity, memory availability and CPU/GPU attribution; verify supported platforms"
     }
   ]
 }
