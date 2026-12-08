@@ -343,7 +343,7 @@
       "product_id": "labs",
       "status": "needs_source_review",
       "priority": "P0",
-      "title": "evalgate-ai-cicd MVP",
+      "title": "AI evaluation gate MVP",
       "acceptance": [
         "Canonical source and license recorded",
         "One user journey demonstrated with synthetic data",

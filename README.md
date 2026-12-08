@@ -71,7 +71,7 @@ Three visual directions are documented for selection. No finished unified fronte
 
 ## Public/private boundary
 
-This public repository is for reusable source, neutral examples, synthetic fixtures and documentation. Keep personal provider/session bridges, authentication material, browser profiles, cookies, tokens, account data, internal host or network identifiers, private control-plane traces, backups and personal exports in private storage. See [SECURITY.md](SECURITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+This public repository is for reusable source, neutral examples, synthetic fixtures and documentation. Treat project names, scopes and backlog titles as potentially sensitive too. Keep personal provider/session bridges, authentication material, browser profiles, cookies, tokens, account data, internal host or network identifiers, private control-plane traces, backups and personal exports in private storage. See [SECURITY.md](SECURITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License and provenance
 

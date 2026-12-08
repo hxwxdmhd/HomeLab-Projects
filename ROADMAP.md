@@ -21,7 +21,7 @@ The two imported Operations tools are Compose Guardian and Restore Proof. The ca
 
 ## P0 — Trust, safety and reproducible verification
 
-1. **Keep the public boundary explicit.** Review public branches, pull requests and issue content before treating them as release material. Personal account/session bridges, credentials, browser state, private host/network identifiers and internal operational traces do not belong in this repository.
+1. **Keep the public boundary explicit.** Review project names, scopes, task titles, source files, public branches, pull requests and issue content before treating them as release material. Private projects should not be listed by private repository name or detailed scope in this public catalog. Personal account/session bridges, credentials, browser state, private host/network identifiers and internal operational traces do not belong here.
 2. **Restore dependable hosted CI.** The latest observed runs on `main` ended in `startup_failure` before jobs were created. Diagnose runner/workflow startup and obtain a fresh hosted run before relying on CI as a release gate.
 3. **Harden Restore Proof before untrusted archive use.**
    - Add configurable limits for ZIP member count, individual file size and total expanded bytes.

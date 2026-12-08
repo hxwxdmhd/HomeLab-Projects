@@ -9,6 +9,7 @@
 - Catalog: 146 entries across five products; 144 are `catalog_only`, two are `source_imported`.
 - Backlog: 146 task records; 144 require source review and two are ready.
 - Runtime evidence: zero catalog records currently have `runtime_verified: true`.
+- Publication review must include catalog names, scopes and backlog titles, not only source files.
 - Current source imports: Compose Guardian and Restore Proof.
 - NoxCore is a read-only local API. It has no authentication and binds to loopback by default.
 - Unified frontend, persistent task storage and live account/provider integrations are not implemented.

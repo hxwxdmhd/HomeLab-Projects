@@ -15,6 +15,7 @@ Do not commit or attach any of the following:
 - Personal provider/subscription bridges or private account-routing configuration
 - Internal hostnames, VPN/tailnet identifiers, private IP maps, machine-specific paths or service endpoints
 - Private task traces, chat exports, personal documents, customer data, backups or database snapshots
+- Project names, scopes, backlog titles or roadmap text that disclose private or unreleased work
 - Production configuration or logs that reveal identities, infrastructure topology or access patterns
 
 Use synthetic fixtures, reserved example domains, neutral paths and non-working placeholders. A file being ignored by Git does not make it safe to paste into an issue, pull request or chat.

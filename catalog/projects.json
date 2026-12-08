@@ -321,10 +321,10 @@
     },
     {
       "id": "AI-07",
-      "name": "evalgate-ai-cicd",
+      "name": "AI evaluation gate",
       "product_id": "labs",
       "priority": "P0",
-      "scope": "Regression-Gate mit JSON/JUnit, Baselinevergleich und Github Actions",
+      "scope": "Deterministic regression checks with JSON/JUnit reports and baseline comparisons",
       "merge_cluster": "Eigenständig / offen",
       "implementation_status": "catalog_only",
       "source_path": null,
@@ -332,7 +332,7 @@
         "historical_status": "LOKAL_TEST_HISTORISCH",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Review a public reference implementation and license before considering import"
     },
     {
       "id": "AI-08",
