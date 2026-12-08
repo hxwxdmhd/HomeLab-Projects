@@ -1,75 +1,84 @@
 # Roadmap
 
-This roadmap describes the public repository, not a private homelab runtime. Status is based on inspection of the public `main` branch on 2026-12-08.
+This roadmap describes the public repository and its reusable interfaces, not a private homelab runtime. Baseline inspection: 2026-12-08.
 
 ## Baseline
 
-| Area | Verified repository state |
+| Area | Repository state |
 |---|---|
 | Product areas | 5 |
-| Catalog records | 146 |
+| Catalog records | 147 |
 | Source-imported tools | 2 |
-| Catalog-only projects awaiting source review | 144 |
+| Catalog-only entries | 145 |
 | Runtime-verified catalog records | 0 |
-| Project/task backlog | 146 matching task records |
-| Unified frontend | Not implemented; visual direction not selected |
-| Persistent task storage | Not implemented |
-| Live account/provider integrations | Not implemented |
-| Lifecycle workflows | Declarative and inactive |
+| Registry API | Read-only Express/TypeScript |
+| Shared execution contracts | Added on the planning branch; not yet consumed by NoxCore |
+| Agent supervisor / durable queue | Not implemented here |
+| Authenticated control API | Not implemented |
+| Unified frontend / persistent tasks | Not implemented |
+| Live provider or device integrations | Not implemented |
 
-The two imported Operations tools are Compose Guardian and Restore Proof. The catalog is not a service-health dashboard, and a source import is not proof of a working deployment.
+## P0 — Trust, security and reproducible verification
 
-## P0 — Trust, safety and reproducible verification
+1. Review public branches, PRs, issues, catalog names and task titles for private project disclosures. A later deletion does not erase Git history.
+2. Restore dependable hosted CI. Recent observed runs created jobs but failed before any workflow step ran; no test result or useful step log is available.
+3. Harden Restore Proof before accepting untrusted archives: member/file/expanded-size limits, traversal and absolute-path rejection, Windows separator handling, symlink and duplicate-entry tests, and safe report-path defaults.
+4. Harden Compose Guardian parser/rule coverage for long/short port syntax, IPv4/IPv6 binds, environment mappings, unsupported constructs and malformed input. Keep static-analysis limits explicit.
+5. Add symlink/junction escape tests to any filesystem execution adapter; path-root allowlists alone are not sufficient.
+6. Strengthen evidence validation: hashes, command/exit-code metadata, schema versions, artifact provenance and redaction.
 
-1. **Keep the public boundary explicit.** Review project names, scopes, task titles, source files, public branches, pull requests and issue content before treating them as release material. Private projects should not be listed by private repository name or detailed scope in this public catalog. Personal account/session bridges, credentials, browser state, private host/network identifiers and internal operational traces do not belong here.
-2. **Restore dependable hosted CI.** The latest observed runs on `main` ended in `startup_failure` before jobs were created. Diagnose runner/workflow startup and obtain a fresh hosted run before relying on CI as a release gate.
-3. **Harden Restore Proof before untrusted archive use.**
-   - Add configurable limits for ZIP member count, individual file size and total expanded bytes.
-   - Test traversal, absolute paths, Windows path separators, symlinks, duplicate entries and malformed manifests.
-   - Avoid following symlinks during manifest verification.
-   - Redact absolute source paths in reports by default, with explicit opt-in for local diagnostics.
-4. **Harden Compose Guardian.**
-   - Expand parser and rule tests for long/short port syntax, IPv4/IPv6 binds, environment mappings, unsupported Compose constructs and malformed input.
-   - Keep static-analysis limitations explicit; do not imply image or runtime scanning.
-   - Ensure report paths and evidence are safe to publish.
-5. **Strengthen evidence contracts.** Validate source-hash formats, command/environment metadata, result schemas and release references instead of accepting arbitrary non-empty strings.
+## P1 — Establish shared contracts and one vertical slice
 
-## P1 — Complete the Operations vertical slice
+1. Stabilize the versioned job, agent, device, provider-capability and evidence schemas under contracts/.
+2. Add schema validation to CI using the synthetic examples; do not treat the current lightweight example tests as a full JSON Schema validator.
+3. Implement one project/evidence workspace screen against the existing registry API after visual selection.
+4. Add local report import with file-size limits, schema validation and provenance.
+5. Add persistent local task storage with migrations, backup and restore tests.
+6. Define API errors, authorization boundaries and a local secret-reference model before any write-capable endpoint exists.
 
-1. Select one of the three concepts in `design/SELECTION.md`; no visual direction is selected yet.
-2. Implement one accessible, responsive workspace screen backed by the existing registry API.
-3. Show catalog status, historical evidence, current verification and blockers as separate concepts.
-4. Add explicit local report import with file-size limits, schema validation and provenance.
-5. Add persistent local task storage with versioned migrations and tested backup/restore.
-6. Publish an API contract and consistent error/validation behavior.
+Acceptance: a user can find a project, inspect dated evidence, import a bounded local report, update a task and export a traceable result without enabling remote execution.
 
-Acceptance: a user can find a project, inspect evidence, import a bounded local report, record a task update and export a traceable result without enabling remote execution.
+## P2 — Native control plane and measured resource efficiency
 
-## P2 — Expand product areas selectively
+1. Prototype a native local supervisor with bounded queues, leases, heartbeats, checkpoints, cancellation, idempotency and recovery.
+2. Keep the control plane separate from the UI, agent runtime, provider adapter and execution adapter.
+3. Make native execution first-class; Docker and WSL2 remain optional adapters. Remote devices require explicit enrollment and identity checks.
+4. Add worker/process identity that accounts for PID reuse, process start time and container/WSL runtime identity.
+5. Build read-only process/resource inventory and attribution before consolidating services.
+6. Evaluate Go for long-running orchestration and collectors; retain Python for ML/data workloads and TypeScript for web components. Use Rust only when measured safety/performance benefits justify it.
+7. Keep a default ceiling of ten concurrent workers, with per-project/device quotas and resource back-pressure.
 
-- **Knowledge:** define an export/import schema, provenance model and synthetic fixtures before implementing parsers.
-- **Learning:** define a portable course/content schema and progress export before adding provider-specific adapters.
-- **Personal:** establish local storage, privacy classes and export/backup behavior before synchronization.
-- **Labs:** use isolated, reproducible examples with explicit resource and network limits.
+No blanket language rewrite or automatic process termination is approved.
 
-For each catalog-only project, review canonical source, license, dependencies, maintenance status, security posture and overlap with existing tools. Import only when there is a concrete user journey and a maintainable scope.
+## P3 — Evidence, evaluation and product expansion
 
-## P3 — Release and maintenance
+- Join source inventory, hash-bound plans, approved execution, progress ledger, verification and provenance.
+- Add JSON/JUnit regression gates, explicit non-zero exit handling, positive/negative fixtures and Windows/Linux coverage.
+- Version dataset/pair bindings and evaluator judgments; keep private source data and exact private corpus counts out of public fixtures.
+- Standardize model benchmarks: artifact digest, quantization, runtime, warm-up, sample count, prefill/decode, latency, throughput, memory and error rates.
+- Expand Knowledge, Learning, Personal and Labs only after data boundaries and portable schemas are defined.
+- Add reproducible releases, checksums, dependency review and rollback notes.
 
-- Add reproducible package/release artifacts and checksums.
-- Generate release notes from reviewed changes.
-- Keep dependency updates automated and reviewable.
-- Require green tests, license/provenance review and a security check before release.
-- Record platform-specific verification separately; never infer Windows, Android or production readiness from Linux CI alone.
+## Integration order
 
-## Non-goals for this public repository
+1. Contracts and project/task IDs
+2. Control plane and policy/approval gates
+3. Native execution adapter
+4. Telemetry and evidence ledger
+5. Build/evaluation integration
+6. Workspace UI
+7. Optional Docker, WSL2, remote-device and provider adapters
 
-- Personal subscription or session-routing infrastructure
-- Browser cookies, profiles, OAuth tokens or account exports
-- Private workstation deployment manifests and internal service endpoints
-- Unapproved private HLS traces or production data
-- Unauthenticated remote control, public MCP endpoints or automatic privileged execution
+See docs/PROJECT_INTEGRATION_MAP.md for catalog relationships and docs/AGENT_ORCHESTRATION.md for worker behavior.
+
+## Explicit non-goals for this public repository
+
+- Private provider/session proxies, subscription bridges or browser-session relays
+- Cookies, tokens, account exports or personal provider credentials
+- Private workstation deployment manifests, internal network maps or host-specific paths
+- Private evaluation datasets, raw conversations or personal documents
+- Unauthenticated remote control or automatic privileged execution
 
 ## Definition of done
 
-A feature is complete only when its source is present, its license is clear, tests cover the relevant behavior, the supported environment is stated, security/privacy boundaries are documented and the verification evidence refers to the exact commit.
+A feature is complete only when source and license are clear, tests cover its behavior, supported environments are stated, security/privacy boundaries are documented, and evidence refers to the exact source commit. A plan, catalog entry or historical local result is not runtime verification.
