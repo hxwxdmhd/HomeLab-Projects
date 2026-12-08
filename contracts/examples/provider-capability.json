@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "providerId": "provider_mock_local",
+  "providerId": "provider_mock-local",
   "networkClass": "local",
   "dataPolicy": "local_only",
   "authMode": "none",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "deviceId": "device_demo_local",
+  "deviceId": "device_demo-local",
   "platform": "windows",
   "architecture": "x86_64",
   "backends": [
