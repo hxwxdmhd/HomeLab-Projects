@@ -82,6 +82,10 @@ This repository is for reusable source, neutral interfaces, synthetic fixtures a
 
 Private implementations may inform generic contracts, but their source, host configuration, logs and deployment state are not copied here.
 
+## Open-source core and extensions
+
+The public core is independently usable under its existing licenses. Optional commercial products, managed services and proprietary integrations are developed separately. No commercial feature is promised to exist merely because it appears in a plan. See [edition boundaries](docs/EDITIONS.md).
+
 ## License and provenance
 
 The repository root is GPL-3.0. Imported components retain their own license files and notices. See docs/provenance/SOURCE_IMPORTS.md.

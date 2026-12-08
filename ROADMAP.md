@@ -71,6 +71,10 @@ No blanket language rewrite or automatic process termination is approved.
 
 See docs/PROJECT_INTEGRATION_MAP.md for catalog relationships and docs/AGENT_ORCHESTRATION.md for worker behavior.
 
+## Edition boundary
+
+Keep the core useful without proprietary services. Review optional commercial modules independently; do not import private business logic or operational integrations. See docs/EDITIONS.md.
+
 ## Explicit non-goals for this public repository
 
 - Private provider/session proxies, subscription bridges or browser-session relays

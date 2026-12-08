@@ -38,3 +38,6 @@ Environment: Linux authoring workspace, Node.js 24.19.0, npm 11.9.0, Python 3.12
 The registry and API are local-development components without authentication. They execute no workflow or provider calls. Configuration keys describing future adapters are declarative unless explicitly documented as consumed. Source import and passed local tests do not establish production or target-device readiness.
 
 The three generated design concepts are visual demo alternatives. Their displayed dates, counts and evidence are illustrative; this table records the actual verification.
+## Follow-up audit — 2026-12-08
+
+Windows test checkout at commit 90fc82b7a2d9a49edfdd66c5a8bbe5072abc7c1c: catalog check passed (147 records/tasks); Python unittest suite passed 13 tests; npm test failed one of 19 tests because the API test hard-coded 146 records. Follow-up commit e116ea3e0497a6109a48899066c10e655c8acff9 corrects the stale assertion, tightens lifecycle evidence validation and removes a Python 3.14 deprecation warning. The new commit requires its own test run. No production service was changed.

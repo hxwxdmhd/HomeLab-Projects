@@ -36,3 +36,7 @@ Do not publish credentials, exploit details or sensitive infrastructure data in 
 ## If sensitive material is committed
 
 Revoke or rotate exposed credentials first. Removing a file in a later commit does not erase it from Git history or revoke a credential. History cleanup and branch/ref changes require a separate reviewed remediation plan.
+
+## Private and commercial extensions
+
+Private source repositories are not secret stores. Keep production credentials, session material, customer data and actual deployment state out of Git regardless of visibility. Review license compatibility before sharing code across the public core and separately distributed extensions.
