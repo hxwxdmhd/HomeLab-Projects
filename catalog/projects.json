@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "inventory_date": "2026-10-16",
-  "entry_count": 146,
-  "notice": "Catalog entries include concepts, modules, integrations and prototypes; they are not 146 implemented applications.",
+  "inventory_date": "2026-12-08",
+  "entry_count": 147,
+  "notice": "Catalog entries include concepts, modules, integrations and prototypes; they are not implemented applications. Source presence, test results and runtime verification are separate states.",
   "projects": [
     {
       "id": "ADM-01",
@@ -324,15 +324,15 @@
       "name": "AI evaluation gate",
       "product_id": "labs",
       "priority": "P0",
-      "scope": "Deterministic regression checks with JSON/JUnit reports and baseline comparisons",
-      "merge_cluster": "Eigenständig / offen",
+      "scope": "Deterministic regression gate with JSON/JUnit, explicit exit-code handling, baseline comparison and Windows/Linux checks",
+      "merge_cluster": "C17",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "LOKAL_TEST_HISTORISCH",
         "runtime_verified": false
       },
-      "next_action": "Review a public reference implementation and license before considering import"
+      "next_action": "Add positive/negative fixtures, malformed-output failure tests and explicit regression tolerance"
     },
     {
       "id": "AI-08",
@@ -396,33 +396,33 @@
     },
     {
       "id": "AI-12",
-      "name": "ai-observability-control-room",
+      "name": "AI & Worker Observability",
       "product_id": "labs",
       "priority": "P1",
-      "scope": "LLM-Trace-, Kosten- und Latenzmetriken anhand Demo-Läufe",
-      "merge_cluster": "Eigenständig / offen",
+      "scope": "Model trace, latency and usage metrics plus worker CPU/RAM/GPU attribution from synthetic or sanitized local data; no provider account API",
+      "merge_cluster": "C21",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "LOKAL_TEST_HISTORISCH",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define a versioned telemetry envelope and distinguish model, process and device metrics"
     },
     {
       "id": "AI-13",
-      "name": "quorum-multi-agent-swarm",
+      "name": "Multi-Agent Review & Quorum",
       "product_id": "labs",
       "priority": "P2",
-      "scope": "Deterministische Mehragentenentscheidungen mit Konflikt- und Quorumlog",
-      "merge_cluster": "Eigenständig / offen",
+      "scope": "Deterministic review aggregation, dissent/conflict logs and verifiable decisions; no autonomous production action",
+      "merge_cluster": "C15",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "LOKAL_TEST_HISTORISCH",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define reviewer independence, quorum policy and evidence requirements"
     },
     {
       "id": "AI-14",
@@ -456,48 +456,48 @@
     },
     {
       "id": "AUD-01",
-      "name": "HLS Core / Control Plane / Dashboard",
+      "name": "Local-first Project & Agent Control Plane",
       "product_id": "labs",
-      "priority": "P2",
-      "scope": "Health-/Status-Demo aus synthetischen Fixtures, kein Live-Control",
-      "merge_cluster": "Eigenständig / offen",
+      "priority": "P0",
+      "scope": "Provider-neutral reference contract for multi-project orchestration, device capabilities, bounded agent execution and evidence; no live host control in this public repo",
+      "merge_cluster": "C15",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "TEILTEST_REPORTED",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Finalize job, agent, device and evidence contracts plus threat model before runtime implementation"
     },
     {
       "id": "AUD-02",
-      "name": "HLS MCP Core / Retrieval / OpenWebUI / Ollama / Qdrant",
+      "name": "Local Model & Retrieval Adapters",
       "product_id": "labs",
       "priority": "P1",
-      "scope": "Read-only MCP-Statusadapter mit lokalen Fake-Services",
-      "merge_cluster": "Eigenständig / offen",
+      "scope": "Read-only MCP adapter contracts over synthetic local model and retrieval services; no provider credentials or real endpoints",
+      "merge_cluster": "C15",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "TEILTEST_REPORTED",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define capability and health response schemas; keep examples synthetic and read-only"
     },
     {
       "id": "AUD-03",
-      "name": "HLS Hermes Multi-Agent Runtime",
+      "name": "Role-based Multi-Agent Runtime",
       "product_id": "labs",
-      "priority": "P2",
-      "scope": "Dry-run Rollenrouter mit Ausführungs- und Entscheidungstrace",
-      "merge_cluster": "Eigenständig / offen",
+      "priority": "P0",
+      "scope": "Planner, supervisor, worker and verifier lifecycle with leases, heartbeats, checkpoints, idempotency and bounded concurrency; dry-run fixtures only",
+      "merge_cluster": "C15",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "UNVERIFIZIERT",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Specify worker identity across native, container and WSL runtimes; test recovery and simulated/real separation"
     },
     {
       "id": "AUD-04",
@@ -516,18 +516,18 @@
     },
     {
       "id": "AUD-05",
-      "name": "HLS Forgejo / Scoped Write Executor / CI",
+      "name": "Scoped Repository Executor & CI Adapter",
       "product_id": "labs",
-      "priority": "P2",
-      "scope": "Scope-gated Repo-Writer mit Fake-Repo und Dry-run",
-      "merge_cluster": "Eigenständig / offen",
+      "priority": "P1",
+      "scope": "Allowlisted repository writes, dry-run diffs, human approval and audit evidence using synthetic repositories; no production credentials",
+      "merge_cluster": "C15",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "TEILTEST_REPORTED",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define scoped write policy and test path traversal, symlink and junction escapes before any live adapter"
     },
     {
       "id": "AUD-06",
@@ -546,18 +546,18 @@
     },
     {
       "id": "AUD-07",
-      "name": "HLS Monitoring / Health / Incidents",
+      "name": "Service Health & Incident Board",
       "product_id": "operations",
-      "priority": "P2",
-      "scope": "Read-only incident status board mit Fixtures",
-      "merge_cluster": "C06",
+      "priority": "P1",
+      "scope": "Read-only service health and incident status using synthetic fixtures; separate catalog lifecycle from live runtime state",
+      "merge_cluster": "C21",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "TEILTEST_REPORTED",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define a common health snapshot and incident schema with timestamp and evidence provenance"
     },
     {
       "id": "AUD-08",
@@ -576,10 +576,10 @@
     },
     {
       "id": "AUD-09",
-      "name": "Sovereign OS / NoxLedger / FinanceOS Konzepte",
+      "name": "Sovereign Local Data Architecture Notes",
       "product_id": "operations",
       "priority": "P3",
-      "scope": "Nur Dokumentation und Architecture Decision Records veröffentlichen",
+      "scope": "Publish generic architecture decision records and synthetic examples only; no personal finance records or account connectors",
       "merge_cluster": "C05",
       "implementation_status": "catalog_only",
       "source_path": null,
@@ -587,7 +587,7 @@
         "historical_status": "KONZEPT_UNVERIFIZIERT",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Review each ADR for private-data and account-integration disclosures"
     },
     {
       "id": "AUD-10",
@@ -606,10 +606,10 @@
     },
     {
       "id": "AUD-11",
-      "name": "HS Workstation Backup & Migration Control Center",
+      "name": "Backup & Migration Planner",
       "product_id": "labs",
       "priority": "P2",
-      "scope": "Nicht-destruktiver Storage-Inventory-Planer mit Dummy-Daten",
+      "scope": "Non-destructive storage inventory and migration planning with synthetic data; no host paths, live volumes or automatic changes",
       "merge_cluster": "Eigenständig / offen",
       "implementation_status": "catalog_only",
       "source_path": null,
@@ -617,7 +617,7 @@
         "historical_status": "TEILTEST_REPORTED",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define dry-run inventory/report contract and rollback acceptance criteria"
     },
     {
       "id": "AUD-12",
@@ -696,10 +696,10 @@
     },
     {
       "id": "AUD-17",
-      "name": "CAREER_PIPELINE / Bewerbungsnachweise",
+      "name": "Offline Application Tracker Template",
       "product_id": "personal",
-      "priority": "P1",
-      "scope": "CSV-basierter Application Tracker ohne externe Credentials",
+      "priority": "P3",
+      "scope": "CSV-based application-tracking example with synthetic records; no real applications, recruiter details or personal documents",
       "merge_cluster": "C03",
       "implementation_status": "catalog_only",
       "source_path": null,
@@ -707,14 +707,14 @@
         "historical_status": "TEILTEST_REPORTED",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Create synthetic CSV fixture and privacy review before source import"
     },
     {
       "id": "AUD-18",
-      "name": "Personal Personal IT Platform / Portfolio",
+      "name": "Public IT Portfolio Website",
       "product_id": "labs",
-      "priority": "P1",
-      "scope": "Öffentliche Portfolio-Site ohne privaten Recruiter-Backend-Zugang",
+      "priority": "P2",
+      "scope": "Public portfolio and project showcase only; no private recruiter backend or account integration",
       "merge_cluster": "Eigenständig / offen",
       "implementation_status": "catalog_only",
       "source_path": null,
@@ -722,14 +722,14 @@
         "historical_status": "DEPLOYMENT_TEILTEST",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define static content schema and accessible public project pages"
     },
     {
       "id": "AUD-19",
-      "name": "Private Document Reader",
+      "name": "Local Document Viewer",
       "product_id": "labs",
-      "priority": "P3",
-      "scope": "Lokalhost-only dateibasierte Dokumentanzeige; keine Public Demo",
+      "priority": "P2",
+      "scope": "Local-only file viewer with synthetic fixtures; no real personal documents in public demos",
       "merge_cluster": "Eigenständig / offen",
       "implementation_status": "catalog_only",
       "source_path": null,
@@ -737,7 +737,7 @@
         "historical_status": "TEILTEST_REPORTED",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define safe file-type allowlist and local-only threat model"
     },
     {
       "id": "AUD-20",
@@ -831,48 +831,48 @@
     },
     {
       "id": "AUD-26",
-      "name": "Personal Context Hub / Notebook Kernel v1.1",
+      "name": "Local Context Notebook",
       "product_id": "knowledge",
-      "priority": "P0",
-      "scope": "Lokal SQLite/FTS5-Chatnotizen importieren und durchsuchen",
-      "merge_cluster": "C01",
+      "priority": "P1",
+      "scope": "Offline SQLite/FTS5 notes and context search using synthetic chat-like fixtures; no personal exports",
+      "merge_cluster": "C18",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "TEILTEST_REPORTED",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define provenance and redaction metadata before adding importers"
     },
     {
       "id": "AUD-27",
-      "name": "Multi-Provider Notebook Hub",
+      "name": "Multi-Provider Notebook Adapter Contract",
       "product_id": "labs",
       "priority": "P2",
-      "scope": "Lokaler Provider-agnostischer Adaptervertrag und Mock-Provider",
-      "merge_cluster": "C08",
+      "scope": "Provider-neutral notebook interface with mock providers and capability metadata; no credentials or session state",
+      "merge_cluster": "C19",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "KONZEPT",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Align adapter shape with the provider-capability schema"
     },
     {
       "id": "AUD-28",
-      "name": "Privacy Gateway / Browser Extension / Windows Bridge",
+      "name": "Local Privacy & Redaction Library",
       "product_id": "personal",
-      "priority": "P3",
-      "scope": "Nur lokale Redaction-Bibliothek statt realem Proxy",
-      "merge_cluster": "C13",
+      "priority": "P1",
+      "scope": "Local redaction primitives and synthetic tests; explicitly not a traffic proxy or browser-session capture system",
+      "merge_cluster": "C20",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "KONZEPT",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define redaction policies and false-positive/negative fixtures"
     },
     {
       "id": "AUD-29",
@@ -1116,48 +1116,48 @@
     },
     {
       "id": "EXT-05",
-      "name": "HLS Historical Intelligence & Context Fabric HICF",
+      "name": "Conversation Export Provenance Toolkit",
       "product_id": "knowledge",
       "priority": "P1",
-      "scope": "Offiziellen ChatGPT-ZIP offline parsen, Coverage-/Provenienzreport ausgeben",
-      "merge_cluster": "C01",
+      "scope": "Offline parsing of user-selected exports with coverage/provenance reports; synthetic fixtures only",
+      "merge_cluster": "C18",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARCHITEKTUR_2026_10_15",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define export manifest and redaction-aware provenance record"
     },
     {
       "id": "EXT-06",
-      "name": "ChatGPT Export Archaeology / Recovery Parser",
+      "name": "Conversation Export Recovery Parser",
       "product_id": "knowledge",
-      "priority": "P1",
-      "scope": "Robuster ChatGPT-ZIP-Parser mit Conversation Graph + Medienreferenzen",
-      "merge_cluster": "C01",
+      "priority": "P2",
+      "scope": "Robust offline export parser with conversation graph and media references; no real personal exports in the repository",
+      "merge_cluster": "C18",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "KONZEPT",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Add malformed archive and synthetic media-reference fixtures"
     },
     {
       "id": "EXT-07",
-      "name": "Gemini / ChatGPT / Claude Context Transfer Bridge",
+      "name": "Cross-Tool Context Handoff",
       "product_id": "knowledge",
       "priority": "P2",
-      "scope": "Neutraler JSON-Handoff mit manuell genehmigtem Export/Import",
-      "merge_cluster": "C01",
+      "scope": "Manually approved JSON export/import with provenance; no automatic account or memory synchronization",
+      "merge_cluster": "C18",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "KONZEPT",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define portable handoff schema and explicit consent boundary"
     },
     {
       "id": "EXT-08",
@@ -1176,18 +1176,18 @@
     },
     {
       "id": "EXT-09",
-      "name": "Template Gallery Go/Codex Handshake Kit",
+      "name": "Portable Build Contract & Checksum Kit",
       "product_id": "operations",
       "priority": "P2",
-      "scope": "Portable ZIP und Checksum-Verifikation mit Build-Contract",
-      "merge_cluster": "C14",
+      "scope": "Portable build contract, archive and checksum verification using synthetic artifacts",
+      "merge_cluster": "C16",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_VORBEREITET",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Align build manifest and report with evidence schema"
     },
     {
       "id": "EXT-10",
@@ -1236,33 +1236,33 @@
     },
     {
       "id": "EXT-13",
-      "name": "HLS Workflow Control ChatGPT Plugin",
+      "name": "Workflow Control Adapter Examples",
       "product_id": "operations",
-      "priority": "P1",
-      "scope": "5 Skills mit Verwendungsfällen und read-only HLS-Mocks",
-      "merge_cluster": "C14",
+      "priority": "P2",
+      "scope": "Generic workflow adapter examples and read-only mock tools; no private service endpoints",
+      "merge_cluster": "C15",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "TEILTEST_REPORTED",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Document tool scopes and synthetic test endpoints"
     },
     {
       "id": "EXT-14",
-      "name": "Provider Fusion Council Benchmark",
+      "name": "Multi-Model Quality & Routing Benchmark",
       "product_id": "labs",
       "priority": "P1",
-      "scope": "Offline Multi-Model-Routing-/Disagreement-Evaluation mit 24 Fixtures",
-      "merge_cluster": "C08",
+      "scope": "Offline model-quality, latency, cost and disagreement evaluation using fixed fixtures; no live account/session routing",
+      "merge_cluster": "C17",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "OFFLINE_BENCHMARK_REPORTED",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define reproducible benchmark manifest and baseline comparison"
     },
     {
       "id": "EXT-15",
@@ -1491,18 +1491,18 @@
     },
     {
       "id": "EXT-30",
-      "name": "Account Handoff / ChatGPT Go Codex Export Kit",
+      "name": "Portable Project Handoff Pack",
       "product_id": "labs",
-      "priority": "P2",
-      "scope": "Projektdokument-/Requirement-Pack mit Checksums und Readme",
-      "merge_cluster": "Eigenständig / offen",
+      "priority": "P3",
+      "scope": "Project requirements, artifact checksums and README in a portable pack; no account identifiers or session exports",
+      "merge_cluster": "C18",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "HANDOFF_VORBEREITET",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define portable handoff manifest and redaction checks"
     },
     {
       "id": "EXT-31",
@@ -1551,48 +1551,48 @@
     },
     {
       "id": "EXT-34",
-      "name": "ChatGPT-Gemini-Grok Account/Memory Sync Orchestrator",
+      "name": "Cross-Provider Context Exchange",
       "product_id": "knowledge",
       "priority": "P3",
-      "scope": "Expliziter read-only Adapter Contract + Consent UI Mock",
-      "merge_cluster": "C01",
+      "scope": "Explicitly consented manual context export/import; no account, subscription or memory synchronization",
+      "merge_cluster": "C18",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARCHITEKTUR_PLAN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define consented exchange format and provenance record"
     },
     {
       "id": "NEW-01",
-      "name": "BuildProof Workbench",
+      "name": "Artifact Plan & Verification Workbench",
       "product_id": "operations",
       "priority": "P0",
-      "scope": "Projektordner katalogisieren → prüfen → hashgebundenen Jobplan erzeugen",
-      "merge_cluster": "C04",
+      "scope": "Deterministic inventory, SHA-256 manifests, dry-run job plans and verifiable reports; execution and progress ledger remain separate phases",
+      "merge_cluster": "C16",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Specify plan/report schemas, progress ledger and provenance links before importing source"
     },
     {
       "id": "NEW-02",
-      "name": "GoBridge Windows Chat",
+      "name": "Native Desktop AI Client",
       "product_id": "labs",
       "priority": "P2",
-      "scope": "WPF-Client mit konfigurierbaren Provider-Adaptern",
-      "merge_cluster": "C08",
+      "scope": "Desktop client with explicit standard API adapters and external secret references; no account scraping, browser state or session relay",
+      "merge_cluster": "C19",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define provider-neutral API adapter interface and mock-only test fixtures"
     },
     {
       "id": "NEW-03",
@@ -1611,18 +1611,18 @@
     },
     {
       "id": "NEW-04",
-      "name": "OAuth Provider Hub Notes",
+      "name": "Provider Capability & API Contract Notes",
       "product_id": "labs",
       "priority": "P3",
-      "scope": "Provider-Verträge und dokumentierte Capability-Matrix",
-      "merge_cluster": "C08",
+      "scope": "Documented capability matrix, API shape and mock adapters; no OAuth credentials or live authentication broker",
+      "merge_cluster": "C19",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Align provider documentation with capability schema and privacy classes"
     },
     {
       "id": "NEW-05",
@@ -1656,18 +1656,18 @@
     },
     {
       "id": "NEW-07",
-      "name": "hls-eval-lake",
+      "name": "Evaluation Results Registry",
       "product_id": "labs",
       "priority": "P1",
-      "scope": "Evaluationsergebnisse versioniert aufnehmen und vergleichen",
-      "merge_cluster": "Eigenständig / offen",
+      "scope": "Versioned evaluation results, dataset identifiers, source bindings and judgment provenance; synthetic examples only",
+      "merge_cluster": "C17",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define dataset manifest and judgment revision contract"
     },
     {
       "id": "NEW-08",
@@ -1731,33 +1731,33 @@
     },
     {
       "id": "NEW-12",
-      "name": "HLS Local Hub",
+      "name": "Local Project & Service Hub",
       "product_id": "labs",
       "priority": "P1",
-      "scope": "Lokales Projekt-/Dienstportal mit Statusübersicht",
-      "merge_cluster": "Eigenständig / offen",
+      "scope": "Local project/service directory and status overview backed by registry contracts; no remote control by default",
+      "merge_cluster": "C15",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Use the shared project and health contracts for the first read-only workspace view"
     },
     {
       "id": "NEW-13",
-      "name": "HLS Engineering Foundry",
+      "name": "Engineering Job & Artifact Registry",
       "product_id": "operations",
       "priority": "P1",
-      "scope": "Reproduzierbare Projektaufträge und Artefaktregister",
-      "merge_cluster": "C04",
+      "scope": "Reproducible project jobs, artifact IDs, checksums and provenance references; no private deployment data",
+      "merge_cluster": "C16",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Align job/artifact records with the shared evidence envelope"
     },
     {
       "id": "NEW-14",
@@ -1776,18 +1776,18 @@
     },
     {
       "id": "NEW-15",
-      "name": "HLS Operator Context Fabric",
+      "name": "Provenance-bound Context Package Registry",
       "product_id": "knowledge",
       "priority": "P1",
-      "scope": "Provenienzgebundene Kontextpakete zusammenführen",
-      "merge_cluster": "C01",
+      "scope": "User-controlled context packages with source provenance, redaction status and explicit import/export",
+      "merge_cluster": "C18",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define portable context manifest and redaction rules"
     },
     {
       "id": "NEW-16",
@@ -1806,93 +1806,93 @@
     },
     {
       "id": "NEW-17",
-      "name": "HLS Provider Control",
+      "name": "Provider Capability Registry",
       "product_id": "labs",
       "priority": "P2",
-      "scope": "Providerfähigkeiten und Richtlinien inventarisieren",
-      "merge_cluster": "C08",
+      "scope": "Inventory provider capabilities, privacy classes and policy metadata only; no credentials, account sessions or subscription state",
+      "merge_cluster": "C19",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Use capability schema and mock records; keep secrets external"
     },
     {
       "id": "NEW-18",
-      "name": "Provider Scanner",
+      "name": "Provider Metadata Scanner",
       "product_id": "labs",
       "priority": "P2",
-      "scope": "Explizit konfigurierte Provider schreibgeschützt prüfen",
-      "merge_cluster": "C08",
+      "scope": "Read-only inspection of explicit mock or sanitized provider metadata; no live authentication or session access",
+      "merge_cluster": "C19",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define a safe capability probe that cannot retrieve credentials"
     },
     {
       "id": "NEW-19",
-      "name": "AI Provider Budget Hub",
+      "name": "Usage & Budget Analytics",
       "product_id": "labs",
-      "priority": "P1",
-      "scope": "Synthetische Verbrauchs-/Budgetdaten visualisieren",
-      "merge_cluster": "C08",
+      "priority": "P2",
+      "scope": "Visualize synthetic or user-sanitized usage data; no live billing/account API",
+      "merge_cluster": "C19",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define import format, redaction and aggregate-only reporting"
     },
     {
       "id": "NEW-20",
-      "name": "Foundry Access TUI",
+      "name": "Local Adapter Configuration TUI",
       "product_id": "labs",
-      "priority": "P2",
-      "scope": "Zugriffskonfiguration und Diagnose im Terminal",
-      "merge_cluster": "C08",
+      "priority": "P3",
+      "scope": "Terminal configuration of provider capability metadata and local mock adapters; no credentials or session handling",
+      "merge_cluster": "C19",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define portable config validation and secret-reference behavior"
     },
     {
       "id": "NEW-21",
-      "name": "HLS Foundry Control / Bootstrap Agent",
+      "name": "Bootstrap Readiness Planner",
       "product_id": "labs",
       "priority": "P2",
-      "scope": "Read-only Cloud-Readiness und Bootstrap-Plan",
-      "merge_cluster": "Eigenständig / offen",
+      "scope": "Read-only readiness checks and bootstrap plans from synthetic inventories; no cloud credentials or automatic provisioning",
+      "merge_cluster": "C15",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define dry-run plan and explicit approval boundary"
     },
     {
       "id": "NEW-22",
-      "name": "HLS Google Auth Broker",
+      "name": "OAuth Integration Contract Examples",
       "product_id": "labs",
-      "priority": "P2",
-      "scope": "OAuth-Status mit minimalen Scopes und Fehlerdiagnose",
-      "merge_cluster": "C08",
+      "priority": "P3",
+      "scope": "Mock-only OAuth flow examples and minimal-scope documentation; no real auth broker or token storage",
+      "merge_cluster": "C19",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Add mock callback tests and document external secret handling"
     },
     {
       "id": "NEW-23",
@@ -1911,123 +1911,123 @@
     },
     {
       "id": "NEW-24",
-      "name": "HLS Agentic Continuity",
+      "name": "Agentic Task Continuity",
       "product_id": "labs",
-      "priority": "P2",
-      "scope": "Aufgabenfortsetzung über nachprüfbare Checkpoints",
-      "merge_cluster": "Eigenständig / offen",
+      "priority": "P1",
+      "scope": "Resumable tasks through versioned checkpoints, idempotent attempts and provenance; no hidden memory or account synchronization",
+      "merge_cluster": "C15",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define checkpoint schema and safe resume semantics"
     },
     {
       "id": "NEW-25",
-      "name": "Local Personal Profile Vault",
+      "name": "Local Profile Export Vault",
       "product_id": "labs",
-      "priority": "P2",
-      "scope": "Lokales Profil versionieren und selektiv exportieren",
-      "merge_cluster": "Eigenständig / offen",
+      "priority": "P3",
+      "scope": "Local profile schema and selective export policy using synthetic examples; no credentials or real personal profile content",
+      "merge_cluster": "C18",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define privacy classes and export redaction rules"
     },
     {
       "id": "NEW-26",
-      "name": "HLS Operator Dashboard",
+      "name": "Local Service Status Dashboard",
       "product_id": "labs",
       "priority": "P2",
-      "scope": "Synthetische Dienststatus anzeigen",
-      "merge_cluster": "Eigenständig / offen",
+      "scope": "Read-only service status view using synthetic or sanitized health snapshots; no live control actions",
+      "merge_cluster": "C21",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Consume the shared health and telemetry envelope"
     },
     {
       "id": "NEW-27",
-      "name": "HLS Operator Workbench",
+      "name": "Project & Task Workbench",
       "product_id": "operations",
-      "priority": "P2",
-      "scope": "Aufgaben-/Projektübersicht mit lokalen Artefakten",
-      "merge_cluster": "C04",
+      "priority": "P1",
+      "scope": "Local project/task/evidence workspace; live control remains unavailable until an authenticated API exists",
+      "merge_cluster": "C15",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Build the first project list and evidence-detail flow after visual selection"
     },
     {
       "id": "NEW-28",
-      "name": "HLS Egress Decision Console",
+      "name": "Data Egress Approval Console",
       "product_id": "labs",
-      "priority": "P2",
-      "scope": "Datenausgänge als prüfbare Entscheidung modellieren",
-      "merge_cluster": "Eigenständig / offen",
+      "priority": "P1",
+      "scope": "Model outbound-data decisions, policy and human approvals; not a network proxy or browser-session relay",
+      "merge_cluster": "C20",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define data classification, destination policy and auditable approval record"
     },
     {
       "id": "NEW-29",
-      "name": "HLS Context Engine / Prompt Translation Workbench",
+      "name": "Context Package Builder",
       "product_id": "knowledge",
-      "priority": "P2",
-      "scope": "Eingabe zu Kontextpaket und bearbeitbarer Aufgabenbeschreibung",
-      "merge_cluster": "C01",
+      "priority": "P1",
+      "scope": "Transform user-selected inputs into provenance-bound, editable and redacted task context packages",
+      "merge_cluster": "C18",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define portable package schema and synthetic import/export fixtures"
     },
     {
       "id": "NEW-30",
-      "name": "HLS Operator Intent Explorer / OIE",
+      "name": "Task Intent & Assumption Register",
       "product_id": "labs",
       "priority": "P2",
-      "scope": "Absicht, Quellen und offene Annahmen dokumentieren",
-      "merge_cluster": "Eigenständig / offen",
+      "scope": "Record task intent, sources, assumptions, unknowns and decisions as portable metadata",
+      "merge_cluster": "C18",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Align intent records with job and evidence IDs"
     },
     {
       "id": "NEW-31",
-      "name": "HLS Token Optimizer / Usage Analyzer",
+      "name": "Token Usage Analyzer",
       "product_id": "labs",
-      "priority": "P1",
-      "scope": "Offiziellen Export lokal analysieren und Nutzung berichten",
-      "merge_cluster": "Eigenständig / offen",
+      "priority": "P2",
+      "scope": "Analyze user-provided sanitized usage exports locally; no provider account API or session access",
+      "merge_cluster": "C19",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define a vendor-neutral import schema and redacted aggregate report"
     },
     {
       "id": "NEW-32",
@@ -2121,18 +2121,18 @@
     },
     {
       "id": "NEW-38",
-      "name": "HLS Plugin Marketplace",
+      "name": "Public Plugin Catalog",
       "product_id": "operations",
-      "priority": "P1",
-      "scope": "Private Skill-/Pluginpakete mit geprüften Verweisen",
-      "merge_cluster": "C14",
+      "priority": "P3",
+      "scope": "Metadata-only directory of public packages and documented capabilities; private skill bundles remain excluded",
+      "merge_cluster": "C19",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Define source, license, version and trust metadata"
     },
     {
       "id": "NEW-39",
@@ -2151,18 +2151,18 @@
     },
     {
       "id": "NEW-40",
-      "name": "HLS CI Kit",
+      "name": "Offline CI & Release Validation Kit",
       "product_id": "operations",
       "priority": "P1",
-      "scope": "Wiederverwendbare Offline-Releaseprüfungen",
-      "merge_cluster": "C14",
+      "scope": "Reusable offline source, test, license, secret and artifact checks with machine-readable reports",
+      "merge_cluster": "C16",
       "implementation_status": "catalog_only",
       "source_path": null,
       "evidence": {
         "historical_status": "ARTEFAKT_METADATEN",
         "runtime_verified": false
       },
-      "next_action": "Resolve canonical source and compare contracts before implementation"
+      "next_action": "Align validation output with the common evidence envelope"
     },
     {
       "id": "NEW-41",
@@ -2193,6 +2193,21 @@
         "runtime_verified": false
       },
       "next_action": "Resolve canonical source and compare contracts before implementation"
+    },
+    {
+      "id": "NEW-43",
+      "name": "Resource & Process Supervisor",
+      "product_id": "operations",
+      "priority": "P1",
+      "scope": "Read-only process/service inventory, CPU/RAM/GPU attribution, workload grouping and reversible Go/Rust migration recommendations; no automatic termination",
+      "merge_cluster": "C21",
+      "implementation_status": "catalog_only",
+      "source_path": null,
+      "evidence": {
+        "historical_status": "ARCHITECTURE_PLAN",
+        "runtime_verified": false
+      },
+      "next_action": "Define a platform-neutral inventory schema and synthetic fixtures; verify safe grouping before implementation"
     }
   ]
 }

@@ -4,7 +4,7 @@
     {
       "id": "operations",
       "name": "HLS Operations",
-      "purpose": "Diagnose, Konfiguration, Backup und nachvollziehbare Prüfungen",
+      "purpose": "Diagnose, configuration, backup, resource review and evidence-bound execution plans",
       "modules": [
         "compose-guardian",
         "restore-proof",
@@ -14,25 +14,25 @@
     {
       "id": "knowledge",
       "name": "HLS Knowledge",
-      "purpose": "Exporte, Quellen, Memory und Kontext mit Provenienz",
+      "purpose": "User-controlled exports, sources and context packages with provenance",
       "modules": []
     },
     {
       "id": "learning",
       "name": "HLS Learning",
-      "purpose": "Offline lernen, üben und Fortschritt exportieren",
+      "purpose": "Offline learning, exercises and portable progress exports",
       "modules": []
     },
     {
       "id": "personal",
       "name": "HLS Personal",
-      "purpose": "Eigene Projekte, Aufgaben und Dokumente organisieren",
+      "purpose": "Private-first projects, tasks and documents; public fixtures are synthetic",
       "modules": []
     },
     {
       "id": "labs",
       "name": "HLS Labs",
-      "purpose": "Isolierte Experimente für KI, Daten, CAD und Medien",
+      "purpose": "Isolated AI, agent orchestration, data, CAD and media experiments",
       "modules": []
     }
   ]

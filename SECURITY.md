@@ -12,7 +12,8 @@ Do not commit or attach any of the following:
 
 - API keys, passwords, bearer tokens, OAuth credentials, refresh tokens, cookies or session material
 - Browser profiles, local storage, HAR files, authentication databases or account exports
-- Personal provider/subscription bridges or private account-routing configuration
+- Personal provider/subscription bridges, private account-routing proxies or session-backed model adapters
+- Browser-session relays, private model endpoints and account-specific provider configuration
 - Internal hostnames, VPN/tailnet identifiers, private IP maps, machine-specific paths or service endpoints
 - Private task traces, chat exports, personal documents, customer data, backups or database snapshots
 - Project names, scopes, backlog titles or roadmap text that disclose private or unreleased work

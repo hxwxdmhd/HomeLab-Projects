@@ -43,7 +43,8 @@ For an individual Python MVP, install its development extras from that MVP direc
 ## Pull request checklist
 
 - [ ] Scope is appropriate for this public repository.
-- [ ] No secrets, private paths, personal data, hostnames or account-specific configuration are included.
+- [ ] No secrets, private paths, personal data, hostnames, account-specific configuration or private project disclosures are included.
+- [ ] Catalog names, scopes and backlog titles are safe for public release.
 - [ ] New or imported source has a recorded origin, pinned revision and compatible license.
 - [ ] Catalog and backlog records remain consistent.
 - [ ] Tests and build commands were run; exact results are stated.
