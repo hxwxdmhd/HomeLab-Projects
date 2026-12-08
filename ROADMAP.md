@@ -1,6 +1,6 @@
 # Roadmap
 
-This roadmap describes the public repository, not the user's private homelab runtime. Status is based on inspection of the public \`main\` branch on 2026-12-08.
+This roadmap describes the public repository, not the user's private homelab runtime. Status is based on inspection of the public `main` branch on 2026-12-08.
 
 ## Baseline
 
@@ -22,7 +22,7 @@ The two imported Operations tools are Compose Guardian and Restore Proof. The ca
 ## P0 — Trust, safety and reproducible verification
 
 1. **Keep the public boundary explicit.** Review public branches, pull requests and issue content before treating them as release material. Personal account/session bridges, credentials, browser state, private host/network identifiers and internal operational traces do not belong in this repository.
-2. **Restore dependable hosted CI.** The latest observed runs on \`main\` ended in \`startup_failure\` before jobs were created. Diagnose runner/workflow startup and obtain a fresh hosted run before relying on CI as a release gate.
+2. **Restore dependable hosted CI.** The latest observed runs on `main` ended in `startup_failure` before jobs were created. Diagnose runner/workflow startup and obtain a fresh hosted run before relying on CI as a release gate.
 3. **Harden Restore Proof before untrusted archive use.**
    - Add configurable limits for ZIP member count, individual file size and total expanded bytes.
    - Test traversal, absolute paths, Windows path separators, symlinks, duplicate entries and malformed manifests.
@@ -36,7 +36,7 @@ The two imported Operations tools are Compose Guardian and Restore Proof. The ca
 
 ## P1 — Complete the Operations vertical slice
 
-1. Select one of the three concepts in \`design/SELECTION.md\`; no visual direction is selected yet.
+1. Select one of the three concepts in `design/SELECTION.md`; no visual direction is selected yet.
 2. Implement one accessible, responsive workspace screen backed by the existing registry API.
 3. Show catalog status, historical evidence, current verification and blockers as separate concepts.
 4. Add explicit local report import with file-size limits, schema validation and provenance.

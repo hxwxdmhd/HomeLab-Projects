@@ -2,24 +2,24 @@
 
 ## Repository audit — 2026-12-08
 
-**Scope:** GitHub metadata and source inspection of the public \`main\` branch. This audit did not execute code on a workstation or production host.
+**Scope:** GitHub metadata and source inspection of the public `main` branch. This audit did not execute code on a workstation or production host.
 
-- Inspected main commit: \`a878ce7b3e3204e13a3e122d039e2d0c7a3f89eb\`.
+- Inspected main commit: `a878ce7b3e3204e13a3e122d039e2d0c7a3f89eb`.
 - Complete repository tree was retrieved without truncation.
-- Catalog: 146 entries across five products; 144 are \`catalog_only\`, two are \`source_imported\`.
+- Catalog: 146 entries across five products; 144 are `catalog_only`, two are `source_imported`.
 - Backlog: 146 task records; 144 require source review and two are ready.
-- Runtime evidence: zero catalog records currently have \`runtime_verified: true\`.
+- Runtime evidence: zero catalog records currently have `runtime_verified: true`.
 - Current source imports: Compose Guardian and Restore Proof.
 - NoxCore is a read-only local API. It has no authentication and binds to loopback by default.
 - Unified frontend, persistent task storage and live account/provider integrations are not implemented.
-- The latest two observed \`main\` workflow runs ended with \`startup_failure\` before any jobs were created. This is not a test failure: no workflow job executed, so no fresh hosted CI result is available.
+- The latest two observed `main` workflow runs ended with `startup_failure` before any jobs were created. This is not a test failure: no workflow job executed, so no fresh hosted CI result is available.
 - No new local tests or target-device checks were run as part of this metadata-only audit.
 
 The historical local verification below remains useful evidence for the commit and environment recorded there, but it is not a December hosted CI pass or current target-runtime qualification.
 
 ## Local verification — 2026-10-16
 
-Environment: Linux authoring workspace, Node.js 24.19.0, npm 11.9.0, Python 3.12.14. Base repository commit: \`e8720fd47c12563f533c453c7666177d93496472\`.
+Environment: Linux authoring workspace, Node.js 24.19.0, npm 11.9.0, Python 3.12.14. Base repository commit: `e8720fd47c12563f533c453c7666177d93496472`.
 
 | Command / check | Result | Scope |
 |---|---|---|

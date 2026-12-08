@@ -6,7 +6,7 @@ A public, modular workspace for independently usable tools and a shared project 
 
 ## Current status
 
-Snapshot from inspection of the public \`main\` branch on 2026-12-08:
+Snapshot from inspection of the public `main` branch on 2026-12-08:
 
 - **5 product areas** and **146 catalog records**
 - **2 source-imported Operations tools**: Compose Guardian and Restore Proof
@@ -38,9 +38,9 @@ npm run build
 npm start
 ~~~
 
-The API binds to loopback by default. Available endpoints include \`GET /health\`, \`GET /health/version\`, \`GET /api/products\`, \`GET /api/projects\`, \`GET /api/projects/ADM-02\` and \`GET /api/workflows\`.
+The API binds to loopback by default. Available endpoints include `GET /health`, `GET /health/version`, `GET /api/products`, `GET /api/projects`, `GET /api/projects/ADM-02` and `GET /api/workflows`.
 
-Example filter: \`/api/projects?product=operations&q=backup&limit=20\`.
+Example filter: `/api/projects?product=operations&q=backup&limit=20`.
 
 **Security note:** the API is read-only and currently has no authentication. Keep it on loopback; do not expose it to a LAN, VPN or the public internet.
 
@@ -51,19 +51,19 @@ python -m pip install -r requirements-dev.txt
 python -m unittest discover -s tests -v
 ~~~
 
-Individual MVP commands and limitations are documented under \`mvps/\`.
+Individual MVP commands and limitations are documented under `mvps/`.
 
 ## Structure
 
-- \`catalog/\`: sanitized project/product inventory.
-- \`packages/noxcore/\`: Express API.
-- \`packages/product-platform/\`: dependency-free registry and lifecycle validation.
-- \`mvps/\`: independently usable Python tools with retained licenses.
-- \`tasks/\`: task backlog covering catalog entries.
-- \`workflows/\`: inactive lifecycle and manually initiated workflow contracts.
-- \`config/\`: non-identifying example settings; live integrations disabled.
-- \`design/\`: product journeys, design brief and visual-selection status.
-- \`docs/\`: architecture, configuration, provenance and verification.
+- `catalog/`: sanitized project/product inventory.
+- `packages/noxcore/`: Express API.
+- `packages/product-platform/`: dependency-free registry and lifecycle validation.
+- `mvps/`: independently usable Python tools with retained licenses.
+- `tasks/`: task backlog covering catalog entries.
+- `workflows/`: inactive lifecycle and manually initiated workflow contracts.
+- `config/`: non-identifying example settings; live integrations disabled.
+- `design/`: product journeys, design brief and visual-selection status.
+- `docs/`: architecture, configuration, provenance and verification.
 
 ## Design status
 
