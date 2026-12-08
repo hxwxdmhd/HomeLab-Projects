@@ -34,7 +34,8 @@ def emit(report: dict[str, Any], output: Path | None) -> int:
     payload = json.dumps(report, indent=2, sort_keys=True) + "\n"
     if output:
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(payload, encoding="utf-8")
+        with output.open("x", encoding="utf-8") as handle:
+            handle.write(payload)
     else:
         print(payload, end="")
     return 0 if report.get("status") in {"PASS", "WARN"} else 2
@@ -44,7 +45,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser().parse_args(argv)
     if args.command == "create-manifest":
         data = create_manifest(args.root)
-        args.output.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        with args.output.open("x", encoding="utf-8") as handle:
+            handle.write(json.dumps(data, indent=2, sort_keys=True) + "\n")
         return 0
     if args.command == "verify-files":
         return emit(verify_files(args.root, load_json(args.manifest)), args.output)

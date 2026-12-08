@@ -3,7 +3,6 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import shutil
 import sqlite3
 import stat
 import tempfile
@@ -11,12 +10,15 @@ import time
 import zipfile
 from contextlib import contextmanager
 from datetime import UTC, datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Iterator, Mapping
 
 from . import __version__
 
 BUFFER = 1024 * 1024
+MAX_ZIP_MEMBERS = 10000
+MAX_ZIP_MEMBER_BYTES = 256 * 1024 * 1024
+MAX_ZIP_TOTAL_BYTES = 1024 * 1024 * 1024
 
 
 def utc_now() -> str:
@@ -31,11 +33,42 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _is_link(path: Path) -> bool:
+    return path.is_symlink() or bool(getattr(path, "is_junction", lambda: False)())
+
+
+def _relative_member(name: str) -> Path:
+    # Treat ZIP and manifest names as portable POSIX paths, not host paths.
+    windows = PureWindowsPath(name)
+    parts = name.rstrip("/").split("/")
+    if (not name or "\\" in name or windows.drive or windows.root
+            or PurePosixPath(name).is_absolute()
+            or any(p in {"", ".", ".."} or ":" in p or p.endswith((" ", "."))
+                   or PureWindowsPath(p).is_reserved() for p in parts)):
+        raise ValueError(f"unsafe path escapes or is ambiguous: {name!r}")
+    return Path(*parts)
+
+
+def _checked_target(root: Path, relative: Path) -> Path:
+    target = root
+    for part in relative.parts:
+        target = target / part
+        if _is_link(target):
+            raise ValueError(f"unsafe link in path: {relative}")
+    if not target.resolve().is_relative_to(root):
+        raise ValueError(f"path escapes root: {relative}")
+    return target
+
+
 def create_manifest(root: Path) -> dict[str, Any]:
-    root = root.resolve()
+    if _is_link(root):
+        raise ValueError("unsafe root link")
+    root = root.resolve(strict=True)
+    if not root.is_dir():
+        raise ValueError("root must be a directory")
     files: list[dict[str, Any]] = []
     for path in sorted(root.rglob("*")):
-        if path.is_symlink():
+        if _is_link(path):
             raise ValueError(f"symlink rejected: {path}")
         if path.is_file():
             relative = path.relative_to(root).as_posix()
@@ -44,19 +77,26 @@ def create_manifest(root: Path) -> dict[str, Any]:
 
 
 def verify_manifest(root: Path, manifest: Mapping[str, Any]) -> list[dict[str, Any]]:
-    root = root.resolve()
+    if _is_link(root):
+        raise ValueError("unsafe root link")
+    root = root.resolve(strict=True)
+    if not root.is_dir():
+        raise ValueError("root must be a directory")
     results: list[dict[str, Any]] = []
     entries = manifest.get("files")
     if not isinstance(entries, list):
         raise ValueError("manifest files must be an array")
+    seen: set[str] = set()
     for entry in entries:
-        relative = Path(str(entry["path"]))
-        target = (root / relative).resolve()
-        try:
-            target.relative_to(root)
-        except ValueError as exc:
-            raise ValueError(f"manifest path escapes root: {relative}") from exc
-        if not target.exists() or not target.is_file() or target.is_symlink():
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+            raise ValueError("invalid manifest entry")
+        relative = _relative_member(entry["path"])
+        key = relative.as_posix().casefold()
+        if key in seen:
+            raise ValueError("duplicate manifest path")
+        seen.add(key)
+        target = _checked_target(root, relative)
+        if not target.exists() or not target.is_file():
             results.append({"path": relative.as_posix(), "status": "FAIL", "reason": "missing-or-unsafe"})
             continue
         actual_size = target.stat().st_size
@@ -73,7 +113,12 @@ def verify_manifest(root: Path, manifest: Mapping[str, Any]) -> list[dict[str, A
             "actual_sha256": actual_hash,
         })
     expected_paths = {str(item["path"]) for item in entries}
-    actual_paths = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file() and not p.is_symlink()}
+    actual_paths = set()
+    for p in root.rglob("*"):
+        if _is_link(p):
+            raise ValueError(f"unsafe link in restore tree: {p.relative_to(root)}")
+        if p.is_file():
+            actual_paths.add(p.relative_to(root).as_posix())
     for extra in sorted(actual_paths - expected_paths):
         results.append({"path": extra, "status": "WARN", "reason": "unexpected-file"})
     return results
@@ -84,25 +129,55 @@ def _zip_member_is_symlink(info: zipfile.ZipInfo) -> bool:
     return stat.S_ISLNK(mode)
 
 
-def safe_extract_zip(archive: Path, destination: Path) -> list[str]:
+def safe_extract_zip(
+    archive: Path, destination: Path, *,
+    max_members: int = MAX_ZIP_MEMBERS,
+    max_member_bytes: int = MAX_ZIP_MEMBER_BYTES,
+    max_total_bytes: int = MAX_ZIP_TOTAL_BYTES,
+) -> list[str]:
+    if min(max_members, max_member_bytes, max_total_bytes) <= 0:
+        raise ValueError("ZIP limits must be positive")
+    if _is_link(destination):
+        raise ValueError("unsafe destination link")
     destination = destination.resolve()
     extracted: list[str] = []
     with zipfile.ZipFile(archive) as bundle:
-        for info in bundle.infolist():
-            member = Path(info.filename)
-            if member.is_absolute() or ".." in member.parts or _zip_member_is_symlink(info):
-                raise ValueError(f"unsafe ZIP member: {info.filename}")
-            target = (destination / member).resolve()
-            try:
-                target.relative_to(destination)
-            except ValueError as exc:
-                raise ValueError(f"ZIP member escapes destination: {info.filename}") from exc
+        members = bundle.infolist()
+        if len(members) > max_members:
+            raise ValueError("ZIP member limit exceeded")
+        planned = []
+        seen: set[str] = set()
+        total = 0
+        # Validate all members before creating output.
+        for info in members:
+            member = _relative_member(info.filename)
+            key = member.as_posix().casefold()
+            if key in seen or _zip_member_is_symlink(info):
+                raise ValueError(f"unsafe or duplicate ZIP member: {info.filename}")
+            seen.add(key)
+            if info.file_size < 0 or info.file_size > max_member_bytes:
+                raise ValueError("ZIP member size limit exceeded")
+            total += info.file_size
+            if total > max_total_bytes:
+                raise ValueError("ZIP total size limit exceeded")
+            planned.append((info, member))
+        written = 0
+        for info, member in planned:
+            target = _checked_target(destination, member)
             if info.is_dir():
                 target.mkdir(parents=True, exist_ok=True)
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
+            size = 0
             with bundle.open(info, "r") as source, target.open("xb") as output:
-                shutil.copyfileobj(source, output, BUFFER)
+                for block in iter(lambda: source.read(BUFFER), b""):
+                    size += len(block)
+                    written += len(block)
+                    if size > max_member_bytes or written > max_total_bytes:
+                        raise ValueError("ZIP expansion limit exceeded")
+                    output.write(block)
+            if size != info.file_size:
+                raise ValueError("ZIP member size mismatch")
             extracted.append(member.as_posix())
     return extracted
 
@@ -113,6 +188,8 @@ def isolated_destination(destination: Path | None = None) -> Iterator[Path]:
         with tempfile.TemporaryDirectory(prefix="restore-proof-") as temp:
             yield Path(temp)
         return
+    if _is_link(destination):
+        raise ValueError("unsafe destination link")
     destination = destination.resolve()
     if destination.exists() and any(destination.iterdir()):
         raise ValueError("explicit destination must be empty")
@@ -161,7 +238,7 @@ def verify_zip(archive: Path, manifest: Mapping[str, Any], destination: Path | N
 def verify_sqlite(database: Path, required_tables: list[str]) -> dict[str, Any]:
     started = time.perf_counter()
     findings: list[dict[str, Any]] = []
-    uri = f"file:{database.resolve().as_posix()}?mode=ro"
+    uri = database.resolve().as_uri() + "?mode=ro"
     try:
         connection = sqlite3.connect(uri, uri=True)
         try:
