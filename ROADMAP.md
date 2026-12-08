@@ -1,6 +1,6 @@
 # Roadmap
 
-This roadmap describes the public repository, not the user's private homelab runtime. Status is based on inspection of the public `main` branch on 2026-12-08.
+This roadmap describes the public repository, not a private homelab runtime. Status is based on inspection of the public `main` branch on 2026-12-08.
 
 ## Baseline
 
