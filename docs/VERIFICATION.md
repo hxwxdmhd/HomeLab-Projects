@@ -13,7 +13,7 @@
 - Added a catalog-only resource/process supervisor entry. No process manager or control-plane runtime was imported.
 - No private host inventory, provider credentials, account/session bridge, private dataset, benchmark values or deployment manifest was added.
 - The public NoxCore API remains read-only, unauthenticated and loopback-bound.
-- The latest observed PR workflow created Node and Operations jobs but failed before any steps ran. No test logs or job-step results were available; hosted CI remains unverified.
+- Latest PR workflow run 48077538784 (attempt 2) created Node and Operations jobs, but both failed with zero steps. No runner/step logs or test results were available; hosted CI remains unverified. GitHub's documented workflow-log process expects setup/completion and step details for diagnosis; with no steps/logs exposed, the repository cannot establish whether the cause is runner provisioning, repository/account policy, billing or a transient GitHub-side issue.
 - No local npm, Python, Windows, GPU, Docker, WSL2 or target-device checks were run for this planning update.
 
 The previous local verification below remains historical evidence for the commit/environment recorded there. It is not a current CI pass or target-runtime qualification.
