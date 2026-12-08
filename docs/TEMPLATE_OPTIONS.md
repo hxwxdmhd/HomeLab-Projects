@@ -1,29 +1,29 @@
-# Template Recommendations for NoxSuite
+# Frontend and template decision record
 
-To jump‑start development of NoxSuite, consider the following templates that align with the project’s FastAPI and React/Tailwind stack and design goals:
+## Verified baseline
 
-1. **Full Stack FastAPI Template**
-   - FastAPI backend with React (TypeScript) frontend
-   - Includes JWT auth, PostgreSQL, Docker, Playwright tests, and GitHub Actions
+- NoxCore is an Express/TypeScript API.
+- The product registry is a dependency-light CommonJS package.
+- No React, Next.js, FastAPI or other frontend framework is installed in the current main branch.
+- No unified frontend has been implemented.
+- The visual direction remains unselected; see [design selection](../design/SELECTION.md).
 
-2. **TailAdmin React Dashboard Template**
-   - React + Tailwind admin dashboard with numerous UI components and themes
-   - Dark/light mode and responsive layouts
+## Decision status
 
-3. **Material‑UI Dashboard Kits (Devias Kit, Minimal)**
-   - Open‑source MUI React dashboards with pages for auth, profiles, tables, and charts
-   - Good option if preferring Material UI over Tailwind
+No frontend framework or dashboard template has been selected. Earlier template recommendations were exploratory notes; they do not describe the current implementation or establish a committed technology stack.
 
-4. **react‑admin**
-   - Data‑driven React framework supporting REST/GraphQL APIs
-   - Provides lists, forms, authentication, and robust community support
+Do not add a large frontend framework or a paid template solely to match an old recommendation. First select one of the documented user journeys and visual directions, then compare candidate approaches against the criteria below.
 
-5. **Salient SaaS Marketing Template**
-   - Next.js + Tailwind landing page optimized for accessibility and easy customization
-   - Ideal for marketing or onboarding sites
+## Evaluation criteria
 
-6. **Tailwind Plus (premium)**
-   - Bundle with 500+ UI blocks and templates built with React/Next.js and Tailwind
-   - Comprehensive component coverage with free updates
+1. Works with the existing HTTP API and TypeScript contracts.
+2. Accessible keyboard navigation, visible focus, readable status and responsive layouts.
+3. Local-first operation without a required cloud account.
+4. Small, maintainable dependency footprint and reproducible builds.
+5. Testable loading, empty, blocked, failed and verified states.
+6. Clear separation between catalog metadata and live runtime evidence.
+7. License compatibility and a sustainable maintenance path.
 
-These templates offer solid foundations for different parts of the NoxSuite ecosystem and can be customized to match branding and neurodivergent‑friendly design requirements.
+## Next decision
+
+Select one concept in design/SELECTION.md. Build only the first project-list and evidence-detail journey, using real catalog records and clearly marked synthetic evidence. Record the framework decision and trade-offs before adding dependencies.

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "deviceId": "device_demo-local",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "backends": [
+    "native"
+  ],
+  "capabilities": [
+    "process.inventory",
+    "gpu.telemetry"
+  ],
+  "resources": {
+    "logicalCores": 8,
+    "memoryMiB": 16384,
+    "accelerators": []
+  },
+  "networkPolicy": "local_only"
+}

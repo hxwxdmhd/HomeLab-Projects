@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "homelab-resource-inventory"
+version = "0.1.0"
+description = "Local read-only aggregate process inventory"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "GPL-3.0-only"}
+dependencies = ["psutil>=5.9.8,<9"]
+
+[project.scripts]
+resource-inventory = "resource_inventory:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Runtime Registration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "agentId",
+    "role",
+    "runtime",
+    "status",
+    "capabilities",
+    "heartbeat"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "agentId": {
+      "type": "string",
+      "pattern": "^agent_[a-z0-9-]{4,64}$"
+    },
+    "role": {
+      "enum": [
+        "coordinator",
+        "planner",
+        "implementer",
+        "reviewer",
+        "verifier",
+        "observer"
+      ]
+    },
+    "runtime": {
+      "enum": [
+        "native",
+        "docker",
+        "wsl2",
+        "remote"
+      ]
+    },
+    "status": {
+      "enum": [
+        "idle",
+        "leased",
+        "running",
+        "checkpointed",
+        "awaiting_approval",
+        "verifying",
+        "failed",
+        "offline"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "processIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startedAt",
+        "runtimeInstanceId"
+      ],
+      "properties": {
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "runtimeInstanceId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      }
+    },
+    "heartbeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intervalSeconds",
+        "leaseSeconds"
+      ],
+      "properties": {
+        "intervalSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "leaseSeconds": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 1800
+        }
+      }
+    },
+    "resourceBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxCpuPercent": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "maxMemoryMiB": {
+          "type": "integer",
+          "minimum": 64
+        },
+        "maxGpuMemoryMiB": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

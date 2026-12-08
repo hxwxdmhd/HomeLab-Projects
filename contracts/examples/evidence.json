@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "evidenceId": "evidence_demo-001",
+  "jobId": "job_demo-20261208",
+  "projectId": "NEW-43",
+  "source": {
+    "commit": "0123456789abcdef0123456789abcdef01234567",
+    "sourceHash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  "environment": {
+    "platform": "windows",
+    "architecture": "x86_64",
+    "toolVersions": {
+      "demo-tool": "0.1.0"
+    }
+  },
+  "result": "PASS",
+  "verificationMode": "synthetic",
+  "startedAt": "2026-12-08T13:00:00Z",
+  "completedAt": "2026-12-08T13:00:01Z",
+  "commands": [
+    {
+      "name": "synthetic-inventory-check",
+      "exitCode": 0,
+      "durationMs": 42
+    }
+  ],
+  "artifacts": [
+    {
+      "artifactId": "artifact_demo_report",
+      "sha256": "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+      "mediaType": "application/json",
+      "redacted": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "agentId": "agent_demo-observer",
+  "role": "observer",
+  "runtime": "native",
+  "status": "idle",
+  "capabilities": [
+    "process.inventory",
+    "resource.snapshot"
+  ],
+  "processIdentity": {
+    "pid": 4242,
+    "startedAt": "2026-12-08T12:00:00Z",
+    "runtimeInstanceId": "demo-runtime-01"
+  },
+  "heartbeat": {
+    "intervalSeconds": 15,
+    "leaseSeconds": 60
+  },
+  "resourceBudget": {
+    "maxCpuPercent": 25,
+    "maxMemoryMiB": 1024
+  }
+}
