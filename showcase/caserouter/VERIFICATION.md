@@ -19,3 +19,7 @@ n8n execute --id=CaseRouterDemoV1 --rawOutput
 ```
 
 This is a summarized receipt from an AI-assisted execution, not a signed log or independent evaluation. The tests cover the ten fixed synthetic fixtures, not real-world classification accuracy, live human approvals or external integration. Human reproduction remains pending.
+
+## Follow-up review
+
+The receipt above applies to its recorded source commit and hash, not the changed workflow at this head. Missing/null fixture input now returns an invalid result instead of crashing the routing wrapper. `node --test showcase/caserouter/workflow.test.cjs` runs the original ten fixtures plus two malformed-input regressions (3 tests passed). This executes the exact Code-node JavaScript outside n8n. Native import/execution of this changed revision and independent human acceptance remain unverified.
