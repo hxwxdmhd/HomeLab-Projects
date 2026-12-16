@@ -16,7 +16,7 @@ The workflow generates only structured action **drafts**. Approval is a fixture 
 | --- | --- |
 | Synthetic cases, validation, routing, draft gating | Implemented in this slice |
 | Regression assertions | 10 cases passed in JavaScript preflight |
-| Native n8n import and execution | PASS — native import and CLI execution, 10/10 fixtures; see [verification receipt](VERIFICATION.md) |
+| Native n8n import and execution | Historical PASS for the recorded source/hash (10/10); changed routing wrapper not rerun natively. See [verification receipt](VERIFICATION.md) |
 | Real model inference, authenticated human approval, CRM integration | Not implemented |
 | Measured business savings | Not measured |
 
