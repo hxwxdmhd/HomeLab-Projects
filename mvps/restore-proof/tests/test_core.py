@@ -1,4 +1,3 @@
-import json
 import sqlite3
 import zipfile
 from pathlib import Path
@@ -111,3 +110,23 @@ def test_manifest_rejects_internal_symlink(tmp_path: Path) -> None:
         pass
     else:
         raise AssertionError("internal symlink accepted")
+
+
+def test_manifest_creation_rejects_unverifiable_paths(tmp_path: Path) -> None:
+    import unittest
+    for name in ("CON.txt", "trailing.", "a:stream", "back\\slash"):
+        root = tmp_path / name.replace("\\", "_").replace(":", "_")
+        root.mkdir()
+        try:
+            (root / name).write_text("synthetic", encoding="utf-8")
+        except OSError:
+            continue  # Native Windows already rejects these filenames.
+        with unittest.TestCase().assertRaises(ValueError):
+            create_manifest(root)
+    root = tmp_path / "case-collision"
+    root.mkdir()
+    (root / "a.txt").write_text("one", encoding="utf-8")
+    (root / "A.txt").write_text("two", encoding="utf-8")
+    if len(list(root.iterdir())) == 2:
+        with unittest.TestCase().assertRaises(ValueError):
+            create_manifest(root)

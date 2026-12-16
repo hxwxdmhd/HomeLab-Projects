@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import sqlite3
 import stat
 import tempfile
@@ -75,11 +74,16 @@ def create_manifest(root: Path) -> dict[str, Any]:
     if not root.is_dir():
         raise ValueError("root must be a directory")
     files: list[dict[str, Any]] = []
+    seen: set[str] = set()
     for path in sorted(root.rglob("*")):
         if _is_link(path):
             raise ValueError(f"symlink rejected: {path}")
         if path.is_file():
-            relative = path.relative_to(root).as_posix()
+            relative = _relative_member(path.relative_to(root).as_posix()).as_posix()
+            key = relative.casefold()
+            if key in seen:
+                raise ValueError("duplicate manifest path")
+            seen.add(key)
             files.append({"path": relative, "size": path.stat().st_size, "sha256": sha256_file(path)})
     return {"format": "restore-proof-manifest-v1", "generated_at": utc_now(), "root_name": root.name, "files": files}
 
