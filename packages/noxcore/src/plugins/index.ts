@@ -14,10 +14,14 @@ export function loadPlugins(
   for (const [name, options] of Object.entries(configs)) {
     try {
       const pluginPath = path.join(baseDir, name);
+      let resolvedPath: string | undefined;
       let mod;
       try {
-        mod = require(pluginPath);
-      } catch {
+        resolvedPath = require.resolve(pluginPath);
+      } catch (err) {
+        // Only fall back when the local module itself cannot be resolved.
+        // A broken local module must not silently load a different package.
+        if ((err as NodeJS.ErrnoException).code !== 'MODULE_NOT_FOUND') throw err;
         try {
           mod = require(name);
         } catch (err) {
@@ -25,8 +29,12 @@ export function loadPlugins(
           continue;
         }
       }
-      const candidate: unknown = mod && mod.register ? mod : mod?.default;
-      if (candidate && typeof (candidate as NoxPlugin).register === 'function') {
+      if (resolvedPath) mod = require(resolvedPath);
+      const candidate: unknown = typeof mod?.register === 'function' ? mod : mod?.default;
+      if (typeof candidate === 'function') {
+        candidate(app, options);
+        loaded.push(name);
+      } else if (candidate && typeof (candidate as NoxPlugin).register === 'function') {
         (candidate as NoxPlugin).register(app, options);
         loaded.push(name);
       } else {
