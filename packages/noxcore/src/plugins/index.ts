@@ -13,34 +13,28 @@ export function loadPlugins(
   const loaded: string[] = [];
   for (const [name, options] of Object.entries(configs)) {
     try {
-      let pluginPath = path.join(baseDir, name);
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      const pluginPath = path.join(baseDir, name);
+      let resolvedPath: string | undefined;
       let mod;
       try {
-        mod = require(pluginPath);
-      } catch {
-export async function loadPlugins(
-  app: Express,
-  configs: Record<string, unknown>
-): Promise<string[]> {
-  const baseDir = path.join(__dirname);
-  const loaded: string[] = [];
-  for (const [name, options] of Object.entries(configs)) {
-    try {
-      let pluginPath = path.join(baseDir, name);
-      let mod;
-      try {
-        mod = await import(pluginPath);
-      } catch {
+        resolvedPath = require.resolve(pluginPath);
+      } catch (err) {
+        // Only fall back when the local module itself cannot be resolved.
+        // A broken local module must not silently load a different package.
+        if ((err as NodeJS.ErrnoException).code !== 'MODULE_NOT_FOUND') throw err;
         try {
-          mod = await import(name);
+          mod = require(name);
         } catch (err) {
           console.warn(`Failed to import plugin ${name}:`, err);
           continue;
         }
       }
-      const candidate: unknown = mod && mod.register ? mod : mod?.default;
-      if (candidate && typeof (candidate as NoxPlugin).register === 'function') {
+      if (resolvedPath) mod = require(resolvedPath);
+      const candidate: unknown = typeof mod?.register === 'function' ? mod : mod?.default;
+      if (typeof candidate === 'function') {
+        candidate(app, options);
+        loaded.push(name);
+      } else if (candidate && typeof (candidate as NoxPlugin).register === 'function') {
         (candidate as NoxPlugin).register(app, options);
         loaded.push(name);
       } else {
