@@ -4,6 +4,19 @@ A modular workspace for independently usable tools and a shared project registry
 
 **146 catalog entries are not 146 implemented apps.** Each entry states whether source is included. Existing projects stay independent until their APIs, data models and licenses have been compared.
 
+## Selected work samples | Ausgewählte Arbeitsproben
+
+For readers interested in business process automation, application integration and maintainable AI-assisted engineering:
+
+| Work sample | What it demonstrates | Evidence / limits |
+| --- | --- | --- |
+| [CaseRouter](showcase/caserouter/) | Business inquiry routing for operations, HR and sales in n8n | [Native execution receipt](showcase/caserouter/VERIFICATION.md): 10 synthetic cases passed; rule-based, no real CRM or AI calls |
+| [NoxCore registry API](packages/noxcore/) | Existing application integration and project lifecycle data | Local read-only API; run and test instructions below |
+| [Independent MVPs](mvps/) | Small operational tools and source reuse | Component-specific instructions and limits; not a unified production platform |
+| [NEXUS research](https://github.com/hxwxdmhd/nexus-ai-safety-research) | Research methodology, evidence and evaluation | Separate public research project; hypotheses are not findings |
+
+**Maintainer:** Hewaad Kevin Mohammad. AI-assisted development and documentation; project decisions and human acceptance are distinguished from generated changes. The CaseRouter public slice was prepared on 2026-12-16; it is not a customer deployment.
+
 ## Products
 
 | Product | Scope | Current implementation |

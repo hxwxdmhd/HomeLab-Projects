@@ -1,0 +1,97 @@
+{
+  "name": "CaseRouter | Synthetic business intake",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1d51a560-9172-453d-9016-001000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\"input\":{\"id\":\"SYN-001\",\"synthetic\":true,\"message\":\"Wir möchten unsere Übergaben und Prozesse verbessern.\",\"review\":\"pending\"},\"expected\":{\"category\":\"process\",\"state\":\"awaiting_review\",\"action\":\"none\"}},{\"input\":{\"id\":\"SYN-002\",\"synthetic\":true,\"message\":\"Neue Mitarbeitende benötigen eine Einarbeitung.\",\"review\":\"approved\"},\"expected\":{\"category\":\"hr\",\"state\":\"approved_draft\",\"action\":\"prepare_onboarding_checklist\"}},{\"input\":{\"id\":\"SYN-003\",\"synthetic\":true,\"message\":\"Ein Interessent bittet um ein Erstgespräch.\",\"review\":\"approved\"},\"expected\":{\"category\":\"sales\",\"state\":\"approved_draft\",\"action\":\"prepare_crm_draft\"}},{\"input\":{\"id\":\"SYN-004\",\"synthetic\":true,\"message\":\"Vertrieb und Onboarding\",\"review\":\"approved\"},\"expected\":{\"state\":\"manual_review\",\"action\":\"none\"}},{\"input\":{\"id\":\"SYN-005\",\"synthetic\":true,\"message\":\"Sonstige Nachricht\",\"review\":\"approved\"},\"expected\":{\"state\":\"manual_review\",\"action\":\"none\"}},{\"input\":{\"id\":\"SYN-006\",\"synthetic\":true,\"message\":\"Lead\",\"review\":\"rejected\"},\"expected\":{\"category\":\"sales\",\"state\":\"rejected\",\"action\":\"none\"}},{\"input\":{\"id\":\"SYN-007\",\"synthetic\":false,\"message\":\"Lead\",\"review\":\"approved\"},\"expected\":{\"state\":\"invalid\",\"action\":\"none\"}},{\"input\":{\"id\":\"SYN-008\",\"synthetic\":true,\"message\":\"Lead\",\"review\":\"yes\"},\"expected\":{\"state\":\"invalid\",\"action\":\"none\"}},{\"input\":{\"id\":\"SYN-009\",\"synthetic\":true,\"message\":\"\",\"review\":\"approved\"},\"expected\":{\"state\":\"invalid\",\"action\":\"none\"}},{\"input\":{\"id\":\"SYN-010\",\"synthetic\":true,\"message\":\"Onboarding\",\"review\":\"pending\"},\"expected\":{\"state\":\"awaiting_review\",\"action\":\"none\"}}].map(f => ({json:f}));"
+      },
+      "id": "1d51a560-9172-453d-9016-001000000002",
+      "name": "Synthetic fixtures",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "function route(input) {\n  const valid = input && typeof input === \"object\" && /^SYN-\\d{3}$/.test(input.id||\"\") && input.synthetic===true && typeof input.message===\"string\" && input.message.trim().length>0 && input.message.length<=1000 && [\"pending\",\"approved\",\"rejected\"].includes(input.review);\n  if (!valid) return {state:\"invalid\",action:\"none\"};\n  const m=input.message.toLowerCase();\n  const matches=[[\"hr\",/\\bonboarding\\b|einarbeitung|mitarbeitend/,\"HR\",\"prepare_onboarding_checklist\"],[\"sales\",/erstgespräch|vertrieb|lead|interessent/,\"Sales\",\"prepare_crm_draft\"],[\"process\",/prozess|übergabe|zuständigkeit/,\"Operations\",\"prepare_process_task\"]].filter(x=>x[1].test(m));\n  if(matches.length!==1) return {id:input.id,state:\"manual_review\",action:\"none\",reason:matches.length?\"ambiguous\":\"unclassified\"};\n  const [category,,owner,draft]=matches[0];\n  return {id:input.id,category,owner,state:input.review===\"approved\"?\"approved_draft\":input.review===\"rejected\"?\"rejected\":\"awaiting_review\",action:input.review===\"approved\"?draft:\"none\"};\n}\nreturn $input.all().map(({json})=>({json:{id:json.input?.id,expected:json.expected,result:route(json.input)}}));"
+      },
+      "id": "1d51a560-9172-453d-9016-001000000003",
+      "name": "Validate and route",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cases = $input.all().map(({json}) => ({...json, pass:Object.entries(json.expected).every(([k,v]) => json.result[k] === v)}));\nif(cases.some(c=>!c.pass)) throw new Error('Regression failure: '+cases.filter(c=>!c.pass).map(c=>c.id).join(','));\nreturn [{json:{passed:cases.length,total:cases.length,cases,externalWrites:0,mode:'synthetic dry run'}}];"
+      },
+      "id": "1d51a560-9172-453d-9016-001000000004",
+      "name": "Regression gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixtures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixtures": {
+      "main": [
+        [
+          {
+            "node": "Validate and route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and route": {
+      "main": [
+        [
+          {
+            "node": "Regression gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "versionId": "1d51a560-9172-453d-9016-001000000005",
+  "id": "CaseRouterDemoV1"
+}

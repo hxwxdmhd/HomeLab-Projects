@@ -6,7 +6,7 @@
     "packages/*"
   ],
   "scripts": {
-    "test": "npm run test --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present && node --test showcase/caserouter/workflow.test.cjs",
     "test:platform": "npm run test --workspace=@homelab/product-platform",
     "build": "npm run build --workspaces --if-present",
     "start": "npm run start --workspace=@noxsuite/core",
