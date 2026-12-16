@@ -16,7 +16,7 @@ The workflow generates only structured action **drafts**. Approval is a fixture 
 | --- | --- |
 | Synthetic cases, validation, routing, draft gating | Implemented in this slice |
 | Regression assertions | 10 cases passed in JavaScript preflight |
-| Native n8n import and execution | Pending native verification |
+| Native n8n import and execution | PASS — native import and CLI execution, 10/10 fixtures; see [verification receipt](VERIFICATION.md) |
 | Real model inference, authenticated human approval, CRM integration | Not implemented |
 | Measured business savings | Not measured |
 
@@ -26,7 +26,7 @@ Manual trigger → synthetic input → validation & classification → approval-
 Ambiguous or unmatched inputs remain manual-review cases. Invalid or rejected inputs create no action. The prototype deliberately has no external credentials, endpoints, production data or writes.
 
 ## Next acceptance steps
-- Run a native import and execution in an isolated n8n instance.
+- Reproduce the successful native run independently; see [verification receipt](VERIFICATION.md).
 - Add an independently reviewed classification dataset, then compare deterministic rules with a structured LLM output.
 - Replace fixture approval with authenticated human review and a durable audit record.
 - Demonstrate a sandbox CRM write with deduplication and rollback; measure manual vs assisted handling time.
