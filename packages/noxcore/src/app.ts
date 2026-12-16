@@ -12,7 +12,6 @@ try {
   const raw = readFileSync(configPath, 'utf-8');
   const config = JSON.parse(raw);
   pluginConfigs = config.plugins || {};
-} catch {
 } catch (error) {
   console.warn('Failed to load nox.json configuration:', error instanceof Error ? error.message : error);
 }

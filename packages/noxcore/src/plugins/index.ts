@@ -13,27 +13,13 @@ export function loadPlugins(
   const loaded: string[] = [];
   for (const [name, options] of Object.entries(configs)) {
     try {
-      let pluginPath = path.join(baseDir, name);
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      const pluginPath = path.join(baseDir, name);
       let mod;
       try {
         mod = require(pluginPath);
       } catch {
-export async function loadPlugins(
-  app: Express,
-  configs: Record<string, unknown>
-): Promise<string[]> {
-  const baseDir = path.join(__dirname);
-  const loaded: string[] = [];
-  for (const [name, options] of Object.entries(configs)) {
-    try {
-      let pluginPath = path.join(baseDir, name);
-      let mod;
-      try {
-        mod = await import(pluginPath);
-      } catch {
         try {
-          mod = await import(name);
+          mod = require(name);
         } catch (err) {
           console.warn(`Failed to import plugin ${name}:`, err);
           continue;
