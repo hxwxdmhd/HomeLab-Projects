@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Execution Device Capabilities",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "deviceId",
+    "platform",
+    "architecture",
+    "backends",
+    "capabilities",
+    "resources",
+    "networkPolicy"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "deviceId": {
+      "type": "string",
+      "pattern": "^device_[a-z0-9-]{4,64}$"
+    },
+    "platform": {
+      "enum": [
+        "windows",
+        "linux",
+        "macos"
+      ]
+    },
+    "architecture": {
+      "enum": [
+        "x86_64",
+        "arm64"
+      ]
+    },
+    "backends": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "native",
+          "docker",
+          "wsl2",
+          "remote"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logicalCores",
+        "memoryMiB",
+        "accelerators"
+      ],
+      "properties": {
+        "logicalCores": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "memoryMiB": {
+          "type": "integer",
+          "minimum": 256
+        },
+        "accelerators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "memoryMiB"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "gpu",
+                  "npu",
+                  "other"
+                ]
+              },
+              "memoryMiB": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "networkPolicy": {
+      "enum": [
+        "offline",
+        "local_only",
+        "approved_egress"
+      ]
+    }
+  }
+}

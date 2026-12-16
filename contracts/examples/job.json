@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "jobId": "job_demo-20261208",
+  "projectId": "NEW-43",
+  "taskId": "TASK-NEW-43",
+  "execution": {
+    "target": "native",
+    "mode": "dry_run",
+    "capabilities": [
+      "process.inventory",
+      "resource.snapshot"
+    ],
+    "workerLimit": 10,
+    "timeoutSeconds": 300
+  },
+  "approval": "not_required",
+  "idempotencyKey": "demo-resource-inventory-20261208",
+  "createdAt": "2026-12-08T13:00:00Z"
+}

@@ -29,7 +29,13 @@
   "rules": [
     "Evidence must name source hash and executed command",
     "Catalog status is not runtime verification",
-    "A release requires an explicit release task"
+    "A release requires an explicit release task",
+    "Worker concurrency is bounded by an explicit policy; the default ceiling is ten",
+    "Worker identity uses runtime instance and process start time, not PID alone",
+    "Simulated, synthetic, historical and real execution evidence must remain distinct",
+    "Provider capability records never contain credentials, cookies or session state",
+    "Write, deployment, external-message and destructive actions require explicit approval",
+    "Process inventory is read-only; it never terminates or restarts services"
   ],
   "workflows": [
     {
@@ -59,6 +65,45 @@
         "review_rights_and_secrets",
         "record_evidence",
         "publish_when_authorized"
+      ]
+    },
+    {
+      "id": "agent_task",
+      "steps": [
+        "validate_project_and_policy",
+        "select_capable_device",
+        "lease_worker",
+        "execute_within_scope",
+        "checkpoint_progress",
+        "request_approval_if_needed",
+        "verify_result",
+        "record_evidence",
+        "release_lease"
+      ]
+    },
+    {
+      "id": "resource_review",
+      "steps": [
+        "capture_snapshot",
+        "attribute_processes",
+        "classify_workloads",
+        "propose_consolidation",
+        "evaluate_language_migration",
+        "request_approval",
+        "verify_and_compare",
+        "record_rollback"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "steps": [
+        "validate_dataset_manifest",
+        "verify_source_bindings",
+        "run_positive_negative_fixtures",
+        "preserve_exit_codes",
+        "compare_versioned_baseline",
+        "emit_json_junit",
+        "record_provenance"
       ]
     }
   ]

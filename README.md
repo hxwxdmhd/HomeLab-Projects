@@ -1,40 +1,91 @@
 # HomeLab Projects · HLS product workspace
 
-A modular workspace for independently usable tools and a shared project registry. Current scope: a NoxCore API, a five-product catalog, two imported Python MVPs, lifecycle/task specifications and local-only demo configuration.
+A public, modular workspace for independently usable tools and a shared project registry. The repository is a source and planning workspace; it is not a live homelab control plane or deployment inventory.
 
-**146 catalog entries are not 146 implemented apps.** Each entry states whether source is included. Existing projects stay independent until their APIs, data models and licenses have been compared.
+**Catalog entries are not implemented applications.** Every entry records whether source is actually included.
 
-## Products
+## Current repository status
 
-| Product | Scope | Current implementation |
+Snapshot of the public main branch and this planning branch, 2026-12-08:
+
+- **5 product areas** and **147 catalog records**
+- **3 source-present Operations tools**: Compose Guardian, Restore Proof and Resource Inventory
+- **144 catalog-only entries** awaiting source and license review
+- **0 catalog entries marked runtime-verified**
+- Existing read-only NoxCore Express/TypeScript API and dependency-light registry
+- No production control plane, authenticated execution API, persistent job queue or unified frontend
+
+This branch adds a public reference architecture and versioned contracts for local-first orchestration. These are design artifacts, not a deployed agent runtime. See the roadmap, architecture, integration map and verification record.
+
+## Product areas
+
+| Product | Scope | Current source |
 |---|---|---|
-| Operations | Diagnosis, configuration, backup and release evidence | Registry API, Compose Guardian, Restore Proof |
-| Knowledge | Chat exports, provenance and context | Catalog and roadmap |
-| Learning | Offline courses, practice and progress | Catalog and roadmap |
-| Personal | Projects, tasks and documents | Catalog and roadmap |
-| Labs | AI, data, CAD and media experiments | Catalog and roadmap |
+| Operations | Diagnosis, configuration, backup, resource review and evidence | Registry API, Compose Guardian, Restore Proof, Resource Inventory |
+| Knowledge | User-controlled exports, sources and context provenance | Catalog only |
+| Learning | Offline learning, practice and portable progress | Catalog only |
+| Personal | Private-first project, task and document organization | Catalog only |
+| Labs | Isolated AI, agent, data, CAD and media experiments | Catalog only |
 
-## Run
+## Local development
 
-Node.js 22+ and npm: `npm ci`, `npm test`, `npm run build`, `npm start`.
-The API binds to loopback by default. `GET /health`, `/health/version`, `/api/products`, `/api/projects`, `/api/projects/ADM-02` and `/api/workflows` are available. Example filter: `/api/projects?product=operations&q=backup&limit=20`. The API is read-only and intended for local development, without authentication or live integrations.
+Node.js 22+ and npm:
 
-Python 3.12+: `python -m pip install -r requirements-dev.txt`, then `python -m unittest discover -s tests -v`. Individual MVP commands and limitations are documented under `mvps/`.
+~~~bash
+npm ci
+npm run check:catalog
+npm test
+npm run build
+npm start
+~~~
 
-## Structure
+The API binds to loopback by default. Available endpoints include GET /health, /health/version, /api/products, /api/projects, /api/projects/ADM-02 and /api/workflows.
 
-- `catalog/`: sanitized project/product inventory.
-- `packages/noxcore/`: Express API and existing echo plugin.
-- `packages/product-platform/`: dependency-free registry and lifecycle validation.
-- `mvps/`: independently usable Python tools with retained licenses.
-- `tasks/`: task backlog covering all catalog entries.
-- `workflows/`: lifecycle and manually initiated workflow contracts.
-- `config/`: non-identifying example settings; live integrations disabled.
-- `design/`: product journeys, design brief and visual-selection status.
-- `docs/`: architecture, configuration, provenance and verification.
+Example filter: /api/projects?product=operations&q=backup&limit=20.
 
-## Design status
+**Security:** the API is read-only and currently has no authentication. Keep it on loopback; do not expose it to a LAN, VPN or the public internet.
 
-Three visual directions are being prepared for selection. No finished unified frontend, account synchronization, production deployment or remote workstation connection is claimed. See [product strategy](docs/PRODUCT_STRATEGY.md), [development plan](docs/DEV_PLAN.md) and [configuration](docs/CONFIG.md).
+Python 3.12+:
 
-Existing root GPL-3.0 and imported component licenses apply; see [source provenance](docs/provenance/SOURCE_IMPORTS.md).
+~~~bash
+python -m pip install -r requirements-dev.txt
+python -m unittest discover -s tests -v
+~~~
+
+The Python test suite includes contract/example checks, archive and Compose regression tests, and synthetic resource-inventory tests. See the commit-specific verification record.
+
+## Architecture and engineering standards
+
+- docs/ARCHITECTURE.md — local-first control-plane architecture
+- docs/AGENT_ORCHESTRATION.md — multi-agent orchestration
+- docs/RESOURCE_OPTIMIZATION.md — resource and process optimization
+- docs/ENGINEERING_EVIDENCE.md — execution and evidence standard
+- docs/PROJECT_INTEGRATION_MAP.md — project integration map
+- contracts/README.md — public JSON contracts
+
+## Repository structure
+
+- catalog/: sanitized product/project inventory
+- contracts/: versioned job, agent, device, provider-capability and evidence schemas
+- packages/noxcore/: Express/TypeScript registry API
+- packages/product-platform/: dependency-light registry and lifecycle validation
+- mvps/: independently usable Python tools with retained licenses
+- tasks/: task backlog covering catalog entries
+- workflows/: inactive lifecycle and orchestration workflow contracts
+- config/: non-identifying example settings; live integrations disabled
+- design/: product journeys, design brief and visual-selection status
+- docs/: architecture, integration, configuration, provenance and verification
+
+## Public/private boundary
+
+This repository is for reusable source, neutral interfaces, synthetic fixtures and documentation. Do not publish private provider/session routing, subscription bridges, browser state, credentials, personal account exports, internal host/network inventories, private evaluation data, customer information or production deployment manifests. See SECURITY.md and CONTRIBUTING.md.
+
+Private implementations may inform generic contracts, but their source, host configuration, logs and deployment state are not copied here.
+
+## Open-source core and extensions
+
+The public core is independently usable under its existing licenses. Optional commercial products, managed services and proprietary integrations are developed separately. No commercial feature is promised to exist merely because it appears in a plan. See [edition boundaries](docs/EDITIONS.md).
+
+## License and provenance
+
+The repository root is GPL-3.0. Imported components retain their own license files and notices. See docs/provenance/SOURCE_IMPORTS.md.

@@ -30,5 +30,30 @@
   "release": {
     "channel": "development",
     "automatic_publish": false
+  },
+  "orchestration": {
+    "enabled": false,
+    "max_workers": 10,
+    "heartbeat_interval_seconds": 15,
+    "lease_timeout_seconds": 60,
+    "max_retries": 2
+  },
+  "execution": {
+    "enabled": false,
+    "default_mode": "dry_run",
+    "require_approval_for_write": true,
+    "backends": {
+      "native": true,
+      "docker": false,
+      "wsl2": false,
+      "remote": false
+    }
+  },
+  "resource_policy": {
+    "mode": "advisory",
+    "automatic_process_termination": false,
+    "cpu_budget_percent": null,
+    "memory_budget_mib": null,
+    "gpu_memory_budget_mib": null
   }
 }

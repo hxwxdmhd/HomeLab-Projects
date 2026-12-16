@@ -49,8 +49,13 @@ function canTransition(from, to, evidence) {
   if (['verified', 'release_candidate', 'released'].includes(to)) {
     const fields = ['source_hash', 'command', 'environment', 'result'];
     if (!evidence || !fields.every(key => typeof evidence[key] === 'string' && evidence[key].trim())) return false;
-    if (evidence.result !== 'PASS') return false;
-    if (to === 'released' && (typeof evidence.remote_url !== 'string' || !evidence.remote_url.startsWith('https://'))) return false;
+    if (evidence.result !== 'PASS' || !/^[a-f0-9]{64}$/.test(evidence.source_hash)) return false;
+    if (to === 'released') {
+      try {
+        const url = new URL(evidence.remote_url);
+        if (url.protocol !== 'https:' || !url.hostname || url.username || url.password) return false;
+      } catch { return false; }
+    }
   }
   return true;
 }
