@@ -27,3 +27,9 @@
 - HO-Workstation Remote Desktop Commander links were offline during the 2026-12-18 inspection. **No live host validation, mutation, deployment or CI result is asserted here.**
 - Existing draft PR #20 adds orchestration contracts and is related but must be reconciled before merging. Do not silently duplicate its contracts or alter its review state.
 - Provenance: AI-assisted draft prepared for sole-maintainer review. Human approval covers design direction; production evidence remains outstanding.
+
+## Durable operator and execution memory
+- Canonical append-only Git journal: [TRIGGER_OPERATIONS_MEMORY.md](./TRIGGER_OPERATIONS_MEMORY.md).
+- Read it at the start of trigger-related agent/workflow work; append approved decisions, status changes, verified execution receipts, blockers and superseding corrections with provenance.
+- Git documentation is durable project context, **not** implicit ChatGPT memory, a live runtime truth source, or replacement for per-action authorization and Task Hub state.
+- Until PR #33 merges, the journal is available on its draft branch only. Do not mark approvals as deployments.
