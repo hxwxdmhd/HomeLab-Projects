@@ -33,3 +33,11 @@
 - Read it at the start of trigger-related agent/workflow work; append approved decisions, status changes, verified execution receipts, blockers and superseding corrections with provenance.
 - Git documentation is durable project context, **not** implicit ChatGPT memory, a live runtime truth source, or replacement for per-action authorization and Task Hub state.
 - Until PR #33 merges, the journal is available on its draft branch only. Do not mark approvals as deployments.
+
+## Tested policy helpers and review workflow
+
+[TRIGGER_REVIEW_LOOP.md](./TRIGGER_REVIEW_LOOP.md) defines automatic phase-to-role/capability
+selection and the repair/retest loop. `scripts/lib/trigger-policy.cjs` implements pure retry and
+profile-selection decisions, not a production orchestrator. CI runs its targeted regression suite.
+The static validator now rejects invalid budgets, missing causal fields, weakened mandatory rules,
+changed critical trigger bindings and malformed trigger values. Runtime adapters remain pending.

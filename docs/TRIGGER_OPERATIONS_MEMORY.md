@@ -116,3 +116,21 @@ next_action: ...
 - **Limits:** PR #33 remains draft and open. No merge, host deployment, automatic background logging, or live enforcement was performed.
 - **Next:** Maintain this document for trigger-related subsequent changes; link corresponding receipts and merge only after required reviews/tests.
 
+### TRG-20261218-006 — Review, repair/retest loop and role/skill decisions
+
+- **Date:** 2026-12-18 (time omitted; no invented execution timestamp).
+- **Actor/source:** Operator requested review with looped retries and automatic skill/role application;
+  assistant inspected GitHub source `fc231cb6ca2db6ce590cd6d80b81b9e9b506730e` and ran local checks.
+- **Scope:** PR #33 source, staging policy helpers, targeted tests, CI wiring and agent instructions.
+- **Before → after:** `STATIC_DRAFT_UNTESTED` → `LOCAL_POLICY_TESTED_HOST_INTEGRATION_PENDING`.
+- **Evidence:** [Review report](./TRIGGER_REVIEW_20261218.md). Four unsafe original configurations
+  reproduced as accepted. First cycle 45 tests passed; second cycle fixed critical-binding bypass;
+  47 tests passed. Static validator passed with 20 disabled staging triggers. Commands and limits in report.
+- **Supersedes:** Test-status row in the initial snapshot only for local targeted tests. Other historical
+  entries are retained. Earlier offline-device statements describe a prior observation, not current host status.
+- **Skills/roles:** Applicable code-review guidance loaded and applied; logical review/repair/test phases
+  performed by the same assistant with executable checks, not independent human/model verification.
+- **Limits:** Pure retry/profile decisions implemented. Trusted skill loader, persistent scheduler and live
+  adapters pending. Git push receipt/hosted CI and independent production acceptance must be checked separately.
+- **Next:** Validate pushed content and hosted checks; complete authenticated adapter integration and
+  independent evaluation before activation. Existing scoped authorization continues; no duplicate tasks created.
