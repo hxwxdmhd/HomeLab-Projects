@@ -40,3 +40,14 @@ Production activation remains blocked on authenticated host adapters, durable at
 concurrent/replayed event handling, real skill loading receipts, independent verification and rollback evidence.
 A pure function accepting trusted boolean inputs cannot enforce server-side authorization by itself.
 This review adds no daemon, scheduler, agent spawn, training run or production deployment.
+
+## Git receipt and hosted CI
+
+- Code commit: `024c55b6d345d5368adddc6364de4cf28f7ed483`; all nine changed files were read back
+  through GitHub and matched the locally checked contents exactly.
+- Hosted [PR run 50237834205](https://github.com/hxwxdmhd/HomeLab-Projects/actions/runs/50237834205)
+  and push run `50237827413` concluded failure. The PR jobs had no executed steps and no assigned runner.
+- The GitHub run annotation confirmed an account-level job-start restriction. This is a hosted execution
+  blocker, not evidence that the policy tests passed or failed on Node 22. Account details are omitted.
+- No blind rerun was requested: the external blocker must change before a rerun provides useful evidence.
+  Local 47/47 results remain valid only for the recorded Node 24 environment. Full repository CI is pending.

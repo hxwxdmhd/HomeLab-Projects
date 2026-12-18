@@ -134,3 +134,21 @@ next_action: ...
   adapters pending. Git push receipt/hosted CI and independent production acceptance must be checked separately.
 - **Next:** Validate pushed content and hosted checks; complete authenticated adapter integration and
   independent evaluation before activation. Existing scoped authorization continues; no duplicate tasks created.
+
+### TRG-20261218-007 — Git content verified; hosted CI cannot start
+
+- **Date:** 2026-12-18 (Europe/Berlin; exact inspection time not recorded).
+- **Actor/source:** GitHub write/read-back receipts, Actions API job records and visible run annotations.
+- **Scope:** PR #33, code commit `024c55b6d345d5368adddc6364de4cf28f7ed483`.
+- **Before → after:** `LOCAL_POLICY_TESTED_HOST_INTEGRATION_PENDING` →
+  `GIT_CONTENT_VERIFIED_HOSTED_CI_START_BLOCKED`.
+- **Evidence:** All nine changed files matched local contents after read-back. PR run
+  [50237834205](https://github.com/hxwxdmhd/HomeLab-Projects/actions/runs/50237834205) failed before any
+  job steps, without an assigned runner. GitHub's visible annotation confirmed an account-level start
+  restriction; private account details are deliberately omitted. The push run also failed.
+- **Retry decision:** Wait for the external start restriction to clear; do not repeat the same unchanged
+  run. The review/repair loop completed two local cycles with 47/47 tests passing on the final code.
+- **Limits:** No successful hosted CI, complete repository build, independent evaluator, merge or live
+  activation is claimed. This entry and the report receipt are documentation-only follow-up changes.
+- **Next:** Once the start restriction clears, rerun CI on the current PR head; then complete remaining
+  host adapters, durable state, integration checks and independent staging evaluation.
