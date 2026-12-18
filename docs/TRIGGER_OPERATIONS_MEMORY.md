@@ -105,3 +105,14 @@ next_action: ...
 - [ ] Controlled production activation with exact approved scope and rollback proof.
 
 **Operator policy:** Continue recording facts and blocked steps; never promote a status from `planned` to `executed` or `verified` without the corresponding tool/evidence record.
+
+### TRG-20261218-005 — Git-backed memory implemented on draft branch
+
+- **Date:** 2026-12-18 (actual time not captured).
+- **Actor/source:** GitHub connected tool write receipts and read-back verification.
+- **Scope:** `hxwxdmhd/HomeLab-Projects`, draft PR #33, branch `feature/trigger-registry-approval-20261218`.
+- **Before → after:** `AUTHORIZED_FOR_PR_BRANCH_DOCUMENTATION` → `COMMITTED_AND_READ_BACK_ON_DRAFT_BRANCH`.
+- **Evidence:** Created this file at commit `546440339832cee9f6e22f80896fa1f3c85216eb`; linked from `docs/TRIGGER_REGISTRY.md` at `89845ed97b639f13e38ba4a122844e8c798a003d`; added trigger-related agent read/write rule to `AGENTS.md` at `2eebb3181a4e6418a155c39c81aedec0f17c3599`. GitHub read-back confirmed the file and five changed files in PR #33.
+- **Limits:** PR #33 remains draft and open. No merge, host deployment, automatic background logging, or live enforcement was performed.
+- **Next:** Maintain this document for trigger-related subsequent changes; link corresponding receipts and merge only after required reviews/tests.
+
