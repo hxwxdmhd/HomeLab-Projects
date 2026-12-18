@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "id": "hls.trigger-registry",
+  "release_status": "approved-design-staging-only",
+  "active": false,
+  "target_environment": "staging",
+  "default_policy": "fail_closed",
+  "state_authority": "postgresql/task_hub",
+  "runtime_adapters": {
+    "n8n": "optional",
+    "langgraph": "optional",
+    "temporal": "optional",
+    "litellm": "optional",
+    "mlflow": "optional",
+    "unsloth": "optional",
+    "qdrant": "optional"
+  },
+  "required_event_fields": [
+    "event_id",
+    "event_type",
+    "schema_version",
+    "source",
+    "occurred_at",
+    "correlation_id",
+    "causation_id",
+    "task_id",
+    "scope_id"
+  ],
+  "processing_rules": {
+    "idempotency": "required",
+    "authorization": "every_side_effect",
+    "explicit_operator_approval": "required_for_privileged_or_prod_mutations",
+    "checkpoints": "required_for_long_running_work",
+    "evidence": "required_before_completed",
+    "retries": "bounded_exponential_backoff",
+    "unblocking": "recheck_permissions_and_dependencies",
+    "security_boundary": "server_side",
+    "emergency_stop": "revocation_prevents_new_actions",
+    "max_run_attempts": 3,
+    "observability": "trace_all_state_transitions"
+  },
+  "triggers": [
+    {
+      "id": "operator.requested",
+      "source": "operator",
+      "event": "operator.requested",
+      "action": "classify_and_reconcile_task",
+      "approval": "task_scope"
+    },
+    {
+      "id": "operator.approved",
+      "source": "control_plane",
+      "event": "operator.approved",
+      "action": "revalidate_and_resume",
+      "approval": "verify_signed_scope"
+    },
+    {
+      "id": "operator.revoked",
+      "source": "control_plane",
+      "event": "operator.revoked",
+      "action": "stop_new_actions_and_safe_cancel",
+      "approval": "none"
+    },
+    {
+      "id": "task.blocked",
+      "source": "task_hub",
+      "event": "task.blocked",
+      "action": "index_dependency_and_wakeup",
+      "approval": "none"
+    },
+    {
+      "id": "dependency.resolved",
+      "source": "task_hub",
+      "event": "dependency.resolved",
+      "action": "recheck_then_enqueue_existing_task",
+      "approval": "revalidate"
+    },
+    {
+      "id": "service.unhealthy",
+      "source": "health",
+      "event": "service.unhealthy",
+      "action": "diagnose_before_recovery",
+      "approval": "required_for_disruptive_recovery"
+    },
+    {
+      "id": "service.recovered",
+      "source": "health",
+      "event": "service.recovered",
+      "action": "reconcile_waiting_tasks",
+      "approval": "revalidate"
+    },
+    {
+      "id": "run.heartbeat_missing",
+      "source": "orchestrator",
+      "event": "run.heartbeat_missing",
+      "action": "inspect_lease_and_side_effects",
+      "approval": "none"
+    },
+    {
+      "id": "run.failed",
+      "source": "orchestrator",
+      "event": "run.failed",
+      "action": "classify_and_bounded_retry",
+      "approval": "revalidate"
+    },
+    {
+      "id": "run.timeout",
+      "source": "orchestrator",
+      "event": "run.timeout",
+      "action": "checkpoint_inspection",
+      "approval": "none"
+    },
+    {
+      "id": "resource.threshold_exceeded",
+      "source": "resource_monitor",
+      "event": "resource.threshold_exceeded",
+      "action": "throttle_or_wait",
+      "approval": "none"
+    },
+    {
+      "id": "security.policy_violation",
+      "source": "control_plane",
+      "event": "security.policy_violation",
+      "action": "deny_and_audit",
+      "approval": "none"
+    },
+    {
+      "id": "evidence.missing",
+      "source": "evalgate",
+      "event": "evidence.missing",
+      "action": "return_to_verification",
+      "approval": "none"
+    },
+    {
+      "id": "evaluation.failed",
+      "source": "evalgate",
+      "event": "evaluation.failed",
+      "action": "quarantine_and_diagnose",
+      "approval": "revalidate"
+    },
+    {
+      "id": "task.completed",
+      "source": "task_hub",
+      "event": "task.completed",
+      "action": "verify_evidence_and_unblock",
+      "approval": "none"
+    },
+    {
+      "id": "github.push",
+      "source": "github",
+      "event": "push",
+      "action": "run_scoped_ci_and_provenance",
+      "approval": "none"
+    },
+    {
+      "id": "deployment.changed",
+      "source": "deployment",
+      "event": "deployment.changed",
+      "action": "run_smoke_checks",
+      "approval": "required_for_rollback"
+    },
+    {
+      "id": "model.route.failed",
+      "source": "litellm",
+      "event": "model.route.failed",
+      "action": "bounded_compatible_fallback",
+      "approval": "within_existing_budget"
+    },
+    {
+      "id": "research.source_discovered",
+      "source": "research_intake",
+      "event": "research.source_discovered",
+      "action": "verify_provenance_license_and_stage",
+      "approval": "required_for_promotion"
+    },
+    {
+      "id": "rag.index_changed",
+      "source": "qdrant",
+      "event": "rag.index_changed",
+      "action": "retrieval_consistency_check",
+      "approval": "none"
+    }
+  ]
+}

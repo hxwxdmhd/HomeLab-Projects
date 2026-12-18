@@ -13,6 +13,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - run: node scripts/check-trigger-registry.cjs
+      - run: node --test tests/trigger-policy.test.cjs
       - run: npm ci --ignore-scripts
       - run: npm run check:catalog
       - run: npm test
